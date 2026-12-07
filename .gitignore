@@ -15,6 +15,7 @@
 /dist
 /build
 /.next
+/.vercel
 
 # misc
 .DS_Store
@@ -37,3 +38,6 @@ public/maplibre/
 
 # local database
 /server/data
+
+.vercel
+.env*
