@@ -1,0 +1,716 @@
+{
+  "brand": {
+    "name": "Lagan",
+    "tagline": "Wedding vendors across Nepal"
+  },
+  "nav": {
+    "venues": "Wedding venues",
+    "home": "Home",
+    "planner": "AI Wedding Planner",
+    "prices": "Price Guide",
+    "myWedding": "My Wedding",
+    "search": "Find vendors",
+    "forVendors": "For vendors",
+    "dashboard": "Dashboard",
+    "signIn": "Sign in",
+    "language": "नेपाली",
+    "languageLabel": "Switch to Nepali",
+    "skip": "Skip to content",
+    "invitations": "Invitations",
+    "offer": "Wedding cards are free for couples on Lagan.",
+    "offerCta": "See the designs",
+    "offerClose": "Close this notice",
+    "makeCard": "Make your card",
+    "main": "Main",
+    "menu": "Menu"
+  },
+  "home": {
+    "inviteTitle": "Wedding cards that open like a door",
+    "inviteBody": "Send one link to every guest: Nepali and English, BS and AD dates, every ceremony with a map, and replies you can count.",
+    "inviteCta": "See the sample card",
+    "title": "Find the people who make your wedding",
+    "subtitle": "Venues, photographers, caterers, decorators, makeup, mehendi, panche baja and pandits — compare prices, check dates in BS and AD, and send enquiries in one place.",
+    "searchCta": "Search",
+    "categoriesTitle": "Browse by category",
+    "featuredTitle": "Featured vendors",
+    "featuredNote": "Featured vendors pay for this placement.",
+    "citiesTitle": "Popular cities",
+    "howTitle": "How it works",
+    "howCouples": "For couples and families",
+    "howVendors": "For vendors",
+    "couplesSteps": [
+      "Search by category, city, date and budget.",
+      "Shortlist and compare vendors side by side.",
+      "Send enquiries and get quotes in one inbox.",
+      "Book with an advance and review after the wedding."
+    ],
+    "vendorsSteps": [
+      "List your business in English and Nepali.",
+      "Get verified to earn the badge and calendar.",
+      "Answer enquiries and send quotes.",
+      "Get paid advances through Khalti, eSewa or Fonepay."
+    ],
+    "vendorCta": "List your business",
+    "faqTitle": "Questions",
+    "faq": [
+      {
+        "q": "Is it free for couples?",
+        "a": "Yes. Searching, shortlisting and sending enquiries is free. Vendors pay a yearly listing fee."
+      },
+      {
+        "q": "Why can't I see a vendor's phone number?",
+        "a": "To protect vendors from spam, contact numbers appear after you send an enquiry. Your number is shared only after the vendor replies."
+      },
+      {
+        "q": "Are the reviews real?",
+        "a": "Only couples who completed a booking through Lagan can leave a review — one review per booking."
+      },
+      {
+        "q": "What does Featured mean?",
+        "a": "Featured vendors pay for a labelled spot at the top of search. Regular results are ranked by rating, reviews and response time, never by payment."
+      },
+      {
+        "q": "Can I pay from abroad?",
+        "a": "Yes. Families abroad can pay advances in USD by PayPal; in Nepal you can use Khalti, eSewa or Fonepay."
+      }
+    ]
+  },
+  "search": {
+    "title": "Find vendors",
+    "category": "Category",
+    "allCategories": "All categories",
+    "city": "City",
+    "allCities": "All of Nepal",
+    "nearMe": "Near me",
+    "nearMeActive": "Near your location",
+    "date": "Event date",
+    "anyDate": "Any date",
+    "budget": "Budget (Rs.)",
+    "min": "Min",
+    "max": "Max",
+    "guests": "Guests",
+    "faith": "Ceremony tradition",
+    "anyFaith": "Any",
+    "rating": "Minimum rating",
+    "anyRating": "Any",
+    "verifiedOnly": "Verified vendors only",
+    "keyword": "Name",
+    "keywordPlaceholder": "Search by vendor name",
+    "apply": "Show results",
+    "reset": "Clear filters",
+    "sort": "Sort by",
+    "sorts": {
+      "recommended": "Recommended",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low",
+      "rating": "Highest rated",
+      "distance": "Nearest",
+      "response": "Fastest reply"
+    },
+    "list": "List",
+    "map": "Map",
+    "results": "{count} vendors",
+    "resultsOne": "1 vendor",
+    "availableOn": "available on {date}",
+    "none": "No vendors match these filters.",
+    "noneHint": "Try another date, a wider budget, or clear some filters.",
+    "featured": "Featured",
+    "featuredNote": "Paid placement",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {pages}",
+    "filters": "Filters",
+    "locating": "Finding your location…",
+    "locationDenied": "Location unavailable. Pick a city instead."
+  },
+  "date": {
+    "bs": "BS",
+    "ad": "AD",
+    "year": "Year",
+    "month": "Month",
+    "day": "Day",
+    "clear": "Clear date",
+    "useBs": "Use BS",
+    "useAd": "Use AD"
+  },
+  "vendor": {
+    "verified": "Verified",
+    "pending": "Verification pending",
+    "reviews": "{count} reviews",
+    "respondsIn": "Usually replies within {hours} hours",
+    "priceRange": "Price range",
+    "sendEnquiry": "Send enquiry",
+    "shortlist": "Shortlist",
+    "share": "Share",
+    "copied": "Link copied",
+    "about": "About",
+    "gallery": "Gallery",
+    "packages": "Packages",
+    "advance": "{percent}% advance to book",
+    "guestsRange": "{min}–{max} guests",
+    "guestsMin": "From {min} guests",
+    "availability": "Availability",
+    "details": "Details",
+    "serviceAreas": "Serves",
+    "traditions": "Ceremony traditions",
+    "ceremonies": "Ceremonies",
+    "languages": "Languages",
+    "location": "Location",
+    "openMap": "Open in Google Maps",
+    "contactPrivacy": "Phone and WhatsApp appear after you send an enquiry.",
+    "reviewsTitle": "Reviews",
+    "reviewsNote": "Only couples with a completed booking can review.",
+    "vendorReply": "Reply from the vendor",
+    "noReviews": "No reviews yet.",
+    "similar": "Similar vendors",
+    "enquiryTitle": "Send an enquiry",
+    "enquiryStub": "Enquiries need a couple account. Sign-in, enquiries and messaging arrive in the next build phase.",
+    "yes": "Yes",
+    "no": "No",
+    "featured": "Featured"
+  },
+  "calendar": {
+    "available": "Available",
+    "booked": "Booked",
+    "tentative": "Tentative",
+    "blocked": "Unavailable",
+    "lagan": "Lagan date (sample)",
+    "prev": "Previous month",
+    "next": "Next month",
+    "noData": "This vendor hasn't published a calendar yet."
+  },
+  "landing": {
+    "title": "{category} in {city}",
+    "intro": "Compare {count} {category} serving {city}: prices, packages, reviews and free dates.",
+    "otherCities": "{category} in other cities",
+    "otherCategories": "Other vendors in {city}",
+    "seeAll": "Search with more filters"
+  },
+  "faiths": {
+    "hindu": "Hindu",
+    "buddhist": "Buddhist",
+    "kirat": "Kirat",
+    "christian": "Christian",
+    "muslim": "Muslim",
+    "neutral": "Non-religious"
+  },
+  "ceremonies": {
+    "mehendi": "Mehendi",
+    "haldi": "Haldi",
+    "janti": "Janti",
+    "wedding": "Wedding",
+    "reception": "Reception",
+    "engagement": "Engagement (Tilak/Sagai)",
+    "bratabandha": "Bratabandha"
+  },
+  "languages": {
+    "ne": "Nepali",
+    "en": "English",
+    "new": "Nepal Bhasa",
+    "mai": "Maithili"
+  },
+  "stub": {
+    "title": "Coming in the next build phase",
+    "signIn": "Couple and vendor accounts (phone OTP and Google) are part of phase 3.",
+    "vendors": "Vendor onboarding, packages, calendar and the quote builder are part of phase 4.",
+    "back": "Back to search"
+  },
+  "footer": {
+    "note": "Sample data for development. All businesses, people and reviews shown are fictional.",
+    "dataSource": "Data source: {source}",
+    "ctaTitle": "Send one link to every guest",
+    "ctaBody": "Free for couples. One link for every guest, in Nepali and English.",
+    "couples": "For couples",
+    "backToTop": "Back to top",
+    "language": "Language"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "That page doesn't exist or the vendor is no longer listed.",
+    "home": "Go to home"
+  },
+  "invite": {
+    "metaTitle": "{one} & {two} · Wedding invitation",
+    "metaDescription": "You are invited to the wedding of {one} and {two}.",
+    "shubhaVivah": "Shubha Vivah",
+    "youAreInvited": "You are invited",
+    "dear": "Dear {name},",
+    "openCta": "Open the doors",
+    "skip": "Skip to the card",
+    "blessings": "With the blessings of our elders",
+    "requestPresence": "request the pleasure of your company at the wedding of",
+    "and": "&",
+    "countdownTitle": "Until the wedding",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds",
+    "today": "Today",
+    "over": "Thank you for celebrating with us.",
+    "ceremoniesTitle": "Every ceremony",
+    "map": "Map",
+    "addToCalendar": "Add to calendar",
+    "venueOnLagan": "Venue on Lagan",
+    "rsvpTitle": "Will you join us?",
+    "rsvpBy": "Please reply by {date}.",
+    "rsvpClosed": "Replies for this invitation are closed. Please call the family directly.",
+    "name": "Your name",
+    "phone": "Phone",
+    "phoneHint": "Optional, so the family can reach you",
+    "attending": "Your reply",
+    "yes": "Joyfully accepts",
+    "no": "Regretfully declines",
+    "guests": "How many people, including you?",
+    "which": "Which ceremonies will you attend?",
+    "message": "A note for the couple (optional)",
+    "submit": "Send reply",
+    "sending": "Sending…",
+    "thanksYes": "Thank you, {name}! Your reply has reached the family. See you there.",
+    "thanksNo": "Thank you for letting us know, {name}. You will be missed.",
+    "repliedBefore": "You replied as {name} on this phone.",
+    "replyAgain": "Reply for someone else",
+    "errName": "Please enter your name.",
+    "errPhone": "Please enter a valid phone number, or leave it empty.",
+    "errCeremony": "Please choose at least one ceremony.",
+    "errClosed": "Replies for this invitation are closed.",
+    "errGeneric": "Something went wrong. Please try again.",
+    "previewNote": "This is a preview, so replies are switched off.",
+    "madeWith": "Made with Lagan",
+    "makeYours": "Make your own card",
+    "share": "Share",
+    "copied": "Link copied",
+    "dateReveal": {
+      "foil": {
+        "hint": "Scratch here",
+        "label": "Reveal date"
+      },
+      "gulal": {
+        "hint": "Brush away the gulal to see the date",
+        "label": "Reveal the date"
+      },
+      "shadow": {
+        "hint": "Move your finger to light up the date",
+        "label": "Reveal the date"
+      },
+      "seal": {
+        "hint": "Tap the seal to break it",
+        "label": "Break the seal"
+      },
+      "lotus": {
+        "hint": "Tap the lotus to open it",
+        "label": "Open the lotus"
+      },
+      "gate": {
+        "hint": "Slide the knob to open the gates",
+        "label": "Open the gates"
+      },
+      "scroll": {
+        "hint": "Slide the tassel to unroll the scroll",
+        "label": "Unroll the scroll"
+      }
+    },
+    "backToTop": "Back to top",
+    "dayPlan": "Day plan",
+    "dress": "What to wear",
+    "until": "until",
+    "inDays": "in {n} days",
+    "inOneDay": "Tomorrow",
+    "memoriesTitle": "Memories",
+    "memoriesBody": "A few moments from our story.",
+    "openPhoto": "Open photo",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "closePhoto": "Close photo",
+    "photoOf": "{n} of {total}",
+    "photoCredits": "Photo credits",
+    "goToPhoto": "Go to photo {n}",
+    "travelTitle": "Travel, stay and contact",
+    "gettingThere": "Getting there",
+    "whereToStay": "Where to stay",
+    "questions": "Questions?",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "yearRail": "Jump to a year",
+    "filmstrip": "All photos",
+    "showPhoto": "Show photo {n}",
+    "story": "The story",
+    "videoTitle": "Wedding Film",
+    "videoBody": "A glimpse into our celebration and memories.",
+    "videoPlay": "Play film",
+    "videoPause": "Pause film",
+    "videoMute": "Mute sound",
+    "videoUnmute": "Unmute sound",
+    "ourPhotosTitle": "Our Moments",
+    "ourPhotosBody": "More moments from our journey together.",
+    "photoWall": "Photo wall",
+    "layoutHorizontal": "Horizontal view",
+    "layoutVertical": "Vertical view",
+    "scrollHint": "Scroll to explore",
+    "navHero": "Invitation",
+    "navMessage": "Blessings",
+    "navCeremonies": "Ceremonies",
+    "navMemories": "Memories",
+    "navVideo": "Film",
+    "navTravel": "Travel",
+    "navRsvp": "RSVP",
+    "navClose": "Sign-off",
+    "prevSection": "Previous section",
+    "nextSection": "Next section",
+    "auspiciousDayTitle": "The Auspicious Wedding Day",
+    "auspiciousDayKicker": "Save the date",
+    "untilMomentTitle": "Time remaining until the auspicious hour",
+    "coupleTitle": "Bride & Groom",
+    "brideLabel": "The Bride",
+    "groomLabel": "The Groom",
+    "daughterOf": "Daughter of",
+    "sonOf": "Son of",
+    "patraTitle": "Cordial Invitation",
+    "musicLabel": "Mangal Dhun",
+    "sendInvite": "Share invitation",
+    "storyTitle": "Our Journey",
+    "storySubtitle": "Milestones along the way to forever.",
+    "vowsTitle": "Saptapadi · The Seven Vows",
+    "vowsSubtitle": "Seven sacred steps walked together around the holy fire.",
+    "eldersTitle": "With Blessings From",
+    "giftNoteTitle": "Warm Wishes",
+    "muhurtaLabel": "Shubh Muhurat",
+    "wardrobeLabel": "Celebration Attire",
+    "feastLabel": "Feast & Hospitality",
+    "ritualLabel": "Sacred Ritual",
+    "spotlightLabel": "Main Muhurat Ceremony",
+    "hospitalityLabel": "Family Welcome",
+    "arrangementsTitle": "Guest Care & Event Arrangements",
+    "arrangementsSubtitle": "Every comfort, shuttle, music ensemble, and dining detail prepared for our guests.",
+    "valetLabel": "Arrival & Parking",
+    "musicEnsembleLabel": "Live Folk Music",
+    "seatingLabel": "Mandap Seating",
+    "viewMap": "View on map",
+    "heroFormats": {
+      "arch-shrine": "Temple Arch",
+      "letter-seal": "Wax-Seal Folio",
+      "editorial-split": "Editorial Split",
+      "sacred-mandala": "Mandala Altar",
+      "botanical-folio": "Silk Botanical"
+    }
+  },
+  "invitations": {
+    "metaTitle": "Online wedding invitations",
+    "kicker": "Online wedding card",
+    "title": "Wedding cards that open before your eyes",
+    "subtitle": "One link for every guest. Choose from {count} animated designs. Each opens in its own way, keeps the date under gold foil, and gives every ceremony its own time, place and map.",
+    "seeSample": "Open the sample card",
+    "makeYours": "Make yours",
+    "free": "Free for couples on Lagan",
+    "featuresTitle": "Everything guests need, in one link",
+    "features": [
+      {
+        "t": "Nepali and English",
+        "b": "Guests switch language with one tap. Names are shown in both scripts."
+      },
+      {
+        "t": "BS and AD dates",
+        "b": "Every date appears in Bikram Sambat and AD, with the weekday and a Nepali time of day."
+      },
+      {
+        "t": "Every ceremony",
+        "b": "Mehendi, Haldi, Janti, Wedding, Reception: each gets its own time, place, map and calendar button."
+      },
+      {
+        "t": "Replies you can count",
+        "b": "Guests reply in the card. You see who is coming and the headcount for each ceremony."
+      },
+      {
+        "t": "Personal links",
+        "b": "Add a name to the link and the card greets that guest or family by name."
+      },
+      {
+        "t": "Linked to your vendors",
+        "b": "Book your venue on Lagan and the card links straight to it."
+      }
+    ],
+    "designsTitle": "Pick a design",
+    "designsBody": "{count} designs, one link. Each has its own opening, colours and movement. Tap one for a live preview.",
+    "allDesigns": "All designs",
+    "previewing": "Previewing the {name} design",
+    "useDesign": "Use this design",
+    "filterAll": "All ({count})",
+    "filterPhotoreal": "Photoreal",
+    "filterDoors": "Doors & Envelopes",
+    "filterFloral": "Floral & Garden",
+    "filterSacred": "Sacred Fire & Mandala",
+    "liveMotionOn": "Live video openings: On",
+    "liveMotionOff": "Hover to play openings",
+    "replaySpotlight": "Replay opening",
+    "openFullPreview": "Open full live invitation",
+    "designs": {
+      "dhoka": {
+        "name": "Dhoka",
+        "blurb": "Lacquered red doors with brass rings, a toran of mango leaves and marigolds, and two lit kalash. The doors swing open and you step through.",
+        "cta": "Open the doors",
+        "note": "Each doorway opens as you reach it."
+      },
+      "envelope": {
+        "name": "Envelope",
+        "blurb": "A wine-red envelope sealed with gold wax. The seal pops, the flap lifts and the card slides out while gold dust drifts behind.",
+        "cta": "Open the envelope",
+        "note": "Each card unfolds as you reach it."
+      },
+      "himal": {
+        "name": "Himal",
+        "blurb": "Night over the mountains. The sun climbs between two snow peaks, the sky turns to dawn and prayer flags flutter overhead.",
+        "cta": "Let the sun rise",
+        "note": "The mist parts as you reach each one."
+      },
+      "diyo": {
+        "name": "Diyo",
+        "blurb": "A brass thali of clay lamps. Tap to light them one by one until a warm glow fills the screen, with lanterns rising behind.",
+        "cta": "Light the diyos",
+        "note": "Each one lights up as you reach it."
+      },
+      "kamal": {
+        "name": "Kamal",
+        "blurb": "A lotus bud on a still pond. The petals open layer by layer around a golden heart while ripples spread and little lamps drift.",
+        "cta": "Let the lotus bloom",
+        "note": "Each one surfaces as you reach it."
+      },
+      "mandala": {
+        "name": "Mandala",
+        "blurb": "Rings of saffron and violet petals unfurl from a bud and keep turning slowly, with a vast mandala behind the card.",
+        "cta": "Unfold the mandala",
+        "note": "Each one opens like a ring as you reach it."
+      },
+      "mehendi": {
+        "name": "Mehendi",
+        "blurb": "A henna design sketched in dots. Tap and the vines draw themselves, the leaves fill in, and leaves drift down the page.",
+        "cta": "Draw the mehendi",
+        "note": "Each one blooms as you reach it."
+      },
+      "gulabi": {
+        "name": "Gulabi",
+        "blurb": "A blush-pink arch on a deep rose backdrop. The gold outline draws itself, lanterns drop in on their strings and swing, and the blossoms open.",
+        "cta": "Hang the lanterns",
+        "note": "Each one drops in as you reach it."
+      },
+      "phuldwar": {
+        "name": "Phuldwar",
+        "blurb": "A gate of marigold garlands under an ivory crest. The hanging garlands sway and part to a warm glow while petals fall.",
+        "cta": "Part the garlands",
+        "note": "Each one blooms open as you reach it."
+      },
+      "durbar": {
+        "name": "Durbar",
+        "blurb": "A golden palace gate between ivory pillars, tied with a satin bow under climbing roses. The bow comes undone and the gates slide apart.",
+        "cta": "Untie the bow",
+        "note": "Each card unfolds as you reach it."
+      },
+      "jaimala": {
+        "name": "Jaimala",
+        "blurb": "A marigold garland and a rose garland glide together and interlock in the middle, with petals drifting down on a haldi-yellow backdrop.",
+        "cta": "Exchange the garlands",
+        "note": "Each one glides in as you reach it."
+      },
+      "bagaincha": {
+        "name": "Bagaincha",
+        "blurb": "A white garden pavilion among watercolour leaves. The leaves grow in, warm light fills the pavilion and butterflies wander across.",
+        "cta": "Enter the garden",
+        "note": "Each one grows in as you reach it."
+      },
+      "resham": {
+        "name": "Resham",
+        "blurb": "Crimson silk drapes under a marigold garland. They gather to either side and a golden light blooms behind them.",
+        "cta": "Draw the curtains",
+        "note": "The silk parts as you reach each one."
+      },
+      "agni": {
+        "name": "Agni",
+        "blurb": "The sacred fire of the vedi. Tap to kindle it: flames rise from the havan kunda under a marigold mandap with banana plants, sparks fly and warm light fills the screen.",
+        "cta": "Kindle the sacred fire",
+        "note": "Each one glows into view as you reach it."
+      },
+      "saptapadi": {
+        "name": "Saptapadi",
+        "blurb": "Seven steps around the sacred fire. The flame rises, a spark of light walks the ring and lights seven lotus marks one by one, then the glow fills the screen.",
+        "cta": "Take the seven steps",
+        "note": "Each one lights up as you reach it."
+      },
+      "sindoor": {
+        "name": "Sindoor",
+        "blurb": "An enamelled brass sindoor box. The lid lifts away, vermilion powder billows up in a cloud and its glow fills the screen.",
+        "cta": "Apply the sindoor",
+        "note": "Each card unfolds as you reach it."
+      },
+      "saubhagya": {
+        "name": "Saubhagya",
+        "blurb": "A carved Newar gate hung with marigolds and a brass kalash of flowers at each side. The red doors swing open on Shri Ganesh, then a red and gold card, with the date under gold foil and a painted doorway for each ceremony.",
+        "cta": "Open the gate",
+        "note": "Each doorway opens as you reach it."
+      },
+      "shree": {
+        "name": "Shree",
+        "blurb": "Royal heritage in plum and antique gold. A golden Ganesh sits in a cusped arch under three hanging brass diyas; gold dust drifts upward and the mantra develops in gold. Tap and the lotus opens, light fills the arch and the card follows.",
+        "cta": "Open the invitation",
+        "note": "Each ceremony glows in as you reach it."
+      },
+      "rajmahal": {
+        "name": "Raj Mahal",
+        "blurb": "A symmetrical palace at dusk: golden pillars, jharokha windows and hanging lamps over two carved doors. They swing slowly open on a lit courtyard with a mandap, Shri Ganesh and drifting petals.",
+        "cta": "Open the palace doors",
+        "note": "Each ceremony arrives like a new room."
+      }
+    },
+    "howTitle": "How it works",
+    "steps": [
+      "Add your names, families and ceremonies.",
+      "Share one link on WhatsApp, Viber or Messenger.",
+      "Watch replies arrive and plan the headcount."
+    ],
+    "stubNote": "Creating your own card needs a couple account, which arrives with sign-in in phase 3. The sample shows the full guest experience.",
+    "photoreal": "Photoreal",
+    "stationeryTitle": "Stationery templates",
+    "stationeryKicker": "Featured · 9 animated invitations",
+    "stationeryBody": "{count} handcrafted invitation experiences: a velvet envelope, a palace gate under a golden mandala, a pair of peacocks, a bansuri night, a cinematic Ganesh Ji and peacock film, a typewriter, a heritage scroll and more. All of them read one set of wedding details, which you can edit and share.",
+    "stationeryGallery": "See all {count}",
+    "stationeryEdit": "Edit the details",
+    "stationeryPreview": "Preview",
+    "stationeryCustomize": "Customize with your details"
+  },
+  "replies": {
+    "metaTitle": "Guest replies",
+    "title": "Guest replies",
+    "privateNote": "Keep this page's link private: anyone with it can see your replies.",
+    "viewCard": "View the card",
+    "coming": "Coming",
+    "declined": "Can't come",
+    "people": "People coming",
+    "perCeremony": "Headcount by ceremony",
+    "none": "No replies yet. Share your link to start collecting them.",
+    "shareTitle": "Share with guests",
+    "shareBody": "Send this link to everyone, or add a name so the card greets them personally.",
+    "personalLabel": "Guest or family name (optional)",
+    "personalPlaceholder": "e.g. Ram mama and family",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "thName": "Name",
+    "thReply": "Reply",
+    "thPeople": "People",
+    "thCeremonies": "Ceremonies",
+    "thMessage": "Message",
+    "thWhen": "Received",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "login": {
+    "title": "Sign in to Lagan",
+    "subtitle": "Couples and vendors sign in here",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "e.g. 9800000000",
+    "sendOtp": "Send OTP",
+    "otpLabel": "Enter the 6-digit code",
+    "otpPlaceholder": "000000",
+    "verify": "Verify and sign in",
+    "google": "Sign in with Google",
+    "or": "or",
+    "errPhone": "Please enter a valid Nepal phone number.",
+    "errOtp": "Invalid or expired code. Please try again.",
+    "errGeneric": "Something went wrong. Please try again later.",
+    "sending": "Sending code...",
+    "verifying": "Verifying...",
+    "notConfigured": "Sign-in isn't set up on this site yet."
+  },
+  "dashboard": {
+    "title": "Workspace Dashboard",
+    "clientPortal": "Client Studio",
+    "adminPortal": "Admin Console",
+    "previewCard": "Preview live card",
+    "saveChanges": "Save changes",
+    "savedToast": "Changes saved cleanly",
+    "resetDemo": "Reset demo data",
+    "exportCsv": "Export CSV",
+    "tabs": {
+      "overview": "Overview",
+      "designer": "Card & Sections",
+      "ceremonies": "Ceremonies",
+      "guests": "Guests & RSVPs",
+      "planner": "Vendors & Checklist",
+      "adminAnalytics": "Platform Overview",
+      "adminVendors": "Vendors & Approval",
+      "adminInvites": "Invitations Registry",
+      "adminReviews": "Reviews Moderation",
+      "adminSystem": "System & Locales"
+    },
+    "stats": {
+      "totalGuests": "Total Headcount",
+      "confirmedFamilies": "Confirmed Replies",
+      "declined": "Declined",
+      "daysRemaining": "Days to Wedding",
+      "totalVendors": "Listed Vendors",
+      "verifiedVendors": "Verified Partners",
+      "pendingApprovals": "Pending Review",
+      "featuredTier": "Featured Placements",
+      "totalRsvps": "Collected RSVPs",
+      "citiesCovered": "Cities Active"
+    },
+    "client": {
+      "subtitle": "Manage your invitation card, interactive sections, ceremonies, guest RSVPs, and wedding checklist.",
+      "designTemplate": "Choose Invitation Theme ({count} templates)",
+      "coupleInfo": "Couple, Parents & Hosts Details",
+      "brideName": "Bride Full Name",
+      "brideParents": "Bride's Parents",
+      "brideHome": "Bride's Hometown",
+      "groomName": "Groom Full Name",
+      "groomParents": "Groom's Parents",
+      "groomHome": "Groom's Hometown",
+      "hostsLabel": "Host Families Line",
+      "patraLabel": "Invitation Letter Message",
+      "hashtagLabel": "Wedding Hashtag",
+      "closingNoteLabel": "Blessings / Gift Request Note",
+      "sectionsTitle": "Section Options & Visibility",
+      "sectionsHint": "Toggle optional invitation modules on or off to tailor your guest experience.",
+      "addCeremony": "Add ceremony",
+      "addGuest": "Add manual guest RSVP",
+      "searchGuests": "Search guest or phone…",
+      "filterAll": "All",
+      "filterAttending": "Coming",
+      "filterDeclined": "Declined",
+      "checklistTitle": "Wedding Planning Checklist",
+      "addTaskPlaceholder": "Add new preparation task…",
+      "addTask": "Add task",
+      "shortlistTitle": "Recommended Wedding Vendors",
+      "browseDirectory": "Browse full directory"
+    },
+    "sectionNames": {
+      "showPatra": "Cordial Letter Card (Patra)",
+      "showCouplePair": "Bride & Groom Showcase",
+      "showStory": "Our Journey Timeline",
+      "showDateSection": "Scratch Reveal, Calendar & Countdown",
+      "showSaptapadi": "Sacred Vows (Saptapadi)",
+      "showCeremonies": "Ceremony Details & Maps",
+      "showMemories": "Memories 3D Coverflow",
+      "showVideo": "Wedding Cinema Film",
+      "showTravel": "Travel, Stay & Contacts",
+      "showRsvp": "Guest RSVP Form",
+      "showPhotoWall": "Our Moments 3D Arc Strip",
+      "showGiftNote": "Warm Blessings & Hashtag Note",
+      "showMusic": "Mangal Dhun Flute Soundtrack"
+    },
+    "admin": {
+      "subtitle": "Platform governance, vendor verification queue, reviews moderation, and multi-locale diagnostics.",
+      "searchVendors": "Search vendors by name or city…",
+      "allStatuses": "All statuses",
+      "approve": "Verify",
+      "reject": "Reject",
+      "toggleFeatured": "Toggle Featured",
+      "vendorStatus": "Verification",
+      "vendorTier": "Tier",
+      "vendorActions": "Actions",
+      "categoryCoverage": "Vendors by Category",
+      "cityDistribution": "Geographic Presence",
+      "removeReview": "Remove",
+      "systemHealth": "System Integrity & Locale Health Check",
+      "activeStorage": "Active Storage Engine",
+      "supportedLocales": "Active Interface Locales",
+      "designsCount": "Registered Animation Templates",
+      "bsRange": "BS Calendar Range"
+    }
+  }
+}

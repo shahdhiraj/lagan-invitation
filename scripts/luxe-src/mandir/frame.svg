@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <!-- The carved gate frame, with a transparent arched opening where the doors are (x 82-278, y 196-526).
+       Placeholder art: replace with a cut-out photo of a carved wooden gate on the same 360 x 640 canvas. -->
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22100a"/>
+      <stop offset="0.25" stop-color="#4a2614"/>
+      <stop offset="0.5" stop-color="#5c3019"/>
+      <stop offset="0.75" stop-color="#4a2614"/>
+      <stop offset="1" stop-color="#22100a"/>
+    </linearGradient>
+    <linearGradient id="woodV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5c3019"/>
+      <stop offset="1" stop-color="#2b140b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a5f12"/>
+      <stop offset="0.4" stop-color="#f4d27a"/>
+      <stop offset="1" stop-color="#8a5f12"/>
+    </linearGradient>
+    <radialGradient id="boss" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fff0bd"/>
+      <stop offset="0.5" stop-color="#cf9d34"/>
+      <stop offset="1" stop-color="#5e3e0c"/>
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1a0503" flood-opacity="0.6"/>
+    </filter>
+    <g id="flower">
+      <circle r="6.5" fill="none" stroke="url(#gold)" stroke-width="1"/>
+      <circle r="3.2" fill="url(#boss)"/>
+    </g>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <!-- the whole frame as one shape with the arched doorway cut out (evenodd) -->
+    <path fill-rule="evenodd" fill="url(#wood)" d="
+      M40 560 V176 C40 120 70 86 120 78 L150 60 C164 48 196 48 210 60 L240 78 C290 86 320 120 320 176 V560 Z
+      M82 526 V262 C82 226 126 196 180 196 C234 196 278 226 278 262 V526 Z"/>
+    <!-- plinth and steps -->
+    <rect x="28" y="552" width="304" height="18" rx="2" fill="url(#woodV)"/>
+    <rect x="18" y="568" width="324" height="14" rx="2" fill="#2b140b"/>
+    <path d="M28 553 H332" stroke="url(#gold)" stroke-width="1.2"/>
+
+    <!-- gold inlay tracing the opening and the outer edge -->
+    <path d="M82 526 V262 C82 226 126 196 180 196 C234 196 278 226 278 262 V526" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+    <path d="M72 540 V262 C72 220 122 186 180 186 C238 186 288 220 288 262 V540" fill="none" stroke="url(#gold)" stroke-width="0.8" opacity="0.8"/>
+    <path d="M46 556 V178 C46 124 76 92 122 84 L152 66 C165 56 195 56 208 66 L238 84 C284 92 314 124 314 178 V556" fill="none" stroke="url(#gold)" stroke-width="1" opacity="0.7"/>
+
+    <!-- carved rosettes down both posts -->
+    <g>
+      <use href="#flower" x="58" y="300"/><use href="#flower" x="58" y="340"/><use href="#flower" x="58" y="380"/>
+      <use href="#flower" x="58" y="420"/><use href="#flower" x="58" y="460"/><use href="#flower" x="58" y="500"/>
+      <use href="#flower" x="302" y="300"/><use href="#flower" x="302" y="340"/><use href="#flower" x="302" y="380"/>
+      <use href="#flower" x="302" y="420"/><use href="#flower" x="302" y="460"/><use href="#flower" x="302" y="500"/>
+    </g>
+    <!-- carved band across the arch -->
+    <g fill="url(#boss)">
+      <circle cx="104" cy="152" r="3"/><circle cx="128" cy="126" r="3"/><circle cx="156" cy="110" r="3"/>
+      <circle cx="180" cy="106" r="3.6"/><circle cx="204" cy="110" r="3"/><circle cx="232" cy="126" r="3"/><circle cx="256" cy="152" r="3"/>
+    </g>
+    <path d="M96 170 C112 128 146 112 180 112 C214 112 248 128 264 170" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <!-- crest: a small gajur (finial) at the top -->
+    <path d="M168 58 C168 40 192 40 192 58 Z" fill="url(#gold)"/>
+    <rect x="176" y="22" width="8" height="20" rx="3" fill="url(#gold)"/>
+    <circle cx="180" cy="18" r="6" fill="url(#boss)"/>
+
+    <!-- brass bells hanging inside the arch -->
+    <g stroke="url(#gold)" stroke-width="0.8">
+      <path d="M110 214 V232"/><path d="M250 214 V232"/>
+    </g>
+    <path d="M104 238 C104 230 116 230 116 238 L118 242 H102 Z" fill="url(#boss)"/>
+    <path d="M244 238 C244 230 256 230 256 238 L258 242 H242 Z" fill="url(#boss)"/>
+  </g>
+</svg>

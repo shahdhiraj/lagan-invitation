@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "./system.css";
+
+:root {
+  --font-mukta: "Mukta", system-ui, sans-serif;
+  --font-rozha: "Rozha One", serif;
+  --font-tiro: "Tiro Devanagari Hindi", serif;
+}
+
+/*
+ * Design tokens for the site (everything outside the invitation cards). They mirror :root in system.css, which holds
+ * the full set, as literal hex: Tailwind utilities and designs/meta.test.ts read them from here.
+ * Text colours meet 4.5:1 on white and on blush.
+ */
+@theme {
+  --color-paper: #ffffff;
+  --color-card: #ffffff;
+  --color-blush: #fff6f7;
+  --color-blush-100: #fdedf0;
+  --color-blush-200: #f9dde3;
+  --color-ink: #22141a;
+  --color-muted: #574550;
+  --color-subtle: #76646c;
+  --color-field: #a08a91;
+  --color-line: #f1e3e7;
+  --color-line-2: #e6d1d8;
+  --color-accent: #a8123a;
+  --color-accent-dark: #8e0f31;
+  --color-night: #2a0c16;
+  --color-rose-300: #f2b8c6;
+  --color-err: #b42318;
+  --color-err-wash: #fdecec;
+  --color-ok: #25693a;
+  /* Older names, kept so existing classes follow the system's accent. */
+  --color-vermilion: #a8123a;
+  --color-vermilion-dark: #8e0f31;
+  --color-marigold: #a8123a;
+  --color-marigold-soft: #fdedf0;
+  --color-leaf: #25693a;
+  --color-leaf-soft: #e8f3eb;
+  --color-booked: #f9dde3;
+  --color-blocked: #ece6e8;
+  --color-tentative: #fbe9c2;
+
+  /* Invitation (Dhoka design). gold-ink and vermilion meet 4.5:1 on cream; gold-light meets it on maroon. */
+  --color-maroon: #5c0f0b;
+  --color-lacquer: #8c1a12;
+  --color-gold: #d4a537;
+  --color-gold-light: #f3d98b;
+  --color-gold-ink: #7a5a10;
+  --color-cream: #fbf3e2;
+
+  /*
+   * Invitation colour roles. These are the Dhoka values; every other design overrides them on its
+   * `data-invite` wrapper (src/components/invite/designs/meta.ts, which a test keeps in step with this block).
+   */
+  --color-stage: #5c0f0b;
+  --color-stage-deep: #3a0806;
+  --color-stage-glow: #8c1a12;
+  --color-on-stage: #f3d98b;
+  --color-surface: #fbf3e2;
+  --color-surface-soft: #fdf1d6;
+  --color-brand: #a8231b;
+  --color-brand-dark: #861a14;
+  --color-trim: #d4a537;
+  --color-trim-ink: #7a5a10;
+
+  /* Geist for Latin; Mukta carries Devanagari body text. Instrument Serif is Latin-only, so Tiro takes Nepali headlines. */
+  --font-sans: "Geist", var(--font-mukta), system-ui, sans-serif;
+  --font-display: "Instrument Serif", var(--font-tiro), Georgia, serif;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  /* Instrument Serif only exists at weight 400: never fake a bold. */
+  font-synthesis-weight: none;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* Devanagari needs extra line height; keep Nepali text at least as large as English */
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+:lang(ne) body,
+body:lang(ne),
+:lang(hi) body,
+body:lang(hi) {
+  font-size: 1.0625rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* On an invitation's dark stage and gate the accent red disappears, so keep a warm gold ring there. */
+#invite-gate :focus-visible,
+[data-invite] :focus-visible {
+  outline-color: #e8a317;
+}
+
+/* ---------- invitation animations ---------- */
+@keyframes dhoka-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 1; }
+  30% { transform: scale(0.92, 1.08) rotate(-3deg); opacity: 0.9; }
+  60% { transform: scale(1.05, 0.95) rotate(2deg); opacity: 1; }
+}
+.dhoka-flame { animation: dhoka-flicker 1.6s ease-in-out infinite; }
+
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.95; }
+  100% { transform: translate3d(var(--drift, 30px), 108vh, 0) rotate(var(--spin, 540deg)); opacity: 0; }
+}
+.petal { animation: petal-fall var(--dur, 4s) cubic-bezier(.35,.1,.55,1) var(--delay, 0s) forwards; }
+
+@keyframes petal-fall-loop {
+  0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.72; }
+  50% { transform: translate3d(var(--drift, 40px), 52vh, 0) rotate(calc(var(--spin, 360deg) * 0.5)); opacity: 0.76; }
+  88% { opacity: 0.68; }
+  100% { transform: translate3d(calc(var(--drift, 40px) * -0.45), 108vh, 0) rotate(var(--spin, 360deg)); opacity: 0; }
+}
+.petal-loop { animation: petal-fall-loop var(--dur, 14s) linear var(--delay, 0s) infinite; }
+
+@keyframes rise-in {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.rise-in { animation: rise-in 0.9s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-on-stage) 55%, transparent); }
+  50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-on-stage) 0%, transparent); }
+}
+.glow-pulse { animation: glow-pulse 2.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    /* Without this, an `infinite` animation would loop every 0.01ms and strobe. */
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Native form controls inherit the app font */
+input,
+select,
+button,
+textarea {
+  font: inherit;
+}
+
+/* iOS Safari zooms the whole page when a focused field's text is under 16px, and the reset above lets small surrounding
+   text (a 14px label) shrink a field. On touch screens a field that only inherits its size never goes below 16px.
+   It has the reset's weight (one element name) and comes after it, so it beats the reset but loses to any class rule:
+   a field a stylesheet sizes on purpose keeps that size. Desktop is unchanged. */
+@media (pointer: coarse) {
+  input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="color"])),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+.maplibregl-popup-content {
+  font-family: var(--font-sans);
+  border-radius: 10px;
+}

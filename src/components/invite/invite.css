@@ -1,0 +1,1299 @@
+/*
+ * Motion and backgrounds for the invitation designs.
+ *
+ * How it works: the closed gate (InviteShell) or a gallery thumbnail (DesignThumb) puts
+ *   data-stage="closed|opening|entering"   and   data-open   (present once the tap has happened)
+ * on a wrapper. The gate artwork is static markup; the selectors below animate it from that state, so the
+ * artwork needs no JavaScript of its own. Colours come from the palette roles (--color-stage, --color-brand…)
+ * that each design sets on its [data-invite] wrapper.
+ *
+ * Global CSS is not unloaded when you navigate, so every selector here is prefixed (inv-, env-…).
+ * Reduced motion: globals.css shortens every transition and runs animations once; the ambient layers are hidden below.
+ */
+
+/* ---------- shared keyframes ---------- */
+@keyframes inv-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes inv-spin { to { transform: rotate(360deg); } }
+@keyframes inv-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes inv-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+
+.inv-twinkle { animation: inv-twinkle 3s ease-in-out infinite; }
+.inv-bob { animation: inv-bob 3.6s ease-in-out infinite; }
+.inv-spin-slow { animation: inv-spin var(--dur, 60s) linear infinite var(--dir, normal); }
+.inv-spin-rev { --dir: reverse; }
+/* SVG groups pivot on the origin of their own coordinate system; the emblems are centred on it. */
+.inv-svg-origin { transform-origin: 0 0; }
+
+/* ---------- stage and gate backgrounds ---------- */
+.inv-stage {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-stage);
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-on-stage) 12%, transparent) 1px, transparent 0),
+    radial-gradient(ellipse at 50% 0%, var(--color-stage-glow) 0%, var(--color-stage) 60%, var(--color-stage-deep) 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+[data-invite="envelope"] .inv-stage,
+[data-invite="himal"] .inv-stage {
+  background-image: linear-gradient(180deg, var(--color-stage-glow) 0%, var(--color-stage) 45%, var(--color-stage-deep) 100%);
+  background-size: 100% 100%;
+}
+[data-invite="himal"] .inv-stage {
+  background-image: linear-gradient(180deg, var(--color-stage-deep) 0%, var(--color-stage) 50%, var(--color-stage-glow) 100%);
+}
+.inv-gate-bg {
+  background-color: var(--color-stage);
+  background-image: radial-gradient(ellipse at 50% 45%, var(--color-stage-glow) 0%, var(--color-stage) 55%, var(--color-stage-deep) 100%);
+}
+
+/* The tappable artwork: shrinks away into the card as the gate fades. */
+.inv-gate-art {
+  perspective: 1100px;
+  container-type: inline-size;
+  transition: transform 900ms ease-in, opacity 900ms ease-in;
+}
+[data-stage="entering"] .inv-gate-art { transform: scale(2.6); opacity: 0; }
+/* The artwork takes whatever height the heading and the button leave, so neither is ever pushed off the screen. */
+.inv-gate-stage { container-type: size; flex: 1 1 0; min-height: 0; width: 100%; margin-block: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.inv-gate-stage > .inv-gate-art {
+  --art-w: min(var(--art-max), 88vw, calc(100cqh * var(--art-aspect) / (1 + var(--art-rise))));
+  width: var(--art-w);
+  aspect-ratio: var(--art-aspect);
+  margin-top: calc(var(--art-w) * var(--art-rise) / var(--art-aspect));
+}
+/* Narrow phones: the music button keeps its icon only, so the top row stays on one line. */
+@media (max-width: 419px) {
+  .inv-gate-top .inv-music-btn { min-width: 44px; justify-content: center; padding-inline: 8px; }
+  .inv-gate-top .inv-music-btn .tracking-wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* ---------- Dhoka ---------- */
+.inv-dhoka-leaf { transition: transform 1600ms cubic-bezier(0.6, 0.04, 0.3, 1); }
+[data-open] .inv-dhoka-leaf-l { transform: rotateY(-112deg); }
+[data-open] .inv-dhoka-leaf-r { transform: rotateY(112deg); }
+
+/* ---------- Envelope ---------- */
+.inv-env { position: absolute; inset: 0; perspective: 1100px; animation: inv-float 5s ease-in-out infinite; }
+.inv-env > * { position: absolute; }
+.inv-env-back {
+  inset: 0; z-index: 1; border-radius: 6px;
+  background: color-mix(in srgb, var(--color-brand) 52%, #000);
+  box-shadow: 0 28px 40px -14px rgb(0 0 0 / 0.45);
+}
+.inv-env-card {
+  left: 6%; top: 7%; width: 88%; height: 84%; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1.4cqw; padding-top: 5cqw;
+  text-align: center; border-radius: 4px; border: 1px solid var(--color-trim); background: var(--color-surface);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.2);
+  transition: transform 1000ms cubic-bezier(0.3, 0.7, 0.2, 1) 1200ms;
+}
+[data-open] .inv-env-card { transform: translateY(-50%); }
+.inv-env-card-mark { width: 9cqw; height: 9cqw; }
+.inv-env-card-title { margin: 0; font-size: 5.4cqw; line-height: 1.15; color: var(--color-brand); }
+.inv-env-card-names { margin: 0; font-size: 5.6cqw; line-height: 1.15; color: var(--color-ink); }
+.inv-env-card-rule { width: 38%; height: 1px; background: var(--color-trim); }
+.inv-env-pocket { inset: 0; z-index: 3; width: 100%; height: 100%; }
+.inv-env-tri-l, .inv-env-tri-r { fill: color-mix(in srgb, var(--color-brand) 80%, #000); }
+.inv-env-tri-b { fill: color-mix(in srgb, var(--color-brand) 90%, #fff); }
+.inv-env-fold { fill: none; stroke: color-mix(in srgb, var(--color-trim) 65%, transparent); stroke-width: 1.2; stroke-linejoin: round; }
+.inv-env-flap {
+  left: 0; top: 0; width: 100%; height: 55%; z-index: 4;
+  transform-origin: 50% 0; transform-style: preserve-3d;
+  transition: transform 600ms ease, z-index 0s linear 0s, opacity 300ms ease;
+}
+/* Lifts after the seal pops, drops behind the card once it has passed the vertical, then fades away. */
+[data-open] .inv-env-flap {
+  transform: rotateX(180deg); z-index: 1; opacity: 0;
+  transition: transform 850ms cubic-bezier(0.5, 0, 0.2, 1) 450ms, z-index 0s linear 880ms, opacity 500ms ease 1250ms;
+}
+.inv-env-face { inset: 0; width: 100%; height: 100%; backface-visibility: hidden; }
+.inv-env-face-in { transform: rotateY(180deg); }
+.inv-env-flap-out { fill: color-mix(in srgb, var(--color-brand) 94%, #fff); }
+.inv-env-flap-in { fill: var(--color-surface-soft); }
+.inv-env-lining { fill: none; stroke: color-mix(in srgb, var(--color-trim) 70%, transparent); stroke-width: 1; }
+.inv-env-seal {
+  left: 50%; top: 55%; z-index: 6; width: 17%; aspect-ratio: 1;
+  translate: -50% -50%;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.35));
+  animation: env-seal-pulse 2.6s ease-in-out infinite;
+}
+[data-open] .inv-env-seal { animation: env-seal-pop 600ms ease-in forwards; }
+@keyframes env-seal-pulse { 0%, 100% { scale: 1; } 50% { scale: 1.07; } }
+@keyframes env-seal-pop { 0% { scale: 1; opacity: 1; } 35% { scale: 1.3; opacity: 1; } 100% { scale: 0.2; opacity: 0; } }
+
+/* ---------- Himal ---------- */
+/* The photograph is held in a night exposure; on tap it opens to dawn while the camera eases back. */
+.inv-hm-photo { filter: brightness(0.5) saturate(0.6) contrast(1.05); transform: scale(1.16); transform-origin: 59% 56%; transition: filter 2.8s ease-in-out 0.2s, transform 5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s; }
+[data-open] .inv-hm-photo { filter: none; transform: scale(1); }
+.inv-hm-veil { opacity: 0.4; transition: opacity 2.6s ease-in-out 0.2s; }
+[data-open] .inv-hm-veil { opacity: 0; }
+.inv-hm-stars { transition: opacity 1.6s ease 0.1s; }
+[data-open] .inv-hm-stars { opacity: 0; }
+.inv-hm-bloom { opacity: 0; transform: translate(-50%, -50%) scale(0.3); transition: opacity 2.4s ease 0.7s, transform 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s; }
+[data-open] .inv-hm-bloom { opacity: 0.9; transform: translate(-50%, -50%) scale(1.25); }
+@media (prefers-reduced-motion: reduce) { .inv-hm-photo { transform: none; } }
+.inv-himal-dawn { opacity: 0; transition: opacity 2.2s ease-in-out 0.2s; }
+[data-open] .inv-himal-dawn { opacity: 1; }
+.inv-himal-stars { transition: opacity 1.4s ease 0.1s; }
+[data-open] .inv-himal-stars { opacity: 0; }
+.inv-himal-sun { transition: transform 2.2s cubic-bezier(0.25, 0.6, 0.2, 1) 0.25s; }
+[data-open] .inv-himal-sun { transform: translateY(-100px); }
+.inv-himal-halo { transform-origin: 155px 330px; transform: scale(0.5); opacity: 0; transition: transform 2.2s ease 0.4s, opacity 2s ease 0.4s; }
+[data-open] .inv-himal-halo { transform: scale(1.3); opacity: 1; }
+.inv-himal-rays { transform-origin: 155px 330px; opacity: 0; transition: opacity 1.2s ease 1.3s; animation: inv-spin 50s linear infinite; }
+[data-open] .inv-himal-rays { opacity: 0.9; }
+.inv-himal-glow { opacity: 0; transition: opacity 2s ease 1s; }
+[data-open] .inv-himal-glow { opacity: 0.6; }
+.inv-himal-cloud { animation: inv-himal-cloud linear infinite; }
+@keyframes inv-himal-cloud { from { transform: translateX(-90px); } to { transform: translateX(400px); } }
+.inv-himal-flag { transform-box: fill-box; transform-origin: 0 0; animation: inv-wave 2.4s ease-in-out infinite; }
+@keyframes inv-wave {
+  0%, 100% { transform: skewY(-7deg) scaleX(1); }
+  50% { transform: skewY(7deg) scaleX(0.86); }
+}
+
+/* ---------- Diyo ---------- */
+/* The thali waits dim; on tap the brass brightens and a glow blooms round each lamp in turn. */
+.inv-dy-photo { filter: brightness(0.46) saturate(0.75); transition: filter 2.2s ease-in-out 0.2s; }
+[data-open] .inv-dy-photo { filter: brightness(1.08) saturate(1.1); }
+.inv-dy-aura { opacity: 0; transition: opacity 2s ease 0.6s; }
+[data-open] .inv-dy-aura { opacity: 0.55; }
+.inv-dy-halo {
+  width: 30%; aspect-ratio: 1; translate: -50% -58%; opacity: 0; transform: scale(0.2); pointer-events: none;
+  background: radial-gradient(circle, #fff3c4 0%, #ffc45acc 22%, #ff9a2a55 48%, #ff9a2a00 70%);
+  mix-blend-mode: screen;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--i) * 0.34s), opacity 0.6s ease calc(0.25s + var(--i) * 0.34s);
+}
+[data-open] .inv-dy-halo { opacity: 1; transform: scale(1); animation: inv-dy-flicker 1.7s ease-in-out calc(1.6s + var(--i) * 0.2s) infinite; }
+@keyframes inv-dy-flicker { 0%, 100% { opacity: 1; } 35% { opacity: 0.78; } 70% { opacity: 0.95; } }
+.inv-dy-hint { width: 9%; aspect-ratio: 1; translate: -50% -58%; animation: inv-diyo-hint 2.4s ease-out infinite; }
+[data-open] .inv-dy-hint { display: none; }
+.inv-diyo-flood { transform: scale(0); transition: transform 1.6s cubic-bezier(0.5, 0, 0.3, 1) 1.9s; }
+[data-open] .inv-diyo-flood { transform: scale(16); }
+@keyframes inv-diyo-hint { 0% { transform: scale(0.6); opacity: 0.8; } 100% { transform: scale(1.9); opacity: 0; } }
+.inv-diyo-ember { opacity: 0; }
+[data-open] .inv-diyo-ember { animation: inv-ember 2.6s ease-out infinite; }
+@keyframes inv-ember { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(6px, -64px); opacity: 0; } }
+
+/* ---------- Kamal ---------- */
+/* --a is each petal's open angle; --k scales it (nearly shut while closed, full when open). */
+.inv-kamal-petal {
+  --k: 0.12;
+  transform-origin: 0 0;
+  transform: rotate(calc(var(--a) * var(--k) * 1deg)) scale(var(--s));
+  transition: transform 1.5s cubic-bezier(0.3, 0.8, 0.2, 1) var(--d, 0s);
+}
+[data-open] .inv-kamal-petal { --k: 1; }
+.inv-kamal-pod { opacity: 0; transition: opacity 1s ease 1.3s; }
+[data-open] .inv-kamal-pod { opacity: 1; }
+.inv-kamal-corona { animation: inv-twinkle 2.4s ease-in-out infinite; }
+.inv-kamal-ripple { transform-box: fill-box; transform-origin: center; animation: inv-kamal-ripple 4.2s ease-out infinite; }
+@keyframes inv-kamal-ripple { 0% { transform: scale(0.3); opacity: 0.85; } 100% { transform: scale(1.9); opacity: 0; } }
+
+/* ---------- Mandala ---------- */
+/* Ring 1 is innermost. Closed: a small bud (outer rings hidden). Open: each ring unfurls, inner rings first. */
+.inv-mandala-ring {
+  transform-origin: 0 0;
+  transform: scale(0.3) rotate(calc(var(--i) * -46deg));
+  opacity: clamp(0, calc(4 - var(--i)), 1);
+  transition:
+    transform 1.7s cubic-bezier(0.3, 0.7, 0.2, 1) calc((var(--i) - 1) * 0.14s),
+    opacity 0.8s ease calc((var(--i) - 1) * 0.14s);
+}
+[data-open] .inv-mandala-ring { transform: none; opacity: 1; }
+.inv-mandala-spin { transform-origin: 0 0; animation: inv-spin var(--dur, 60s) linear infinite var(--dir, normal); }
+
+/* ---------- Mehendi ---------- */
+.inv-mh-ghost { opacity: 0.4; }
+.inv-mh-ghost path { fill: none; stroke: #e7a652; stroke-width: 1.3; stroke-dasharray: 1.5 4; stroke-linecap: round; }
+.inv-mh-ghost circle { fill: #e7a652; }
+.inv-mh-live { filter: drop-shadow(0 0 0 rgb(233 178 102 / 0)); transition: filter 1.2s ease 2.2s; }
+[data-open] .inv-mh-live { filter: drop-shadow(0 0 4px rgb(233 178 102 / 0.55)); }
+.inv-mh-line {
+  fill: none; stroke: #e9b266; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.3s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s);
+}
+[data-open] .inv-mh-line { stroke-dashoffset: 0; }
+.inv-mh-fill { fill: #d98e3d; stroke: #e9b266; stroke-width: 1.2; opacity: 0; transition: opacity 0.9s ease var(--d, 0s); }
+[data-open] .inv-mh-fill { opacity: 1; }
+.inv-mh-dot {
+  fill: #f0c27a; transform-box: fill-box; transform-origin: center; transform: scale(0);
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0s);
+}
+[data-open] .inv-mh-dot { transform: scale(1); }
+
+/* ---------- ambient layers (behind the page) ---------- */
+@media (prefers-reduced-motion: reduce) { .inv-ambient { display: none; } }
+
+.inv-spark {
+  position: absolute; opacity: 0; background: var(--color-trim);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: inv-spark 4s ease-in-out infinite;
+}
+@keyframes inv-spark {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 0.85; transform: scale(1) rotate(45deg); }
+}
+.inv-cloud {
+  position: absolute; left: 0;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.2), transparent);
+  animation: inv-drift linear infinite;
+}
+@keyframes inv-drift { from { transform: translateX(-70vw); } to { transform: translateX(110vw); } }
+.inv-lantern {
+  position: absolute; bottom: -40px; opacity: 0;
+  border-radius: 45% 45% 35% 35% / 55% 55% 30% 30%;
+  background: linear-gradient(#ffe4a0, #ff9a2e 60%, #e0560a);
+  box-shadow: 0 0 18px 6px rgb(255 160 50 / 0.5);
+  animation: inv-rise linear infinite;
+}
+@keyframes inv-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8% { opacity: 0.9; }
+  50% { transform: translate(var(--sway), -58vh); }
+  92% { opacity: 0.8; }
+  100% { transform: translate(calc(var(--sway) * -1), -118vh); opacity: 0; }
+}
+.inv-pond-ripple {
+  position: absolute; opacity: 0; border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--color-trim) 60%, transparent);
+  animation: inv-ripple-page ease-out infinite;
+}
+@keyframes inv-ripple-page { 0% { transform: scale(0.15); opacity: 0.8; } 100% { transform: scale(1); opacity: 0; } }
+.inv-firefly {
+  position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #ffe9a0;
+  box-shadow: 0 0 10px 3px rgb(255 233 160 / 0.7);
+  animation: inv-firefly ease-in-out infinite;
+}
+@keyframes inv-firefly {
+  0%, 100% { transform: translate(0, 0); opacity: 0.15; }
+  50% { transform: translate(var(--dx), var(--dy)); opacity: 1; }
+}
+.inv-leaf { position: absolute; top: -30px; opacity: 0.55; border-radius: 0 100% 0 100%; animation: inv-fall linear infinite; }
+@keyframes inv-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin)); }
+}
+
+/* ---------- ceremony reveals (CeremonyCard) & compositor hints ---------- */
+.inv-ambient { contain: strict; transform: translateZ(0); }
+.inv-parallax-img { will-change: transform; transform: translate3d(0, 0, 0); }
+.inv-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 45;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--color-trim), color-mix(in srgb, var(--color-trim) 65%, #fff));
+  pointer-events: none;
+  will-change: transform;
+}
+.inv-reveal {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease,
+    clip-path 1.1s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.inv-reveal-rise[data-pending] { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.97); }
+.inv-reveal-unfold { transform-origin: 50% 0; }
+.inv-reveal-unfold[data-pending] { opacity: 0; transform: perspective(900px) rotateX(-70deg); }
+.inv-reveal-iris { clip-path: circle(150% at 50% 35%); }
+.inv-reveal-iris[data-pending] { clip-path: circle(0% at 50% 35%); }
+.inv-curtain {
+  position: absolute; top: 0; bottom: 0; width: 50.5%; pointer-events: none;
+  background: linear-gradient(90deg, #dfe8f7, #ffffff 55%, #cdd9f0);
+  transition: transform 1.2s cubic-bezier(0.6, 0.04, 0.3, 1);
+}
+.inv-curtain-l { left: 0; transform: translateX(-101%); }
+.inv-curtain-r { right: 0; transform: translateX(101%); }
+[data-pending] > .inv-curtain { transform: none; }
+/* Resham's curtains are red silk, not mist. */
+[data-invite="resham"] .inv-curtain {
+  background: repeating-linear-gradient(90deg, #8e1226 0 9px, #c2263a 9px 19px, #7a0e20 19px 28px);
+}
+/* Gulabi's cards drop in like the lanterns, with a little bounce. */
+.inv-reveal-drop { transition: transform 1.1s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.6s ease; }
+.inv-reveal-drop[data-pending] { opacity: 0; transform: translateY(-42px) rotate(-1.5deg); }
+
+/* ---------- Gulabi ---------- */
+/* The gold outline draws itself (pathLength is 1, so one dash value fits every length). */
+.inv-gu-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s; }
+.inv-gu-line-outer { transition-delay: 0.5s; }
+[data-open] .inv-gu-line { stroke-dashoffset: 0; }
+/* Lanterns wait above the card, unseen, then drop on their strings and settle into a swing. */
+.inv-gu-drop {
+  opacity: 0; transform: translateY(var(--up));
+  transition: transform 1.1s cubic-bezier(0.3, 1.45, 0.5, 1) var(--d), opacity 0.3s ease var(--d);
+}
+[data-open] .inv-gu-drop { opacity: 1; transform: none; }
+.inv-gu-swing { transform-origin: 0 0; animation: inv-gu-swing 3.4s ease-in-out var(--sd, 0s) infinite alternate; }
+@keyframes inv-gu-swing { from { transform: rotate(-2.6deg); } to { transform: rotate(2.6deg); } }
+.inv-gu-bloom {
+  transform-origin: 0 0; transform: scale(calc(var(--s) * 0.28)) rotate(-35deg);
+  transition: transform 1.5s cubic-bezier(0.3, 1.3, 0.4, 1) var(--d);
+}
+[data-open] .inv-gu-bloom { transform: scale(var(--s)) rotate(0deg); }
+
+/* ---------- Phuldwar ---------- */
+.inv-ph-move { transition: transform 1.7s cubic-bezier(0.55, 0.05, 0.25, 1) var(--d, 0s); }
+[data-open] .inv-ph-move { transform: translateX(var(--dx)); transition-delay: calc(0.3s + var(--d, 0s)); }
+.inv-ph-sway { transform-origin: 0 142px; animation: inv-ph-sway 4.2s ease-in-out infinite alternate; }
+@keyframes inv-ph-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+
+/* ---------- Durbar ---------- */
+/* First the bow comes undone and falls, then the gates slide into the pillars. */
+.inv-du-gate { transition: transform 1.8s cubic-bezier(0.6, 0.04, 0.3, 1) 1s; }
+[data-open] .inv-du-gate-l { transform: translateX(-80px); }
+[data-open] .inv-du-gate-r { transform: translateX(80px); }
+.inv-du-bow { transform-origin: 0 0; transition: transform 1s cubic-bezier(0.5, 0, 0.8, 0.4), opacity 0.7s ease 0.3s; }
+[data-open] .inv-du-bow { transform: translateY(70px) rotate(18deg) scale(0.7); opacity: 0; }
+.inv-du-band { transition: opacity 0.6s ease 0.5s, transform 0.8s ease 0.5s; }
+[data-open] .inv-du-band { opacity: 0; transform: translateY(24px); }
+
+/* ---------- Jaimala ---------- */
+.inv-ja-slide { transition: transform 1.8s cubic-bezier(0.4, 0.1, 0.2, 1) 0.15s; }
+[data-open] .inv-ja-slide-l { transform: translateX(32px); }
+[data-open] .inv-ja-slide-r { transform: translateX(-32px); }
+.inv-ja-spark { opacity: 0; }
+[data-open] .inv-ja-spark { animation: inv-twinkle 1.5s ease-in-out infinite; }
+.inv-ja-spin { transform-origin: 0 0; animation: inv-spin 40s linear infinite; }
+.inv-ja-spin-r { animation-direction: reverse; }
+.inv-ja-halo { opacity: 0; transition: opacity 1.2s ease 1.4s; }
+[data-open] .inv-ja-halo { opacity: 1; }
+.inv-ja-core {
+  transform-origin: 0 0; transform: scale(0.2); opacity: 0;
+  transition: transform 1.2s cubic-bezier(0.3, 1.5, 0.5, 1) 1.6s, opacity 0.8s ease 1.6s;
+}
+[data-open] .inv-ja-core { transform: scale(1); opacity: 1; }
+
+/* ---------- Bagaincha ---------- */
+/* --a is each leaf's angle, --s its size; --k scales the size (small while closed). */
+.inv-bg-sway { transform-origin: 0 0; animation: inv-bg-sway 6s ease-in-out infinite alternate; }
+@keyframes inv-bg-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+.inv-bg-leaf {
+  --k: 0.15;
+  transform-origin: 0 0;
+  transform: rotate(calc(var(--a) * 1deg)) scale(calc(var(--s) * var(--k)));
+  transition: transform 1.4s cubic-bezier(0.3, 0.9, 0.3, 1) var(--d, 0s);
+}
+[data-open] .inv-bg-leaf { --k: 1; }
+.inv-bg-light { opacity: 0; transition: opacity 1.4s ease 1.2s; }
+[data-open] .inv-bg-light { opacity: 1; animation: inv-bg-glow 3s ease-in-out 2.6s infinite alternate; }
+@keyframes inv-bg-glow { from { opacity: 0.75; } to { opacity: 1; } }
+
+/* ---------- Resham ---------- */
+.inv-rs-d { transition: transform 2s cubic-bezier(0.6, 0.04, 0.3, 1) 0.45s, filter 2s ease 0.45s; }
+.inv-rs-d-l { transform-origin: 0 0; }
+.inv-rs-d-r { transform-origin: 100% 0; }
+[data-open] .inv-rs-d { transform: scaleX(0.2); filter: brightness(0.82); }
+.inv-rs-bloom { translate: -50% -50%; opacity: 0.35; transform: scale(0.6); transition: opacity 1.8s ease 0.6s, transform 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s; }
+[data-open] .inv-rs-bloom { opacity: 1; transform: scale(1.1); }
+.inv-rs-spark { opacity: 0; transition: opacity 1s ease 1.4s; }
+[data-open] .inv-rs-spark { opacity: 1; }
+
+/* ---------- more ambient ---------- */
+.inv-leaf-petal { border-radius: 60% 40% 60% 40%; }
+.inv-butterfly { position: absolute; left: -40px; opacity: 0; animation: inv-flutter linear infinite; }
+@keyframes inv-flutter {
+  0% { transform: translate(0, 0) rotate(8deg); opacity: 0; }
+  6% { opacity: 1; }
+  25% { transform: translate(30vw, -16vh) rotate(-10deg); }
+  50% { transform: translate(58vw, 6vh) rotate(12deg); }
+  75% { transform: translate(84vw, -14vh) rotate(-8deg); }
+  94% { opacity: 1; }
+  100% { transform: translate(112vw, -4vh) rotate(6deg); opacity: 0; }
+}
+.inv-wing { transform-origin: 12px 10px; animation: inv-flap 0.38s ease-in-out infinite alternate; }
+@keyframes inv-flap { from { transform: scaleX(1); } to { transform: scaleX(0.25); } }
+
+/* ---------- paper ---------- */
+/*
+ * Card stock, layered over the surface colour. Textures are tiny inline SVG noise tiles, kept faint so text contrast
+ * stays as tested: lokta (Nepal's handmade daphne paper: long fibres and flecks), cotton (fine grain), linen
+ * (a woven crosshatch) and silk (fine threads with a slow moving sheen). Every paper darkens a touch at the edges.
+ */
+.inv-paper {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.12 0.5 0 0 0 -0.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --edge: radial-gradient(ellipse at 50% 45%, transparent 58%, rgb(110 70 25 / 0.1) 100%);
+  background-image: var(--edge), var(--grain);
+}
+.inv-paper-lokta {
+  background-image:
+    var(--edge),
+    radial-gradient(circle at 12% 14%, rgb(255 248 232 / 0.28), transparent 44%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.025 0.11' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.36 0 0 0 0 0.18 0.55 0 0 0 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.38 0 0 0 0 0.26 0 0 0 0 0.1 1.1 0 0 0 -0.78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    var(--grain);
+}
+.inv-paper-cotton {
+  background-image:
+    var(--edge),
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 0.32), transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.32 0 0 0 0 0.2 0.28 0 0 0 -0.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),
+    var(--grain);
+}
+.inv-paper-linen {
+  background-image:
+    var(--edge),
+    repeating-linear-gradient(0deg, rgb(110 88 45 / 0.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(110 88 45 / 0.045) 0 1px, transparent 1px 3px),
+    var(--grain);
+}
+.inv-paper-silk {
+  background-image:
+    linear-gradient(112deg, rgb(255 255 255 / 0) 28%, rgb(255 255 255 / 0.35) 50%, rgb(255 255 255 / 0) 72%),
+    var(--edge),
+    repeating-linear-gradient(0deg, rgb(120 60 60 / 0.025) 0 1px, transparent 1px 2px);
+  background-size: 100% 100%, auto, auto;
+}
+
+/* ---------- typography on the card ---------- */
+.inv-eyebrow { font-size: 14px; letter-spacing: 0.01em; }
+.inv-eyebrow-caps { font-size: 11.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; }
+.inv-hairline { width: 72px; height: 1px; background: linear-gradient(90deg, transparent, var(--color-trim), transparent); }
+
+/* ---------- real fire (Agni, Diyo) ---------- */
+/* A turbulence displacement filter makes the flame edges lick and waver. Off for reduced motion. */
+.inv-fire { filter: var(--fire); }
+@media (prefers-reduced-motion: reduce) { .inv-fire { filter: none; } }
+
+/* ---------- Agni ---------- */
+.inv-ag-fire { transform-origin: 0 0; transform: scale(0.42, 0.34); transition: transform 1.4s cubic-bezier(0.25, 1.35, 0.4, 1) 0.2s; }
+[data-open] .inv-ag-fire { transform: none; }
+/* each flame layer flickers at its own pace, so they never move together */
+.inv-ag-l1, .inv-ag-l2, .inv-ag-l3, .inv-ag-l4 { transform-origin: 0 0; animation: inv-ag-flicker ease-in-out infinite alternate; }
+.inv-ag-l1 { animation-duration: 1.3s; }
+.inv-ag-l2 { animation-duration: 0.9s; animation-delay: -0.3s; }
+.inv-ag-l3 { animation-duration: 0.7s; animation-delay: -0.5s; }
+.inv-ag-l4 { animation-duration: 0.55s; animation-delay: -0.2s; }
+@keyframes inv-ag-flicker {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(0.96, 1.07) skewX(-3deg); }
+  60% { transform: scale(1.03, 0.94) skewX(2.5deg); }
+  100% { transform: scale(0.98, 1.04) skewX(-1deg); }
+}
+.inv-ag-glow { transform-box: fill-box; transform-origin: center; opacity: 0.55; transform: scale(0.75); transition: opacity 1.4s ease 0.3s, transform 1.6s ease 0.3s; animation: inv-ag-breathe 2.2s ease-in-out infinite alternate; }
+[data-open] .inv-ag-glow { opacity: 1; transform: scale(1.1); }
+@keyframes inv-ag-breathe { from { filter: brightness(0.9); } to { filter: brightness(1.12); } }
+.inv-ag-coal { animation: inv-twinkle 1.8s ease-in-out infinite; }
+.inv-ag-sparks { opacity: 0.35; transition: opacity 0.8s ease 0.5s; }
+[data-open] .inv-ag-sparks { opacity: 1; }
+.inv-ag-spark { animation: inv-ag-spark linear infinite; }
+@keyframes inv-ag-spark {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translate(var(--dx), -150px); opacity: 0; }
+}
+.inv-ag-smoke { opacity: 0; animation: inv-ag-smoke 6.6s ease-out infinite; }
+@keyframes inv-ag-smoke {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  20% { opacity: 0.16; }
+  100% { transform: translateY(-120px) scale(1.6, 1.3); opacity: 0; }
+}
+.inv-ag-leaf { transform-box: fill-box; transform-origin: 0 50%; animation: inv-ag-leaf 5s ease-in-out infinite alternate; }
+@keyframes inv-ag-leaf { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+.inv-ag-string { animation: inv-ag-sway 3.6s ease-in-out infinite alternate; }
+@keyframes inv-ag-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.inv-ag-flood { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 1.6s cubic-bezier(0.5, 0, 0.3, 1) 1.8s; }
+[data-open] .inv-ag-flood { transform: scale(12); }
+
+.inv-ember {
+  position: absolute; bottom: -20px; border-radius: 50%; opacity: 0;
+  background: #ffcf6a; box-shadow: 0 0 8px 2px rgb(255 140 30 / 0.75);
+  animation: inv-ember-rise linear infinite;
+}
+@keyframes inv-ember-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate(var(--sway), -55vh); opacity: 0.8; }
+  100% { transform: translate(calc(var(--sway) * -0.5), -110vh); opacity: 0; }
+}
+
+/* ---------- Saptapadi ---------- */
+/* Seven marks wait dim on the ring; the spark walks it once (linear, so its position matches each mark's --d). */
+.inv-sp-mark { transform-origin: 0 0; opacity: 0.35; transform: scale(0.7); transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d), opacity 0.4s ease var(--d); }
+[data-open] .inv-sp-mark { opacity: 1; transform: scale(1); }
+.inv-sp-halo { opacity: 0; transition: opacity 0.5s ease var(--d); }
+[data-open] .inv-sp-halo { opacity: 1; animation: inv-twinkle 2s ease-in-out calc(var(--d) + 0.6s) infinite; }
+.inv-sp-orbit { transform-origin: 0 0; opacity: 0; transform: rotate(90deg); transition: opacity 0.3s ease 0.7s; }
+[data-open] .inv-sp-orbit { opacity: 1; transform: rotate(398.57deg); transition: opacity 0.3s ease 0.7s, transform 1.9s linear 0.9s; }
+
+/* ---------- Sindoor ---------- */
+/* The lid parts from the base along its seam: it lifts, tips back and settles aside. */
+.inv-sd-lid { transform-origin: 80% 55%; transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s; }
+[data-open] .inv-sd-lid { transform: translate(14%, -42%) rotate(16deg); }
+.inv-sd-rim, .inv-sd-mound { opacity: 0; transform: scale(0.94); transition: opacity 0.4s ease 0.35s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s; }
+[data-open] .inv-sd-rim, [data-open] .inv-sd-mound { opacity: 1; transform: none; }
+.inv-sd-shadow { transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
+/* Powder: a cloud that blooms and rises, and flecks that fly out of the box. */
+.inv-sd-puff { opacity: 0; transform: translateY(18%) scale(0.2); filter: blur(7px); }
+[data-open] .inv-sd-puff { animation: inv-sd-puff 2.6s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) forwards; }
+@keyframes inv-sd-puff { 0% { opacity: 0; transform: translateY(24%) scale(0.2); } 30% { opacity: 0.95; } 100% { opacity: 0.85; transform: translateY(-34%) scale(1.55); } }
+.inv-sd-dust { opacity: 0; }
+[data-open] .inv-sd-dust { animation: inv-sd-dust ease-out infinite; }
+@keyframes inv-sd-dust { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 0.95; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+.inv-sd-flood { transform: translate(-50%, -50%) scale(0); transition: transform 1.6s cubic-bezier(0.5, 0, 0.3, 1) 2.3s; }
+[data-open] .inv-sd-flood { transform: translate(-50%, -50%) scale(16); }
+@media (prefers-reduced-motion: reduce) { [data-open] .inv-sd-puff { animation: none; opacity: 0.7; transform: none; } .inv-sd-dust { display: none; } }
+
+/* ---------- date reveals (DateReveal.tsx) ---------- */
+.inv-dr-hint {
+  position: absolute; left: 0; right: 0; bottom: 10px; z-index: 5; padding: 0 12px;
+  text-align: center; font-size: 13px; font-weight: 500; color: var(--color-trim-ink); pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+@keyframes inv-dr-pulse { 0%, 100% { scale: 1; } 50% { scale: 1.06; } }
+
+/* seal: four paper flaps held by a wax seal. Diagonal creases cross at the seal. */
+.inv-dr-seal { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; overflow: hidden; }
+.inv-dr-seal::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; transition: opacity 0.3s ease;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.6px), color-mix(in srgb, var(--color-trim) 75%, transparent) 50%, transparent calc(50% + 0.6px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.6px), color-mix(in srgb, var(--color-trim) 75%, transparent) 50%, transparent calc(50% + 0.6px));
+}
+.inv-dr-flap { position: absolute; inset: 0; transition: transform 1.1s cubic-bezier(0.6, 0, 0.3, 1) 0.3s, opacity 0.5s ease 1s; }
+.inv-dr-flap-t { clip-path: polygon(0 0, 100% 0, 50% 54%); background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-soft) 60%, #fff), var(--color-surface-soft)); }
+.inv-dr-flap-b { clip-path: polygon(0 100%, 100% 100%, 50% 46%); background: linear-gradient(0deg, color-mix(in srgb, var(--color-surface-soft) 80%, #000), var(--color-surface-soft)); }
+.inv-dr-flap-l { clip-path: polygon(0 0, 54% 50%, 0 100%); background: linear-gradient(90deg, color-mix(in srgb, var(--color-surface-soft) 88%, #000), var(--color-surface-soft)); }
+.inv-dr-flap-r { clip-path: polygon(100% 0, 46% 50%, 100% 100%); background: linear-gradient(270deg, color-mix(in srgb, var(--color-surface-soft) 88%, #000), var(--color-surface-soft)); }
+.inv-dr-seal.is-open::before { opacity: 0; }
+.inv-dr-seal.is-open .inv-dr-flap { opacity: 0; }
+.inv-dr-seal.is-open .inv-dr-flap-t { transform: translateY(-110%); }
+.inv-dr-seal.is-open .inv-dr-flap-b { transform: translateY(110%); }
+.inv-dr-seal.is-open .inv-dr-flap-l { transform: translateX(-110%); }
+.inv-dr-seal.is-open .inv-dr-flap-r { transform: translateX(110%); }
+.inv-dr-seal-mark {
+  position: absolute; left: 50%; top: 50%; z-index: 3; width: 76px; height: 76px; translate: -50% -50%;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35)); animation: inv-dr-pulse 2.4s ease-in-out infinite;
+}
+.inv-dr-seal.is-open .inv-dr-seal-mark { animation: inv-dr-crack 0.55s ease-in forwards; }
+@keyframes inv-dr-crack {
+  0% { scale: 1; rotate: 0deg; opacity: 1; }
+  30% { scale: 1.28; rotate: 7deg; opacity: 1; }
+  100% { scale: 0.1; rotate: -14deg; opacity: 0; }
+}
+.inv-dr-shard {
+  position: absolute; left: 50%; top: 50%; z-index: 4; width: 11px; height: 9px; margin: -5px; opacity: 0;
+  background: var(--color-brand); clip-path: polygon(0 20%, 70% 0, 100% 70%, 30% 100%);
+}
+.inv-dr-seal.is-open .inv-dr-shard { animation: inv-dr-shard 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.12s forwards; }
+@keyframes inv-dr-shard {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--r)); }
+}
+.inv-dr-seal.is-open .inv-dr-hint, .inv-dr-lotus.is-open .inv-dr-hint { opacity: 0; }
+
+/* lotus: a bud over the date; --a is each petal's open angle, --k scales it (nearly shut, then wide open) */
+.inv-dr-lotus {
+  position: absolute; inset: 0; width: 100%; padding: 0; border: 0; cursor: pointer;
+  background: radial-gradient(ellipse at 50% 75%, var(--color-surface-soft), var(--color-surface));
+  transition: opacity 0.9s ease 1.2s;
+}
+.inv-dr-lotus.is-open { opacity: 0; }
+.inv-dr-lotus-svg { position: absolute; left: 0; top: 4px; width: 100%; height: calc(100% - 22px); transform-origin: 50% 100%; animation: inv-dr-pulse 2.8s ease-in-out infinite; }
+.inv-dr-lotus.is-open .inv-dr-lotus-svg { animation: none; }
+.inv-dr-petal {
+  --k: 0.12;
+  transform-origin: 0 0; transform: rotate(calc(var(--a) * var(--k) * 1deg)) scale(var(--s));
+  transition: transform 1.3s cubic-bezier(0.3, 0.9, 0.3, 1) var(--d);
+}
+.inv-dr-lotus.is-open .inv-dr-petal { --k: 1.35; }
+.inv-dr-lotus-glow { fill: color-mix(in srgb, var(--color-trim) 55%, transparent); opacity: 0; transition: opacity 1s ease 0.8s; }
+.inv-dr-lotus-core { opacity: 0; transition: opacity 0.6s ease 1s; }
+.inv-dr-lotus.is-open .inv-dr-lotus-glow, .inv-dr-lotus.is-open .inv-dr-lotus-core { opacity: 1; }
+
+/* gate and scroll: --p (0 to 100) is how far the knob has been dragged */
+.inv-dr-slider.is-settling .inv-dr-gatepanel { transition: transform 0.6s cubic-bezier(0.5, 0, 0.2, 1); }
+.inv-dr-gatepanel {
+  position: absolute; top: 0; bottom: 0; z-index: 2; width: 50.4%; pointer-events: none;
+  background:
+    linear-gradient(var(--color-trim), var(--color-trim)) 0 20% / 100% 3px no-repeat,
+    linear-gradient(var(--color-trim), var(--color-trim)) 0 80% / 100% 3px no-repeat,
+    radial-gradient(circle at var(--cx) 50%, transparent 0 11px, var(--color-trim) 11px 13px, transparent 13px 19px, color-mix(in srgb, var(--color-trim) 60%, transparent) 19px 20px, transparent 20px),
+    repeating-linear-gradient(90deg, transparent 0 8px, color-mix(in srgb, var(--color-trim) 65%, transparent) 8px 10px),
+    linear-gradient(180deg, var(--color-brand), var(--color-brand-dark));
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--color-trim) 85%, transparent);
+}
+.inv-dr-gatepanel-l { left: 0; --cx: 100%; transform: translateX(calc(var(--p) * -1%)); }
+.inv-dr-gatepanel-r { right: 0; --cx: 0%; transform: translateX(calc(var(--p) * 1%)); }
+.inv-dr-gate .inv-dr-hint { color: var(--color-surface); text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+.inv-dr-hint-slide { bottom: 44px; z-index: 4; }
+
+.inv-dr-scroll .inv-dr-content { clip-path: inset(0 calc(100% - var(--p) * 1%) 0 0); }
+.inv-dr-scroll.is-done .inv-dr-content { clip-path: none; }
+.inv-dr-slider.is-settling .inv-dr-content, .inv-dr-slider.is-settling .inv-dr-rolled, .inv-dr-slider.is-settling .inv-dr-roller {
+  transition: clip-path 0.6s cubic-bezier(0.5, 0, 0.2, 1), left 0.6s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.inv-dr-rolled {
+  position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 1%); right: 0; z-index: 2;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.16), transparent 18%),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-surface-soft) 80%, #000) 0 3px, var(--color-surface-soft) 3px 7px);
+}
+.inv-dr-roller {
+  position: absolute; top: -3px; bottom: -3px; left: calc(var(--p) * 1%); z-index: 3; width: 20px; margin-left: -10px; border-radius: 10px;
+  background: linear-gradient(90deg, #7a5410, #f6d77a 38%, #fff3c4 50%, #b78a2a 78%, #7a5410);
+  box-shadow: 2px 0 8px rgb(0 0 0 / 0.3);
+}
+
+/* the knob: a native range input, restyled */
+.inv-dr-range {
+  position: absolute; left: 14px; bottom: 8px; z-index: 6; width: calc(100% - 28px); height: 34px; margin: 0;
+  background: transparent; cursor: grab; touch-action: none; -webkit-appearance: none; appearance: none;
+}
+.inv-dr-range:active { cursor: grabbing; }
+.inv-dr-range::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-trim) calc(var(--p) * 1%), color-mix(in srgb, var(--color-trim) 35%, transparent) 0);
+}
+.inv-dr-range::-moz-range-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-trim) calc(var(--p) * 1%), color-mix(in srgb, var(--color-trim) 35%, transparent) 0);
+}
+.inv-dr-range-gate::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 32px; height: 32px; margin-top: -14px; border-radius: 50%;
+  border: 2px solid #fff3c4; box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #e8b948 55%, #a8761a);
+}
+.inv-dr-range-gate::-moz-range-thumb {
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff3c4; box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #e8b948 55%, #a8761a);
+}
+/* a red tassel on a gold bead */
+.inv-dr-range-scroll::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 26px; height: 38px; margin-top: -17px; border: 0; background: transparent no-repeat center / contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 38'%3E%3Ccircle cx='13' cy='6' r='5' fill='%23e8b948' stroke='%23a8761a'/%3E%3Cpath d='M13 11 L6 36 H20Z' fill='%23c2263a'/%3E%3Cpath d='M9 16 L8 36 M13 14 V36 M17 16 L18 36' stroke='%23fff3c4' stroke-width='.8'/%3E%3C/svg%3E");
+}
+.inv-dr-range-scroll::-moz-range-thumb {
+  width: 26px; height: 38px; border: 0; border-radius: 0; background: transparent no-repeat center / contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 38'%3E%3Ccircle cx='13' cy='6' r='5' fill='%23e8b948' stroke='%23a8761a'/%3E%3Cpath d='M13 11 L6 36 H20Z' fill='%23c2263a'/%3E%3Cpath d='M9 16 L8 36 M13 14 V36 M17 16 L18 36' stroke='%23fff3c4' stroke-width='.8'/%3E%3C/svg%3E");
+}
+.inv-dr-range:focus-visible { outline: none; }
+.inv-dr-range:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--color-marigold); outline-offset: 2px; }
+.inv-dr-range:focus-visible::-moz-range-thumb { outline: 3px solid var(--color-marigold); outline-offset: 2px; }
+
+/* ---------- Saubhagya ---------- */
+/* The red doors hinge open; the sanctum behind them is dim until then, then Ganesh glows. */
+.inv-sb-leaf { transition: transform 1500ms cubic-bezier(0.6, 0.04, 0.3, 1); }
+[data-open] .inv-sb-leaf-l { transform: rotateY(-112deg); }
+[data-open] .inv-sb-leaf-r { transform: rotateY(112deg); }
+.inv-sb-ganesh { filter: brightness(0.55); transition: filter 1.6s ease 0.4s; }
+[data-open] .inv-sb-ganesh { filter: brightness(1.05); animation: inv-sb-glow 2.6s ease-in-out 2s infinite alternate; }
+@keyframes inv-sb-glow { from { filter: brightness(1); } to { filter: brightness(1.2); } }
+.inv-sb-rays { transform-origin: 150px 280px; animation: inv-spin 70s linear infinite; }
+.inv-sb-string { animation: inv-ph-sway 3.4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.5s); }
+.inv-sb-bell { transform-origin: 0 0; animation: inv-sb-bell 2.4s ease-in-out infinite alternate; }
+@keyframes inv-sb-bell { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+
+/* ---------- Shree ---------- */
+/* Ganesh glows brighter on tap, a burst of light fills the arch and the lotus opens petal by petal. */
+.inv-sh-ganesh { filter: brightness(0.92); transition: filter 1.4s ease 0.3s; }
+[data-open] .inv-sh-ganesh { filter: brightness(1.18) drop-shadow(0 0 10px rgb(244 182 91 / 0.65)); }
+.inv-sh-rays { transform-origin: 150px 226px; animation: inv-spin 90s linear infinite; }
+.inv-sh-burst { transform-origin: 150px 236px; opacity: 0; scale: 0.2; }
+[data-open] .inv-sh-burst { animation: inv-sh-burst 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+@keyframes inv-sh-burst { 0% { opacity: 0; scale: 0.2; } 35% { opacity: 0.95; } 100% { opacity: 0; scale: 3.4; } }
+.inv-sh-petal {
+  --k: 0.3; transform-box: fill-box; transform-origin: 50% 100%;
+  rotate: calc(var(--a) * var(--k) * 1deg); scale: 0.82;
+  transition: rotate 1.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 70ms), scale 1.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 70ms);
+}
+[data-open] .inv-sh-petal { --k: 1; scale: 1; }
+.inv-sh-flame { animation: inv-sh-flick 1.7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.6s); }
+@keyframes inv-sh-flick {
+  0% { scale: 1 1; rotate: 0deg; }
+  25% { scale: 0.94 1.09; rotate: -1.4deg; }
+  55% { scale: 1.05 0.95; rotate: 1deg; }
+  80% { scale: 0.97 1.07; rotate: -0.8deg; }
+  100% { scale: 1.02 1.03; rotate: 1.4deg; }
+}
+.inv-sh-glow { transform-box: fill-box; transform-origin: center; animation: inv-sh-pulse 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.5s); transition: scale 1.2s ease; }
+@keyframes inv-sh-pulse { from { opacity: 0.65; } to { opacity: 1; } }
+[data-open] .inv-sh-glow { scale: 1.7; }
+.inv-sh-hang { animation: inv-sh-sway 5.6s ease-in-out infinite alternate; }
+@keyframes inv-sh-sway { from { rotate: -2.4deg; } to { rotate: 2.4deg; } }
+.inv-sh-spark { opacity: 0; animation: inv-sh-rise var(--dur) linear infinite; animation-delay: var(--del); }
+@keyframes inv-sh-rise { 0% { translate: 0 0; opacity: 0; } 15% { opacity: 0.95; } 100% { translate: var(--dx) -150px; opacity: 0; } }
+.inv-sh-rosette { transform-box: fill-box; transform-origin: center; animation: inv-spin 48s linear infinite; }
+.inv-sh-mantra, .inv-rm-plaque { font-family: var(--font-display); animation: inv-sh-mantra 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+@keyframes inv-sh-mantra { from { opacity: 0; filter: blur(8px); translate: 0 6px; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+
+/* ---------- Raj Mahal ---------- */
+/* The doors swing slowly inward; the courtyard behind them is dim until then, then warms; Ganesh appears in his halo. */
+.inv-rm-leaf { transition: transform 2400ms cubic-bezier(0.55, 0.05, 0.25, 1) 0.2s; }
+[data-open] .inv-rm-leaf-l { transform: rotateY(-108deg); }
+[data-open] .inv-rm-leaf-r { transform: rotateY(108deg); }
+.inv-rm-court { filter: brightness(0.55) saturate(0.85); transition: filter 2.4s ease 0.5s; }
+[data-open] .inv-rm-court { filter: brightness(1.12) saturate(1.05); }
+.inv-rm-ganesh { opacity: 0.2; transform-origin: 150px 268px; scale: 0.92; transition: opacity 1.8s ease 1.1s, scale 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.1s; }
+[data-open] .inv-rm-ganesh { opacity: 1; scale: 1; }
+.inv-rm-window { fill: #4a1c0c; transition: fill 2s ease 0.9s; }
+[data-open] .inv-rm-window { fill: #f4b65b; }
+.inv-rm-sway { animation: inv-sh-sway 4.8s ease-in-out infinite alternate; }
+.inv-rm-flame { animation: inv-sh-flick 1.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.5s); }
+.inv-rm-lamp-glow, .inv-rm-fire-glow { transform-box: fill-box; transform-origin: center; animation: inv-sh-pulse 2.4s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * -0.5s); }
+.inv-rm-bulb { animation: inv-twinkle 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -0.32s); }
+.inv-rm-spark { opacity: 0; animation: inv-rm-rise var(--dur) linear infinite; animation-delay: var(--del); }
+@keyframes inv-rm-rise { 0% { translate: 0 0; opacity: 0; } 20% { opacity: 0.9; } 100% { translate: 6px -90px; opacity: 0; } }
+.inv-rm-petal { opacity: 0; }
+[data-open] .inv-rm-petal { animation: inv-rm-fall var(--dur) ease-in infinite; animation-delay: calc(1.4s + var(--del)); }
+@keyframes inv-rm-fall { 0% { translate: 0 0; rotate: 0deg; opacity: 0; } 12% { opacity: 0.95; } 100% { translate: 22px 250px; rotate: 300deg; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .inv-sh-rays, .inv-sh-flame, .inv-sh-glow, .inv-sh-hang, .inv-sh-spark, .inv-sh-rosette, .inv-sh-mantra, .inv-rm-plaque, .inv-rm-sway, .inv-rm-flame,
+  .inv-rm-lamp-glow, .inv-rm-fire-glow, .inv-rm-bulb, .inv-rm-spark, .inv-rm-petal { animation: none; }
+  .inv-sh-spark, .inv-rm-spark { opacity: 0; }
+  .inv-sh-petal, .inv-rm-leaf, .inv-rm-court, .inv-rm-ganesh, .inv-rm-window, .inv-sh-ganesh { transition: none; }
+}
+
+/* ---------- ceremony cards: a silhouette per design, and small interactions ---------- */
+.inv-card-wrap { perspective: 900px; }
+.inv-card {
+  position: relative; --mx: 50%; --my: 20%; --ry: 0deg;
+  filter: drop-shadow(0 12px 16px rgb(0 0 0 / 0.3));
+  rotate: 0 1 0 var(--ry); transition: rotate 0.8s cubic-bezier(0.22, 1, 0.36, 1), translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.inv-card[data-tracking] { transition: rotate 0.15s ease-out, translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), scale 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.inv-card:hover { translate: 0 -5px; }
+.inv-card:active { scale: 0.985; }
+.inv-card-body { position: relative; background-color: var(--color-surface); }
+.inv-card-sheen { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: soft-light; background: radial-gradient(70% 55% at var(--mx) var(--my), rgb(255 255 255 / 0.9), transparent 70%); transition: opacity 0.4s ease; }
+.inv-card:hover .inv-card-sheen { opacity: 0.55; }
+/* the gold border follows the silhouette and draws itself when the card appears */
+.inv-card-line { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; }
+.inv-card-line path { stroke-dasharray: 1; animation: inv-line-draw 1.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.inv-card[data-pending] .inv-card-line path { animation-play-state: paused; }
+@keyframes inv-line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .inv-card { rotate: none; transition: none; filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.28)); }
+  .inv-card:hover { translate: none; }
+  .inv-card-line path { animation: none; stroke-dasharray: none; }
+}
+
+/* ---------- ceremony details ---------- */
+.inv-plaque {
+  width: 6.8rem; margin-inline: auto; padding: 12px 10px 10px; text-align: center; color: #fff;
+  border: 2px solid var(--color-trim); border-radius: 3.4rem 3.4rem 0.85rem 0.85rem;
+  background: linear-gradient(180deg, var(--color-brand), var(--color-brand-dark));
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--color-trim) 30%, transparent), 0 6px 14px -8px rgb(0 0 0 / 0.5);
+}
+.inv-chip { display: inline-flex; align-items: center; min-height: 28px; margin-top: 10px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--color-brand-dark); background: color-mix(in srgb, var(--color-brand) 11%, transparent); }
+.inv-swatch { width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 0 2px var(--color-surface); transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.3s ease; transition-delay: calc(0.3s + var(--i) * 70ms); }
+.inv-card[data-pending] .inv-swatch { opacity: 0; transform: scale(0.3); }
+.inv-plan, .inv-travel { text-align: left; }
+.inv-plan { margin-top: 16px; border: 1px solid color-mix(in srgb, var(--color-trim) 55%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--color-surface-soft) 55%, transparent); }
+.inv-plan summary, .inv-travel summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; cursor: pointer; list-style: none; font-size: 15px; font-weight: 600; color: var(--color-brand); }
+.inv-plan summary::-webkit-details-marker, .inv-travel summary::-webkit-details-marker { display: none; }
+.inv-plan-chev { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+details[open] > summary > .inv-plan-chev { transform: rotate(180deg); }
+.inv-plan-list { margin: 0; padding: 0 16px 12px 16px; list-style: none; position: relative; }
+.inv-plan-list li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 10px; padding: 7px 0 7px 14px; font-size: 15px; line-height: 1.4; position: relative; border-left: 1px solid color-mix(in srgb, var(--color-trim) 70%, transparent); }
+.inv-plan-list li::before { content: ""; position: absolute; left: -4px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-brand); }
+.inv-plan-time { font-variant-numeric: tabular-nums; color: var(--color-trim-ink); font-weight: 500; }
+details[open] > .inv-plan-list { animation: inv-plan-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes inv-plan-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.inv-travel { border: 2px solid var(--color-trim); border-radius: 1.5rem; background: var(--color-surface); }
+.inv-travel[open] > summary { border-bottom: 1px solid color-mix(in srgb, var(--color-trim) 50%, transparent); }
+.inv-travel-grid { display: grid; gap: 22px; padding: 18px 18px 22px; }
+.inv-travel-grid h3 { font-family: var(--font-display); font-size: 24px; line-height: 1.2; color: var(--color-brand); }
+.inv-travel-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--color-brand); text-decoration: underline; text-underline-offset: 4px; }
+details[open] > .inv-travel-grid { animation: inv-plan-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ---------- photo memories ---------- */
+/* the row runs edge to edge, so neighbouring photos fade out instead of being cut off by the column */
+.inv-stage { overflow-x: clip; }
+.inv-bleed { width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-top: 8px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+@media (min-width: 1100px) { .inv-bleed { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); } }
+/* Two numbers animate the entrance: --spread fans the cards out from the centre, --vis fades them in. */
+@property --spread { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --vis { syntax: "<number>"; inherits: true; initial-value: 1; }
+/* The cover-flow. Card size and overlap follow the screen: a phone shows the centred card and slivers of its neighbours, a laptop shows five. */
+.inv-cf {
+  --mw: min(66vw, 17rem); --step-r: 0.78; --step: calc(var(--mw) * var(--step-r));
+  position: relative; padding: 26px 0 12px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none;
+}
+.inv-cf[data-drag] { cursor: grabbing; }
+.inv-cf:focus-visible { outline: 2px solid color-mix(in srgb, var(--color-on-stage) 70%, transparent); outline-offset: -4px; border-radius: 16px; }
+@media (min-width: 640px) { .inv-cf { --mw: 19rem; --step-r: 0.7; } }
+@media (min-width: 1100px) { .inv-cf { --mw: min(22rem, 27dvh * 1.6); --step-r: 0.66; padding-block: 34px 18px; } }
+.inv-cf-list { display: grid; justify-items: center; margin: 0; padding: 0; list-style: none; }
+.inv-memory {
+  --d: 0; grid-area: 1 / 1; width: var(--mw);
+  /* a card turns, shrinks and sinks away as it leaves the centre */
+  transform: translateX(calc(var(--d) * var(--step) * var(--spread))) perspective(1100px) translateZ(calc(min(abs(var(--d)), 2.5) * -80px)) rotateY(calc(clamp(-1, var(--d), 1) * -34deg)) scale(calc(1 - min(abs(var(--d)), 2.5) * 0.09));
+  opacity: calc(var(--vis) * clamp(0, 2.7 - abs(var(--d)), 1) * (1 - min(abs(var(--d)), 2) * 0.22));
+  will-change: transform;
+}
+.inv-cf:not([data-seen]) .inv-memory { --spread: 0; --vis: 0; }
+.inv-cf[data-seen] .inv-memory { transition: --spread 1.1s cubic-bezier(0.22, 1, 0.36, 1) calc(abs(var(--d)) * 90ms), --vis 0.8s ease calc(abs(var(--d)) * 90ms); }
+/* previous / next: always on a laptop, quiet on a phone where you swipe */
+.inv-cf-arrow { position: absolute; top: calc(26px + var(--mw) * 0.625); translate: 0 -50%; z-index: 200; display: none; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--color-on-stage) 45%, transparent); background: color-mix(in srgb, var(--color-stage-deep) 70%, transparent); backdrop-filter: blur(6px); color: var(--color-on-stage); cursor: pointer; transition: background-color 0.3s, transform 0.2s; }
+.inv-cf-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.inv-cf-arrow[data-side="prev"] { left: max(12px, calc(50% - var(--mw) * 1.9)); }
+.inv-cf-arrow[data-side="next"] { right: max(12px, calc(50% - var(--mw) * 1.9)); }
+.inv-cf-arrow:hover { background: color-mix(in srgb, var(--color-on-stage) 22%, transparent); }
+.inv-cf-arrow:active { transform: scale(0.92); translate: 0 -50%; }
+.inv-cf-arrow:focus-visible { outline: 2px solid var(--color-on-stage); outline-offset: 3px; }
+@media (min-width: 640px) { .inv-cf-arrow { display: grid; } }
+.inv-memory-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.38)); border-radius: 12px; }
+.inv-memory-btn:focus-visible { outline: 2px solid var(--color-on-stage); outline-offset: 4px; }
+/* parallax inside the frame, and the muted-to-colour "development" of the photo that reaches the centre */
+.inv-memory-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; scale: 1.22; translate: calc(var(--d) * -26px) 0; filter: saturate(0.5) brightness(0.8); transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease; will-change: translate; }
+.inv-memory[data-active] .inv-memory-img { scale: 1.3; filter: none; animation: inv-kb 12s ease-in-out infinite alternate; }
+.inv-memory-btn:hover .inv-memory-img { scale: 1.34; }
+@keyframes inv-kb { from { transform: translate(0, 0) scale(1); } to { transform: translate(-1.6%, -1.2%) scale(1.07); } }
+.inv-memory-shine { position: absolute; inset: -20% -60%; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.38) 50%, transparent 58%); transform: translateX(-70%); }
+.inv-memory[data-active] .inv-memory-shine { animation: inv-shine 1.3s 0.15s ease-out both; }
+@keyframes inv-shine { 0% { opacity: 1; transform: translateX(-70%); } 100% { opacity: 0; transform: translateX(70%); } }
+.inv-memory-year { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: #fff; background: rgb(20 8 6 / 0.55); backdrop-filter: blur(6px); }
+.inv-memory-cap { margin-top: 12px; min-height: 2.7em; text-align: center; font-size: 15px; line-height: 1.35; color: var(--color-on-stage); opacity: 0; transition: opacity 0.4s; }
+.inv-memory[data-active] .inv-memory-cap { opacity: 1; }
+
+/* the centred photo's details */
+.inv-mem-panel { max-width: 22rem; margin: 2px auto 0; padding: 0 12px; text-align: center; color: var(--color-on-stage); animation: inv-plan-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.inv-mem-count { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.08em; opacity: 0.85; }
+.inv-mem-count b { font-size: 34px; font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.inv-mem-place { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: var(--color-on-stage); }
+.inv-mem-story { margin-top: 6px; font-size: 15px; line-height: 1.5; color: color-mix(in srgb, var(--color-on-stage) 88%, transparent); text-wrap: pretty; }
+.inv-years { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.inv-year { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--color-on-stage) 40%, transparent); background: transparent; color: var(--color-on-stage); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.3s, color 0.3s, transform 0.2s; }
+.inv-year:hover { background: color-mix(in srgb, var(--color-on-stage) 14%, transparent); }
+.inv-year:active { transform: scale(0.96); }
+.inv-year[aria-pressed="true"] { background: var(--color-on-stage); color: var(--color-stage-deep); border-color: var(--color-on-stage); }
+.inv-year:focus-visible, .inv-lb-thumb:focus-visible { outline: 2px solid var(--color-on-stage); outline-offset: 3px; }
+.inv-dot-hit { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 44px; background: none; border: 0; cursor: pointer; }
+.inv-dot { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--color-on-stage) 40%, transparent); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s; }
+.inv-dot[data-on] { width: 20px; border-radius: 4px; background: var(--color-on-stage); }
+/* a ring on the dot itself, not a box around its whole tap area */
+.inv-dot-hit:focus-visible { outline: none; }
+.inv-dot-hit:focus-visible .inv-dot { box-shadow: 0 0 0 3px var(--color-stage-deep), 0 0 0 5px var(--color-on-stage); }
+
+/* The Remotion player's own fullscreen control is a 16px-wide button. Widen only its hit area; the icon stays centred. */
+.inv-cine-frame button[aria-label$="Fullscreen"] { min-width: 40px; display: inline-flex; align-items: center; justify-content: center; }
+.inv-lightbox { margin: auto; width: min(94vw, 46rem); max-height: 94dvh; padding: 0; border: 1px solid color-mix(in srgb, var(--color-trim) 60%, transparent); border-radius: 1.5rem; color: var(--color-on-stage); background: var(--color-stage-deep); overflow: hidden; }
+.inv-lightbox::backdrop { background: rgb(10 3 3 / 0.82); backdrop-filter: blur(4px); }
+.inv-lightbox[open] { animation: inv-lb-open 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes inv-lb-open { from { opacity: 0; transform: scale(0.94) translateY(12px); } to { opacity: 1; transform: none; } }
+.inv-lb-inner { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 16px; touch-action: pan-y; }
+.inv-lb-stage { display: grid; place-items: center; min-height: 12rem; overflow: hidden; border-radius: 1rem; background: rgb(0 0 0 / 0.35); }
+.inv-lb-img { max-width: 100%; max-height: min(64dvh, 34rem); object-fit: contain; animation: inv-lb-fade 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.inv-lb-img[data-dir="1"] { animation-name: inv-lb-next; }
+.inv-lb-img[data-dir="-1"] { animation-name: inv-lb-prev; }
+@keyframes inv-lb-fade { from { opacity: 0; scale: 0.97; } to { opacity: 1; scale: 1; } }
+@keyframes inv-lb-next { from { opacity: 0; translate: 44px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes inv-lb-prev { from { opacity: 0; translate: -44px 0; } to { opacity: 1; translate: 0 0; } }
+.inv-lb-cap { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.inv-lb-story { margin-top: 4px; max-width: 32rem; font-size: 15px; line-height: 1.5; color: color-mix(in srgb, var(--color-on-stage) 90%, transparent); }
+.inv-lb-strip { display: flex; gap: 6px; margin: 0; padding: 4px 2px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.inv-lb-strip::-webkit-scrollbar { display: none; }
+.inv-lb-thumb { display: block; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: pointer; opacity: 0.55; transition: opacity 0.3s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.inv-lb-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.inv-lb-thumb:hover { opacity: 0.85; }
+.inv-lb-thumb[aria-current="true"] { opacity: 1; transform: scale(1.08); box-shadow: 0 0 0 2px var(--color-on-stage); }
+.inv-lb-nav { display: flex; justify-content: center; gap: 12px; }
+.inv-lb-btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--color-trim) 70%, transparent); background: transparent; color: var(--color-on-stage); cursor: pointer; transition: background-color 0.25s, transform 0.2s; }
+.inv-lb-btn:hover { background: color-mix(in srgb, var(--color-trim) 22%, transparent); }
+.inv-lb-btn:active { transform: scale(0.94); }
+.inv-lb-btn:focus-visible { outline: 2px solid var(--color-on-stage); outline-offset: 3px; }
+.inv-lb-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Horizontal Desktop Scroll Experience & Photo Effects ---------- */
+.inv-horizontal-track {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-trim) 40%, transparent) transparent;
+}
+.inv-horizontal-track::-webkit-scrollbar {
+  height: 6px;
+}
+.inv-horizontal-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+.inv-horizontal-track::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-trim) 45%, transparent);
+  border-radius: 999px;
+}
+.inv-horizontal-track::-webkit-scrollbar-thumb:hover {
+  background: var(--color-trim);
+}
+
+/* Center active memory card glowing gold frame */
+.inv-memory[data-active], .inv-cf-3d-item[data-active] {
+  filter: drop-shadow(0 20px 35px rgb(0 0 0 / 0.75));
+}
+.inv-memory[data-active] .inv-card-line path:first-child,
+.inv-cf-3d-item[data-active] .inv-card-line path:first-child {
+  stroke: #f3d98b;
+  stroke-width: 3.5px;
+  filter: drop-shadow(0 0 10px rgba(243, 217, 139, 0.85));
+}
+.inv-memory[data-active] .inv-card-line path:last-child,
+.inv-cf-3d-item[data-active] .inv-card-line path:last-child {
+  stroke: #ffd700;
+  stroke-width: 1.5px;
+  stroke-opacity: 0.95;
+}
+.inv-memory:not([data-active]), .inv-cf-3d-item:not([data-active]) {
+  filter: brightness(0.68) saturate(0.5);
+  transition: filter 0.6s ease;
+}
+.inv-memory:not([data-active]):hover, .inv-cf-3d-item:not([data-active]):hover {
+  filter: brightness(0.88) saturate(0.85);
+}
+
+/* Nimtto Saubhagya 3D Coverflow Deck & Stage */
+.sbh-cf {
+  background: radial-gradient(90% 70% at 50% 48%, var(--color-stage-glow, #8a0e1a) 0%, var(--color-stage, #5e0a14) 55%, var(--color-stage-deep, #3a0509) 100%);
+  position: relative;
+}
+.inv-cf-3d-stage {
+  perspective: 1300px;
+  perspective-origin: 50% 46%;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+/* Pinned while the page scrolls: everything has to be on one screen, so the photos take the height that is left. */
+.inv-cf-3d-stage[data-pinned] { height: 100dvh; padding-block: 8px calc(8px + var(--inv-bottom-bar, 0px)); }
+.inv-cf-3d-stage[data-pinned] > .inv-cf-3d-view { flex: 1 1 0; height: auto; min-height: 0; }
+.inv-cf-3d-stage[data-pinned] .inv-mem-panel { min-height: 6.5rem; }
+.inv-cf-3d-deck {
+  transform-style: preserve-3d;
+  display: block;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.inv-cf-3d-item {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: var(--cf-card-w, min(78vw, 400px));
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.inv-cf-arrow-3d {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-stage-deep) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-on-stage) 60%, transparent);
+  color: var(--color-on-stage);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+.inv-cf-arrow-3d:hover {
+  background: color-mix(in srgb, var(--color-on-stage) 25%, transparent);
+  transform: scale(1.08);
+}
+.inv-cf-arrow-3d:active {
+  transform: scale(0.94);
+}
+.inv-cf-arrow-3d[data-side="prev"] { left: max(14px, 4vw); }
+.inv-cf-arrow-3d[data-side="next"] { right: max(14px, 4vw); }
+
+/* ---------- Horizontal Photo Strip ("Our Photos" / #wall) ---------- */
+.sbh-strip {
+  background: radial-gradient(90% 70% at 50% 48%, var(--color-stage-glow, #8a0e1a) 0%, var(--color-stage, #5e0a14) 55%, var(--color-stage-deep, #3a0509) 100%);
+  position: relative;
+}
+.sbh-strip__wrap {
+  position: relative;
+  width: 100%;
+}
+.sbh-strip__row {
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.sbh-strip__row::-webkit-scrollbar {
+  display: none;
+}
+.sbh-strip__row.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+.sbh-strip__it {
+  scroll-snap-align: center;
+}
+.sbh-strip.is-arc .sbh-strip__row {
+  position: relative;
+  overflow: visible;
+  transform-style: preserve-3d;
+  perspective-origin: 50% 50%;
+}
+.sbh-strip.is-arc .sbh-strip__it {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  scroll-snap-align: none;
+}
+.sbh-strip__b {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-stage-deep) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-on-stage) 50%, transparent);
+  color: var(--color-on-stage);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+  transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+}
+.sbh-strip__b:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-on-stage) 25%, transparent);
+  transform: scale(1.08);
+}
+.sbh-strip__b:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.sbh-strip__b:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.sbh-strip__b--prev {
+  left: max(8px, 2vw);
+}
+.sbh-strip__b--next {
+  right: max(8px, 2vw);
+}
+.sbh-strip__bar {
+  background: color-mix(in srgb, var(--color-on-stage) 20%, transparent);
+  width: min(220px, 50vw);
+  height: 3px;
+  margin: 0 auto;
+  border-radius: 999px;
+  position: relative;
+  overflow: hidden;
+}
+.sbh-strip__bar i {
+  display: block;
+  background: var(--color-trim, #d4af37);
+  height: 100%;
+  border-radius: 999px;
+  will-change: transform, width;
+}
+
+/* ---------- Animation cards: Gold foil text, Scratch nudge, Calendar, Cinema, RSVP ---------- */
+.inv-gold-foil {
+  background: linear-gradient(
+    180deg,
+    var(--color-on-stage) 0%,
+    color-mix(in srgb, var(--color-on-stage) 88%, var(--color-trim)) 54%,
+    var(--color-on-stage) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.inv-cal-card {
+  background: var(--color-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--color-trim),
+    inset 0 0 0 6px var(--color-surface),
+    inset 0 0 0 7px color-mix(in srgb, var(--color-brand) 42%, transparent);
+}
+
+.inv-facts {
+  background: color-mix(in srgb, var(--color-surface-soft) 72%, #fff);
+  box-shadow:
+    inset 0 0 0 1px var(--color-trim),
+    inset 0 0 0 4px var(--color-surface),
+    inset 0 0 0 5px color-mix(in srgb, var(--color-brand) 30%, transparent);
+}
+
+.inv-rsvp-card {
+  box-shadow:
+    0 0 0 1px var(--color-trim),
+    0 0 0 6px var(--color-surface),
+    0 0 0 7px var(--color-trim),
+    0 28px 50px -30px rgb(0 0 0 / 0.55);
+}
+
+/* Scratch finger nudge */
+.inv-sc-finger {
+  animation: inv-sc-nudge 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.inv-sc-finger::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, #fff 80%, transparent);
+  animation: inv-sc-pulse 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes inv-sc-nudge {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-8px, -6px); }
+}
+@keyframes inv-sc-pulse {
+  0% { opacity: 0.9; transform: scale(0.8); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
+/* Countdown tick */
+.inv-tick {
+  animation: inv-tick-in 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes inv-tick-in {
+  0% { opacity: 0.35; transform: translateY(-0.14em); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Wedding Cinema section & corner diamonds */
+.inv-film-sec {
+  background: radial-gradient(90% 70% at 50% 52%, var(--color-stage-glow) 0%, var(--color-stage) 58%, var(--color-stage-deep) 100%);
+}
+.inv-cine-frame {
+  box-shadow:
+    0 0 0 1px var(--color-trim),
+    0 0 0 6px var(--color-stage-deep),
+    0 0 0 7px color-mix(in srgb, var(--color-trim) 80%, transparent),
+    0 0 90px -12px color-mix(in srgb, var(--color-trim) 45%, transparent),
+    0 44px 60px -30px rgb(0 0 0 / 0.9);
+}
+.inv-cine-c {
+  position: absolute;
+  pointer-events: none;
+  z-index: 15;
+  width: 24px;
+  height: 24px;
+  border: 0 solid var(--color-trim);
+}
+.inv-cine-c::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--color-trim);
+  transform: rotate(45deg);
+}
+.inv-cine-c--tl { border-top-width: 2px; border-left-width: 2px; top: -6px; left: -6px; }
+.inv-cine-c--tl::after { top: -4.5px; left: -4.5px; }
+.inv-cine-c--tr { border-top-width: 2px; border-right-width: 2px; top: -6px; right: -6px; }
+.inv-cine-c--tr::after { top: -4.5px; right: -4.5px; }
+.inv-cine-c--bl { border-bottom-width: 2px; border-left-width: 2px; bottom: -6px; left: -6px; }
+.inv-cine-c--bl::after { bottom: -4.5px; left: -4.5px; }
+.inv-cine-c--br { border-bottom-width: 2px; border-right-width: 2px; bottom: -6px; right: -6px; }
+.inv-cine-c--br::after { bottom: -4.5px; right: -4.5px; }
+
+@media (min-width: 768px) {
+  .inv-cine-c { width: 30px; height: 30px; }
+  .inv-cine-c--tl, .inv-cine-c--tr { top: -10px; }
+  .inv-cine-c--bl, .inv-cine-c--br { bottom: -10px; }
+  .inv-cine-c--tl, .inv-cine-c--bl { left: -10px; }
+  .inv-cine-c--tr, .inv-cine-c--br { right: -10px; }
+}
+
+.inv-play-btn::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-trim);
+  animation: inv-play-pulse 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+@keyframes inv-play-pulse {
+  0% { opacity: 0.75; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-sc-finger, .inv-sc-finger::before, .inv-tick, .inv-play-btn::after { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-memory, .inv-memory-img, .inv-dot, .inv-swatch, .inv-plan-chev, .inv-year, .inv-lb-thumb { transition: none; }
+  .inv-memory { transform: translateX(calc(var(--d) * var(--step))); opacity: clamp(0, 2.2 - abs(var(--d)), 1); transition: none !important; }
+  .inv-cf:not([data-seen]) .inv-memory { --spread: 1; --vis: 1; }
+  .inv-memory[data-active] .inv-memory-img, .inv-memory[data-active] .inv-memory-shine, .inv-mem-panel { animation: none; }
+  .inv-memory-img { translate: none; }
+  .inv-lightbox[open], .inv-lb-img, details[open] > .inv-plan-list, details[open] > .inv-travel-grid { animation: none; }
+}
+
+/* ---------- Music controller & Equalizer ---------- */
+.inv-music-btn {
+  box-shadow: 0 4px 18px -4px rgb(0 0 0 / 0.45);
+}
+.inv-music-btn:hover {
+  transform: translateY(-1px);
+}
+.inv-music-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+.inv-music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 14px;
+  height: 14px;
+}
+.inv-music-eq i {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  background-color: currentColor;
+  border-radius: 999px;
+  transform-origin: bottom;
+  animation: inv-music-bars 1.1s ease-in-out infinite alternate;
+}
+.inv-music-eq i:nth-child(1) {
+  height: 45%;
+  animation-duration: 0.9s;
+  animation-delay: 0.1s;
+}
+.inv-music-eq i:nth-child(2) {
+  height: 100%;
+  animation-duration: 1.25s;
+  animation-delay: 0.35s;
+}
+.inv-music-eq i:nth-child(3) {
+  height: 60%;
+  animation-duration: 1.05s;
+  animation-delay: 0.2s;
+}
+@keyframes inv-music-bars {
+  0% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+  100% { transform: scaleY(0.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inv-music-eq i { animation: none; }
+}
+
+/* a phone held sideways: the words take one line each, so the artwork keeps a readable size */
+@media (max-height: 480px) {
+  #invite-gate { padding-top: 6px; padding-bottom: 8px; }
+  .inv-gate-head { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 12px; }
+  .inv-gate-head > p { margin-top: 0; min-height: 0; font-size: 1rem; }
+  .inv-gate-head > #gate-title { font-size: 1.5rem; }
+  .inv-gate-head > p.uppercase { display: none; }
+  .inv-gate-stage { margin-block: 4px; }
+  .inv-gate-foot { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 16px; }
+}

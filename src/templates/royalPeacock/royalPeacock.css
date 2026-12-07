@@ -1,0 +1,231 @@
+/*
+ * Royal Peacock Wedding. Namespaced `rp-`. Everything here is CSS over two pictures: the burgundy margin, the vignette, the
+ * warm light, the type, the gold rules and the controls. The only images are the two supplied artworks.
+ */
+@property --lx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --ly { syntax: "<percentage>"; inherits: true; initial-value: 55%; }
+
+.rp-root {
+  --burg: #350608; --maroon: #790e15; --ink: #65140f; --brown: #382019; --gold: #b78732; --gold-hi: #e9bd72; --parch: #f3d39a; --ivory: #ffebc9;
+  --peacock-blue: #06435b; --peacock-green: #21573d; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --f-display: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif; --f-serif: "Noto Serif Devanagari", "Tiro Devanagari Hindi", serif;
+  --f-text: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif; --f-latin: "Cormorant Garamond", Georgia, serif;
+  position: relative; min-height: 100svh; overflow-x: clip; background: var(--burg); color: var(--ink); font-family: var(--f-text);
+}
+.rp-root *, .rp-root *::before, .rp-root *::after { box-sizing: border-box; }
+.rp-root :where(h1, h2, h3, p, ol, ul, address) { margin: 0; padding: 0; }
+.rp-root :where(ol, ul) { list-style: none; }
+.rp-root address { font-style: normal; }
+.rp-sr, .rp-sr-host { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rp-sr-host .rp-swap { position: static; }
+
+/* ---------- typography tokens: on the painted parchment they follow the stage width; on a panel they follow the screen ---------- */
+.rp-stage {
+  --s-name: clamp(30px, 4.4cqw, 68px); --s-head: clamp(24px, 3cqw, 48px); --s-label: clamp(20px, 2.3cqw, 36px); --s-parent: clamp(16px, 1.85cqw, 30px);
+  --s-date: clamp(18px, 2cqw, 32px); --s-para: clamp(15px, 1.65cqw, 26px); --s-addr: clamp(14px, 1.5cqw, 24px);
+}
+[data-panel] {
+  --s-name: clamp(34px, 9vw, 56px); --s-head: clamp(28px, 7vw, 46px); --s-label: clamp(22px, 5.6vw, 34px); --s-parent: clamp(21px, 5.2vw, 30px);
+  --s-date: clamp(21px, 5.4vw, 30px); --s-para: clamp(19px, 4.8vw, 25px); --s-addr: clamp(18px, 4.6vw, 24px);
+}
+
+.rp-scene { display: grid; justify-items: center; align-content: center; gap: 0.35em; width: 100%; font-size: var(--s-para); text-align: center; }
+.rp-name { font: 400 var(--s-name) / 1.3 var(--f-display); color: var(--maroon); }
+.rp-head { font: 600 var(--s-head) / 1.3 var(--f-serif); color: var(--maroon); }
+.rp-label { font: 600 var(--s-label) / 1.3 var(--f-serif); color: var(--maroon); }
+.rp-conn { font: italic 400 var(--s-parent) / 1.3 var(--f-display); color: #8a6224; }
+.rp-date { font: 500 var(--s-date) / 1.45 var(--f-serif); color: var(--ink); }
+.rp-greet { font: 600 var(--s-para) / 1.6 var(--f-text); color: var(--maroon); }
+.rp-para { max-width: 36em; font: 400 var(--s-para) / 1.75 var(--f-text); color: var(--ink); text-wrap: pretty; }
+.rp-parent { font: 500 var(--s-parent) / 1.5 var(--f-text); color: var(--ink); }
+.rp-addr { display: grid; justify-items: center; margin-top: 0.15em; }
+.rp-addr-line { font: 400 var(--s-addr) / 1.55 var(--f-text); color: var(--brown); }
+.rp-time { font: 500 calc(var(--s-name) * 1.1) / 1.25 var(--f-display); color: var(--maroon); }
+.rp-dest { font-weight: 600; }
+.rp-phone { font: 600 calc(var(--s-name) * 0.82) / 1.3 var(--f-text); color: var(--maroon); letter-spacing: 0.03em; }
+.rp-bless { font: 400 var(--s-head) / 1.4 var(--f-display); color: var(--maroon); }
+.rp-msg { font-family: var(--f-serif); font-size: calc(var(--s-para) * 1.08); }
+.rp-word { display: inline-block; }
+
+.rp-sep { position: relative; display: block; width: min(56%, 260px); height: 1px; margin-block: 0.3em; background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent); transform-origin: 50% 50%; }
+.rp-sep::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; rotate: 45deg; background: var(--gold); }
+
+.rp-sched { display: grid; gap: 0.9em; width: 100%; margin-top: 0.4em; }
+.rp-sched li { display: grid; justify-items: center; gap: 0.1em; padding-inline: 0.6em; }
+.rp-ev-date { font: 500 var(--s-parent) / 1.4 var(--f-serif); color: var(--ink); }
+.rp-ev-title { font: 400 var(--s-parent) / 1.45 var(--f-text); color: var(--brown); }
+.rp-sched li[data-main] .rp-ev-date { font-size: calc(var(--s-parent) * 1.18); font-weight: 600; color: var(--maroon); }
+.rp-sched li[data-main] .rp-ev-title { font-weight: 600; color: var(--maroon); font-size: calc(var(--s-parent) * 1.1); }
+/* wide: three horizontal rows, the date on the left of a thin gold rule and the ceremony on the right, so no date ever wraps */
+@container rp (min-width: 880px) { .rp-sched { gap: 0.55em; } .rp-sched li { grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr); align-items: center; gap: 0 1.2em; padding-inline: 0; } .rp-sched .rp-ev-date { text-align: right; } .rp-sched .rp-ev-title { text-align: left; } .rp-sched .rp-ev-sep { display: block; align-self: stretch; background: linear-gradient(180deg, transparent, var(--gold), transparent); } }
+.rp-ev-sep { display: none; }
+[data-panel] .rp-sched li + li { padding-top: 0.9em; border-top: 1px solid rgb(183 135 50 / 0.5); }
+@media (min-width: 900px) {
+  .rp-read[data-panel] .rp-sched { gap: 0.55em; }
+  .rp-read[data-panel] .rp-sched li { grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr); align-items: center; gap: 0 1.2em; padding: 0; border-top: 0; }
+  .rp-read[data-panel] .rp-sched .rp-ev-date { text-align: right; }
+  .rp-read[data-panel] .rp-sched .rp-ev-title { text-align: left; }
+  .rp-read[data-panel] .rp-sched .rp-ev-sep { display: block; align-self: stretch; background: linear-gradient(180deg, transparent, var(--gold), transparent); }
+}
+
+.rp-call-wrap { margin-top: 0.5em; }
+.rp-call, .rp-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.5em; border: 1px solid var(--ink); border-radius: 999px; background: rgb(101 20 15 / 0);
+  color: var(--ink); font: 600 var(--s-addr) / 1 var(--f-text); text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.rp-call { font-size: var(--s-parent); }
+.rp-call:hover, .rp-btn:hover { background: rgb(101 20 15 / 0.1); transform: translateY(-1px); border-color: #3d0a08; }
+.rp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em 0.7em; margin-top: 0.7em; }
+.rp-status { min-height: 1.4em; font: italic 500 1rem var(--f-latin); color: var(--maroon); overflow-wrap: anywhere; }
+.rp-root :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.rp-safe :focus-visible, [data-panel] :focus-visible { outline-color: var(--maroon); }
+
+/* ---------- reveals: keyframe animations with a delay, so pausing the film pauses them in place ---------- */
+.rp-pre { opacity: 0; }
+.rp-in { animation-delay: calc(var(--d, 0) * var(--tempo, 1) * 1s); animation-fill-mode: both; animation-timing-function: var(--ease); }
+.rp-e-mask { animation-name: rp-mask; animation-duration: 0.85s; }
+.rp-e-ink { animation-name: rp-ink; animation-duration: 0.9s; animation-timing-function: ease; }
+.rp-e-word { animation-name: rp-word; animation-duration: 0.7s; }
+.rp-e-line { animation-name: rp-ink-up; animation-duration: 0.95s; animation-delay: calc((var(--d, 0) + var(--ld, 0)) * var(--tempo, 1) * 1s); }
+.rp-e-sep { animation-name: rp-sep; animation-duration: 0.65s; }
+.rp-time.rp-e-ink { animation-name: rp-time; animation-duration: 1.1s; }
+@keyframes rp-mask { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rp-ink { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: blur(0); } }
+@keyframes rp-ink-up { from { opacity: 0; filter: blur(2px); transform: translateY(6px); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes rp-word { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rp-sep { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes rp-time { from { opacity: 0; scale: 0.97; filter: blur(2px); } to { opacity: 1; scale: 1; filter: blur(0); } }
+.rp-mask { display: block; overflow: hidden; padding-block: 0.22em; margin-block: -0.22em; }
+.rp-mask-in { display: block; }
+
+.rp-swap { width: 100%; height: 100%; display: grid; place-items: center; }
+.rp-swap[data-leaving] { opacity: 0; transform: translateY(-10px); transition: opacity 0.4s ease, transform 0.4s ease; }
+.rp-swap-in { width: 100%; animation: rp-swap-in 0.75s var(--ease) both; }
+@keyframes rp-swap-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rp-root[data-paused] .rp-in, .rp-root[data-paused] .rp-swap-in, .rp-root[data-paused] .rp-idol, .rp-root[data-paused] .rp-light-a, .rp-root[data-paused] .rp-cam { animation-play-state: paused; }
+
+/* ---------- the stage ---------- */
+.rp-frame { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: env(safe-area-inset-bottom); }
+.rp-stage-wrap { width: min(100%, calc((100svh - 112px) * var(--ratio))); }
+.rp-stage { position: relative; width: 100%; aspect-ratio: 1672 / 941; overflow: hidden; container-type: inline-size; container-name: rp; background: var(--burg); }
+.rp-cam { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform 12s ease-in-out; }
+.rp-cam[data-cam="ganesh"] { animation: rp-push 8s linear both; }
+.rp-cam[data-cam="a"] { transform: translate(3px, 2px) scale(1.01); }
+.rp-cam[data-cam="b"] { transform: translate(-3px, -2px) scale(1.012); }
+@keyframes rp-push { from { transform: scale(1); } to { transform: scale(1.015); } }
+.rp-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+/* the whole Ganesh picture: leaves over 0 to 1s, arrives over 0.15 to 1.15s */
+.rp-img-ganesh { opacity: 0; transition: opacity 1s cubic-bezier(0.55, 0, 0.35, 1) 0s; }
+.rp-img-ganesh[data-on] { opacity: 1; transition-delay: 0.15s; }
+/* the heading band of the same picture: holds until 0.7s, then hands over in 0.3s; on the way back it comes first, in 0.3s */
+.rp-img-head { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 29%, transparent 33%); mask-image: linear-gradient(to bottom, #000 0, #000 29%, transparent 33%); transition: opacity 0.3s ease 0.7s; }
+.rp-img-head[data-on] { transition-delay: 0s; }
+.rp-light { position: absolute; inset: 0; pointer-events: none; }
+.rp-light-a { position: absolute; inset: 0; background: radial-gradient(ellipse 58% 52% at var(--lx) var(--ly), rgb(255 214 140 / 0.07), transparent 72%); transition: --lx 3s ease, --ly 3s ease; animation: rp-breathe 9s ease-in-out infinite alternate; }
+.rp-light[data-scene="1"] .rp-light-a, .rp-light[data-scene="3"] .rp-light-a, .rp-light[data-scene="5"] .rp-light-a, .rp-light[data-scene="7"] .rp-light-a { --lx: 40%; --ly: 52%; }
+.rp-light[data-scene="2"] .rp-light-a, .rp-light[data-scene="4"] .rp-light-a, .rp-light[data-scene="6"] .rp-light-a { --lx: 60%; --ly: 58%; }
+.rp-light[data-scene="8"] .rp-light-a { --lx: 50%; --ly: 50%; background: radial-gradient(ellipse 62% 56% at var(--lx) var(--ly), rgb(255 206 120 / 0.09), transparent 72%); }
+@keyframes rp-breathe { from { opacity: 0.55; } to { opacity: 1; } }
+/* the opening: the glow gathers around the idol from 1.8s to 3s, holds, then softens as the second picture comes */
+.rp-idol { position: absolute; left: 50%; top: 52%; width: 34%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgb(255 214 130 / 0.34), rgb(255 190 90 / 0.12) 45%, transparent 70%); opacity: 0; animation: rp-idol 8s ease both; }
+@keyframes rp-idol { 0%, 22% { opacity: 0; } 37%, 80% { opacity: 1; } 100% { opacity: 0.15; } }
+.rp-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 82% 78% at 50% 50%, transparent 62%, rgb(53 6 8 / 0.38) 100%); }
+.rp-safe { position: absolute; z-index: 3; left: 23%; right: 23%; top: 40%; bottom: 12%; display: grid; place-items: center; text-align: center; }
+.rp-safe-sr { pointer-events: none; }
+
+.rp-panel { width: 100%; min-height: 54svh; display: grid; place-items: center; padding: 28px 20px 32px; background: var(--parch); border-block: 2px solid var(--gold); box-shadow: inset 0 0 0 6px rgb(183 135 50 / 0.12); text-align: center; }
+.rp-root[data-narrow] .rp-stage-wrap { width: 100%; }
+.rp-root[data-narrow] .rp-controls { width: 100%; }
+
+/* ---------- preloader and skip ---------- */
+.rp-pre-screen { position: fixed; inset: 0; z-index: 80; display: grid; place-content: center; justify-items: center; gap: 12px; background: var(--burg); color: var(--ivory); text-align: center; transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
+.rp-pre-screen[data-done] { opacity: 0; visibility: hidden; pointer-events: none; }
+.rp-pre-names { font-size: clamp(2rem, 8vw, 3.4rem); color: var(--gold-hi); animation: rp-fade 1s ease 0.1s both; }
+.rp-pre-sub { font-size: clamp(1.05rem, 3.4vw, 1.4rem); color: rgb(255 235 201 / 0.85); animation: rp-fade 1s ease 0.5s both; }
+.rp-pre-line { position: relative; display: block; width: min(60vw, 240px); height: 1px; margin-top: 10px; background: rgb(183 135 50 / 0.3); }
+.rp-pre-line::after { content: ""; position: absolute; inset: 0; background: var(--gold-hi); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 0.5s ease; }
+@keyframes rp-fade { from { opacity: 0; } to { opacity: 1; } }
+.rp-skip { position: fixed; z-index: 90; top: max(10px, env(safe-area-inset-top)); right: 10px; min-height: 44px; padding: 0 16px; border: 1px solid rgb(183 135 50 / 0.6); border-radius: 999px; background: rgb(53 6 8 / 0.7); color: var(--gold-hi); font: italic 500 1rem var(--f-latin); letter-spacing: 0.06em; cursor: pointer; }
+.rp-skip:hover { background: rgb(121 14 21 / 0.8); }
+
+/* ---------- controls: in the burgundy margin, never over the artwork ---------- */
+.rp-controls { width: min(100%, calc((100svh - 112px) * var(--ratio))); display: grid; gap: 6px; padding: 8px 12px 12px; color: var(--ivory); }
+.rp-progress { position: relative; height: 28px; }
+.rp-progress-track { position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: rgb(183 135 50 / 0.35); }
+.rp-progress-fill { position: absolute; inset: 0; background: var(--gold-hi); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.rp-progress-seek { position: absolute; inset: 0; display: flex; gap: 2px; }
+.rp-seek { min-width: 0; height: 100%; border: 0; background: none; cursor: pointer; }
+.rp-seek:hover { background: rgb(233 189 114 / 0.14); }
+.rp-seek[aria-current="step"] { background: rgb(233 189 114 / 0.1); }
+@media (pointer: coarse) { .rp-progress { height: 44px; } .rp-progress-track { top: 21px; } }
+.rp-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.rp-transport, .rp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rp-now { font: italic 500 1.05rem var(--f-latin); color: var(--gold-hi); letter-spacing: 0.04em; }
+.rp-now-l { font-family: var(--f-text); font-style: normal; font-size: 0.95rem; }
+.rp-ctl {
+  display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid rgb(183 135 50 / 0.55); border-radius: 999px; background: rgb(53 6 8 / 0.6); color: var(--gold-hi);
+  font: italic 500 1rem var(--f-latin); letter-spacing: 0.04em; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.rp-ctl:hover:not(:disabled) { background: rgb(121 14 21 / 0.7); border-color: var(--gold-hi); }
+.rp-ctl:disabled { opacity: 0.4; cursor: default; }
+.rp-ctl-main { background: rgb(183 135 50 / 0.24); }
+.rp-ctl-text { display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; }
+.rp-next { margin: 2px 0 12px; min-height: 44px; padding: 0 18px; border: 0; background: none; color: var(--gold-hi); font: 500 1.05rem var(--f-text); cursor: pointer; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgb(233 189 114 / 0.5); }
+.rp-status-bar { color: var(--gold-hi); text-align: center; padding-inline: 12px; }
+
+/* ---------- scroll mode ---------- */
+.rp-scrollwrap { position: relative; }
+.rp-sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.rp-scroll-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: min(100%, calc((100svh - 76px) * var(--ratio))); padding: 0 12px; }
+.rp-sticky .rp-stage-wrap { width: min(100%, calc(100svh * var(--ratio))); }
+
+/* ---------- reading mode (and Scroll Mode on a phone) ---------- */
+.rp-read { max-width: 1120px; margin: 0 auto; background: var(--burg); }
+.rp-read-bar { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 12px; }
+.rp-read-head { position: relative; }
+.rp-read-head img { display: block; width: 100%; height: auto; }
+.rp-read-body { background: var(--parch); border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold); }
+.rp-read-sec { padding: clamp(36px, 7vw, 64px) clamp(18px, 5vw, 56px); border-bottom: 1px solid rgb(183 135 50 / 0.5); text-align: center; }
+.rp-read-sec:last-child { border-bottom: 0; }
+.rp-read-sec .rp-scene { max-width: 44em; margin-inline: auto; }
+
+/* ---------- gallery and card preview: the two pictures at 16:9 ---------- */
+.rp-prev { position: relative; width: min(100%, 560px); aspect-ratio: 1672 / 941; overflow: hidden; box-shadow: 0 8px 28px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(183 135 50 / 0.5); outline-offset: 8px; }
+.rp-prev .rp-img { transition: transform 9s linear; }
+.rp-prev[data-on] .rp-img { transform: scale(1.04); }
+.rp-prev .rp-img-ganesh { transition: opacity 1.2s cubic-bezier(0.55, 0, 0.35, 1), transform 9s linear; }
+.st-card-stage .rp-prev { width: 100%; }
+
+/* ---------- reduced motion: plain fades, no camera, no parallax ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rp-in { animation: rp-fade 0.5s ease both !important; animation-delay: 0s !important; }
+  .rp-swap-in { animation: rp-fade 0.5s ease both; }
+  .rp-cam, .rp-cam[data-cam] { animation: none; transition: none; transform: none; }
+  .rp-light-a, .rp-idol { animation: none; }
+  .rp-idol { opacity: 0.5; }
+  .rp-img-ganesh { transition: opacity 0.5s ease; }
+}
+
+/* on a phone the Skip button gets its own strip of burgundy above the picture, so it never covers the artwork */
+.rp-root[data-narrow] .rp-frame { justify-content: flex-start; padding-top: 56px; }
+
+/* ---------- scroll mode: full-screen stage, scroll-driven camera, floating controls (there is no play button) ---------- */
+.rp-sticky { gap: 0; }
+.rp-cam[data-cam="scroll"] { transition: transform 0.25s ease-out; transform: translate(calc((var(--cx, 0) + var(--px, 0)) * 1px), calc((var(--cy, 0) + var(--py, 0)) * 1px)) scale(var(--cs, 1)); will-change: transform; }
+.rp-float { position: absolute; z-index: 40; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); translate: -50% 0; width: min(94%, 1040px); display: flex; align-items: center; gap: 8px 10px; padding: 4px 10px; border: 1px solid rgb(183 135 50 / 0.45); border-radius: 999px; background: rgb(53 6 8 / 0.72); backdrop-filter: blur(6px); color: var(--ivory); opacity: 0.82; transition: opacity 0.3s ease; }
+.rp-float:hover, .rp-float:focus-within { opacity: 1; }
+.rp-float-row { display: contents; }
+.rp-float .rp-ctl:first-child { order: 0; }
+.rp-markers { order: 1; position: relative; flex: 1 1 auto; min-width: 0; }
+.rp-float .rp-now { order: 2; white-space: nowrap; }
+.rp-float .rp-tools { order: 3; flex-wrap: nowrap; }
+.rp-markers-line { position: absolute; left: 4%; right: 4%; top: 50%; height: 2px; margin-top: -1px; background: rgb(183 135 50 / 0.4); pointer-events: none; }
+.rp-markers ol { position: relative; display: flex; }
+.rp-markers li { flex: 1 1 0; min-width: 0; }
+.rp-markers button { display: grid; place-items: center; width: 100%; min-height: 44px; border: 0; background: none; cursor: pointer; }
+.rp-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--gold); background: var(--burg); opacity: 0.7; transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease; }
+.rp-markers button:hover .rp-dot { opacity: 1; }
+.rp-markers li[data-active] .rp-dot { width: 15px; height: 15px; background: var(--gold-hi); opacity: 1; box-shadow: 0 0 0 3px rgb(233 189 114 / 0.25); }
+.rp-float .rp-status-bar { position: absolute; bottom: calc(100% + 6px); left: 0; right: 0; }
+@media (max-width: 1180px) { .rp-float .rp-now-l, .rp-float .rp-ctl-text:not(:first-child) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rp-cam[data-cam="scroll"] { transition: none; transform: none; } }

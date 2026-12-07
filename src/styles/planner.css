@@ -1,0 +1,58 @@
+/* The wedding planner's own pieces. Colours and type come from system.css; only layouts it does not have are here. */
+@layer components {
+  .pl-card { background: #fff; border: 1px solid var(--line-2); border-radius: var(--r-lg); padding: clamp(16px, 2vw, 24px); min-width: 0; }
+  /* a long (often translated) button label wraps instead of widening the page on a narrow phone */
+  .pl-card .lg-btn { white-space: normal; max-width: 100%; text-align: center; line-height: 1.35; padding-block: 8px; }
+  .pl-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); }
+  .pl-two { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1100px) { .pl-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .pl-form { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .pl-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+  /* records as rows on wide screens, stacked cards on phones: no sideways scrolling */
+  .pl-rows { display: grid; gap: 8px; }
+  .pl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; border: 1px solid var(--line-2); border-radius: var(--r-md); padding: 12px 14px; background: #fff; }
+  .pl-row > .pl-row-main { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+
+  .pl-bar { position: relative; height: 10px; margin-top: 5px; border-radius: 999px; background: var(--blush-100); overflow: hidden; }
+  .pl-bar > i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--accent); transition: width 0.5s var(--ease); }
+  .pl-bar > i.pl-bar-against { background: var(--rose-300); opacity: 0.6; }
+  .pl-bar > i.pl-bar-over { background: var(--err); }
+
+  .pl-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
+  .pl-check input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+  /* a chip that is a checkbox or radio */
+  .pl-pick { position: relative; cursor: pointer; }
+  .pl-pick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .pl-pick:has(input:checked), .pl-pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pl-pick:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .pl-sheet { width: min(640px, calc(100vw - 24px)); max-height: min(86vh, 900px); border: 0; border-radius: var(--r-lg); padding: clamp(16px, 3vw, 28px); color: var(--ink); overflow-y: auto; margin: auto; }
+  @supports (height: 100svh) { .pl-sheet { max-height: min(86svh, 900px); } }
+  .pl-sheet::backdrop { background: rgb(34 20 26 / 0.45); }
+
+  .pl-chat { display: grid; gap: 12px; align-content: start; }
+  .pl-bubble { max-width: min(100%, 70ch); border-radius: 18px; padding: 12px 16px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+  .pl-bubble-user { justify-self: end; background: var(--accent); color: #fff; }
+  .pl-bubble-ai { justify-self: start; background: var(--blush-50); border: 1px solid var(--line); }
+
+  .pl-compare { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+  .pl-compare th, .pl-compare td { border-bottom: 1px solid var(--line-2); padding: 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .pl-compare tr[data-differs] td { background: var(--blush-50); }
+  .pl-scroll { overflow-x: auto; }
+}
+
+/* unlayered, to win over the picker's utility class: three selects do not fit the narrow venue filter sidebar */
+#pl-filters fieldset > .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-bar > i { transition: none; }
+}
+
+@media print {
+  .no-print, .no-print * { display: none !important; }
+  header, aside, footer, dialog { display: none !important; }
+  main { padding: 0 !important; }
+  body, .bg-blush\/45 { background: #fff !important; }
+  .pl-card, .pl-row { break-inside: avoid; }
+}

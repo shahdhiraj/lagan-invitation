@@ -1,0 +1,42 @@
+/* Quotation screens. Colours and type come from system.css. */
+@layer components {
+  .pl-sheet.qt-wide, .pl-sheet:has(.qt-editor), .pl-sheet:has(.qt-frame) { width: min(900px, calc(100vw - 16px)); max-height: 94vh; }
+  .qt-editor { display: grid; gap: 16px; min-width: 0; }
+  .qt-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .qt-steps button { width: 100%; min-height: 44px; border: 0; border-bottom: 4px solid var(--line-2); background: none; padding: 4px 2px; font-size: 13px; color: var(--ink-3); cursor: pointer; text-align: left; }
+  .qt-steps button[aria-current="step"] { border-color: var(--accent); color: var(--ink); font-weight: 700; }
+  .qt-steps button[data-done] { border-color: var(--rose-300); }
+  .qt-line { border: 1px solid var(--line-2); border-radius: var(--r-md); padding: 12px; display: grid; gap: 10px; min-width: 0; }
+  .qt-line-main { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .qt-line-main > :first-child { grid-column: 1 / -1; }
+  @media (min-width: 720px) {
+    .qt-line-main { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr); }
+    .qt-line-main > :first-child { grid-column: auto; }
+  }
+  .qt-line-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; }
+  .qt-line summary, .qt-fold > summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); }
+  .pl-sheet:has(.qt-editor) { padding-bottom: 0; }
+  .qt-bar { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line-2); background: #fff; padding: 10px 0 14px; }
+  .qt-total { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .qt-total span { display: block; font-size: 12px; font-weight: 500; color: var(--ink-3); }
+  @media (max-width: 560px) {
+    .qt-steps button:not([aria-current]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .qt-steps { display: flex; }
+    .qt-steps li { flex: 1 0 44px; }
+    .qt-steps li:has([aria-current]) { flex: 4 1 auto; }
+    .qt-bar .lg-btn { padding-inline: 14px; }
+    .qt-total { font-size: 16px; }
+  }
+  .qt-frame { width: 100%; height: min(68vh, 900px); border: 1px solid var(--line-2); border-radius: var(--r-md); background: #fff; }
+  .qt-lang { display: flex; align-items: center; gap: 8px; }
+  .qt-lang select { width: auto; min-width: 130px; }
+  .qt-lang .lg-label { margin: 0; }
+  .qt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .qt-card { border: 1px solid var(--line-2); border-radius: var(--r-lg); background: #fff; padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+  .qt-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+  .qt-pill { display: inline-block; border-radius: var(--r-pill); background: var(--blush-50); padding: 3px 10px; font-size: 12px; font-weight: 700; }
+  .qt-pill[data-s="accepted"] { background: #e2f2e6; color: #1d5a2c; }
+  .qt-pill[data-s="sent"], .qt-pill[data-s="viewed"] { background: #e3effa; color: #174a7a; }
+  .qt-pill[data-s="revision_requested"] { background: #fdf0d5; color: #6b4a00; }
+  .qt-pill[data-s="expired"], .qt-pill[data-s="declined"], .qt-pill[data-s="withdrawn"] { background: #f0e6e8; color: #4a2a30; }
+}

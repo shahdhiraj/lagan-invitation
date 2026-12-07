@@ -1,0 +1,384 @@
+/*
+ * The luxe invitation renderer. Colours and fonts come from the invitation JSON as CSS variables (--lx-*), set on the
+ * root element by LuxeInvitation. The opening only ever animates transform and opacity.
+ */
+
+.lx-root {
+  --lx-ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  overflow-x: clip; /* side-sliding reveals must never widen the page (that would drag the fixed controls off screen) */
+  color: var(--lx-on-stage);
+  font-family: var(--lx-body);
+}
+.lx-root :focus-visible { outline: 2px solid var(--lx-gold-soft); outline-offset: 3px; }
+
+@property --px { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --py { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+/* ---------- Stage 1: the gate ---------- */
+.lx-gate {
+  position: fixed; inset: 0; z-index: 50; height: 100dvh; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+}
+.lx-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 48%, var(--lx-stage-a) 0%, var(--lx-stage-b) 62%, #3a0608 100%);
+}
+.lx-bg::before { /* damask at 6% */
+  content: ""; position: absolute; inset: 0; opacity: 0.06; background-image: var(--lx-damask); background-size: 80px 80px;
+}
+.lx-bg::after { /* edge vignette */
+  content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(20 2 3 / 0.55) 100%);
+}
+
+/* The 9:16 stage that all layers share; leaves room below for the invitation line and button. */
+.lx-stage-wrap { position: relative; flex: none; margin-top: max(8px, env(safe-area-inset-top)); }
+.lx-stage {
+  position: relative;
+  height: min(calc(100dvh - 176px), calc(100vw * 16 / 9), 900px);
+  aspect-ratio: 9 / 16;
+  transform-origin: 50% 56.4%;
+  will-change: transform;
+}
+.lx-layer, .lx-layer > img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; pointer-events: none; }
+.lx-mirror { transform: scaleX(-1); }
+
+.lx-interior { opacity: 0.001; /* not 0: a fully transparent image is never decoded or rasterised */ transform: scale(0.92); will-change: transform, opacity; }
+.lx-glow {
+  position: absolute; left: 50%; top: 56%; width: 80%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgb(255 236 170 / 0.95) 0%, rgb(255 190 80 / 0.5) 35%, rgb(255 160 40 / 0) 70%);
+}
+
+.lx-doors { position: absolute; perspective: 1200px; }
+.lx-door { position: absolute; top: 0; bottom: 0; width: 50%; will-change: transform; backface-visibility: visible; overflow: hidden; }
+.lx-door img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lx-door-l { left: 0; transform-origin: 0 50%; }
+.lx-door-r { right: 0; transform-origin: 100% 50%; }
+.lx-door-shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.lx-door-l .lx-door-shade { background: linear-gradient(90deg, rgb(10 1 2 / 0.2), rgb(10 1 2 / 0.85)); }
+.lx-door-r .lx-door-shade { background: linear-gradient(270deg, rgb(10 1 2 / 0.2), rgb(10 1 2 / 0.85)); }
+.lx-seam {
+  position: absolute; left: 50%; top: 4%; bottom: 4%; width: 3px; translate: -50% 0; opacity: 0; transform: scaleY(0);
+  background: linear-gradient(180deg, transparent, #fff3c4 15%, #ffd36b 50%, #fff3c4 85%, transparent);
+  box-shadow: 0 0 18px 6px rgb(255 214 120 / 0.65); border-radius: 3px;
+}
+
+/* depth parallax: every layer moves by --d (px at full tilt) against the others; eased so the pointer never snaps them */
+.lx-stage { --px: 0; --py: 0; }
+.lx-par { position: absolute; inset: 0; transform: translate3d(calc(var(--px) * var(--d) * 1px), calc(var(--py) * var(--d) * 0.7px), 0); transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1); will-change: transform; pointer-events: none; }
+/* a slow camera breath while the gate waits */
+.lx-stage-wrap { animation: lx-breathe 16s ease-in-out infinite alternate; }
+@keyframes lx-breathe { from { transform: scale(1); } to { transform: scale(1.028); } }
+
+/* film: the camera drifts sideways on its own, so the parallax shows without a pointer */
+.lx-gate--film .lx-stage { animation: lx-cam 9s ease-in-out both; }
+@keyframes lx-cam { from { --px: -0.9; --py: -0.2; } to { --px: 0.9; --py: 0.15; } }
+.lx-gate--film .lx-par { transition: none; }
+
+/* god rays through the doorway */
+.lx-rays {
+  position: absolute; width: 170%; aspect-ratio: 1; translate: -50% -50%; opacity: 0; pointer-events: none; mix-blend-mode: screen;
+  background: repeating-conic-gradient(from 0deg, rgb(255 226 150 / 0) 0deg 6deg, rgb(255 226 150 / 0.3) 7deg 8.5deg, rgb(255 226 150 / 0) 10deg 14deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.55) 22%, transparent 48%); mask-image: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.55) 22%, transparent 48%);
+  animation: lx-rays 70s linear infinite;
+}
+@keyframes lx-rays { to { rotate: 360deg; } }
+/* an anamorphic flare: a thin horizontal streak with a hot core */
+.lx-flare {
+  position: absolute; width: 150%; height: 4px; translate: -50% -50%; opacity: 0; pointer-events: none; mix-blend-mode: screen; border-radius: 4px;
+  background: linear-gradient(90deg, transparent 0%, rgb(255 214 130 / 0.7) 30%, #fff8e0 50%, rgb(255 214 130 / 0.7) 70%, transparent 100%);
+  box-shadow: 0 0 22px 5px rgb(255 190 90 / 0.55), 0 0 60px 14px rgb(255 150 60 / 0.25);
+}
+/* a specular sheen that crosses each door leaf as it turns */
+.lx-door-sheen { position: absolute; top: -10%; bottom: -10%; left: 0; width: 55%; opacity: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(100deg, transparent, rgb(255 232 170 / 0.55) 50%, transparent); }
+.lx-door-sheen-r { transform: scaleX(-1); }
+/* out-of-focus lights in the foreground */
+.lx-bokeh { pointer-events: none; }
+.lx-bokeh-dot { position: absolute; bottom: -12%; border-radius: 50%; background: radial-gradient(circle, rgb(255 226 160 / 0.9), rgb(255 190 90 / 0.35) 60%, transparent 72%); filter: blur(5px); animation: lx-bokeh linear infinite; }
+@keyframes lx-bokeh { from { transform: translateY(0); } to { transform: translateY(-118cqh); } }
+.lx-gate { container-type: size; }
+
+.lx-sway { position: absolute; inset: 0; transform-origin: 50% 28%; animation: lx-sway 4s ease-in-out infinite; }
+.lx-sway-side { transform-origin: 18% 30%; animation-duration: 4.6s; }
+@keyframes lx-sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+
+.lx-sparkles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lx-spark {
+  position: absolute; bottom: -4%; border-radius: 50%; background: #ffe6a0; box-shadow: 0 0 6px 1px rgb(255 214 120 / 0.8);
+  opacity: 0; animation: lx-spark linear infinite;
+}
+@keyframes lx-spark { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 0.9; } 80% { opacity: 0.6; } 100% { transform: translate(var(--dx), -105vh); opacity: 0; } }
+
+/* film mode: the stage fills the whole 9:16 frame (no button area) */
+.lx-gate--film { justify-content: center; }
+.lx-gate--film .lx-stage-wrap { margin-top: 0; }
+.lx-gate--film .lx-stage { height: min(100dvh, calc(100vw * 16 / 9)); }
+.lx-gate--film .lx-ui { display: none; }
+
+/* soft film grain over the whole gate */
+.lx-grain {
+  position: absolute; inset: -50%; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: lx-grain 0.9s steps(4) infinite;
+}
+@keyframes lx-grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } 100% { transform: translate(0, 0); } }
+
+/* the light the camera pushes into */
+.lx-bloom {
+  position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 50% at 50% 56%, #fff7dc 0%, #ffd98a 35%, rgb(255 190 90 / 0.85) 60%, rgb(160 30 20 / 0.6) 100%);
+}
+
+.lx-ui {
+  position: relative; z-index: 2; flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 0 20px max(14px, env(safe-area-inset-bottom)); text-align: center;
+}
+.lx-line { font-family: var(--lx-display); font-size: clamp(20px, 5.4vw, 28px); line-height: 1.2; color: var(--lx-on-stage); opacity: 0; }
+.lx-line:lang(ne) { font-family: var(--lx-devanagari); font-size: clamp(19px, 5vw, 24px); }
+.lx-cta {
+  min-height: 52px; padding: 0 30px; border-radius: 999px; border: 1px solid var(--lx-gold); cursor: pointer;
+  background: linear-gradient(180deg, #fbe7b4, #e7c26a); color: #4a0b0e; font: 600 16px/1 var(--lx-body); letter-spacing: 0.01em;
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.6); opacity: 0;
+  transition: transform 0.2s var(--lx-ease), filter 0.2s;
+}
+.lx-cta:hover { filter: brightness(1.05); }
+.lx-cta:active { transform: scale(0.97); }
+.lx-text-link {
+  min-height: 44px; padding: 0 12px; background: none; border: 0; cursor: pointer; color: var(--lx-on-stage);
+  font: 500 15px/1 var(--lx-body); text-decoration: underline; text-underline-offset: 4px; opacity: 0;
+}
+
+/* floating controls, fixed at the top; 44px targets */
+.lx-controls { position: fixed; z-index: 60; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; justify-content: space-between; pointer-events: none; }
+.lx-controls > * { pointer-events: auto; }
+.lx-ctl {
+  min-width: 44px; height: 44px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: rgb(40 4 6 / 0.45); color: var(--lx-on-stage); border: 1px solid rgb(246 220 154 / 0.45); backdrop-filter: blur(8px);
+  font: 500 14px/1 var(--lx-body); text-decoration: none; cursor: pointer;
+}
+.lx-ctl:hover { background: rgb(40 4 6 / 0.65); }
+.lx-ctl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+
+/* ---------- the scroll-scrubbed reprise: a tall section with a pinned stage ---------- */
+.lx-reel { position: relative; height: 340dvh; background: var(--lx-stage-b); }
+.lx-reel-sticky { position: sticky; top: 0; height: 100dvh; overflow: hidden; display: grid; place-items: center; }
+.lx-reel-wrap { margin: 0; animation: none; }
+.lx-reel-stage { height: min(100dvh, calc(100vw * 16 / 9)); transform-origin: 50% 56.4%; }
+.lx-par-still { transition: none; transform: none; }
+.lx-reel-hint { position: absolute; left: 0; right: 0; top: max(68px, calc(env(safe-area-inset-top) + 58px)); z-index: 3; text-align: center; font: 500 13px/1 var(--lx-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--lx-gold-soft); }
+.lx-reel-hint::after { content: ""; display: block; width: 1px; height: 30px; margin: 10px auto 0; background: linear-gradient(var(--lx-gold-soft), transparent); animation: lx-hint 1.8s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes lx-hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.lx-reel-title { position: absolute; left: 0; right: 0; top: 50%; z-index: 3; translate: 0 -50%; text-align: center; font: 400 clamp(36px, 11vw, 64px)/1.1 var(--lx-display); color: #4a0b0e; }
+.lx-reel-title:lang(ne) { font-family: var(--lx-devanagari); }
+.lx-reel-static { position: relative; height: 100dvh; overflow: hidden; }
+.lx-reel-static .lx-reel-sticky { position: relative; }
+@media (prefers-reduced-motion: reduce) { .lx-reel-hint::after { animation: none; } }
+
+/* ---------- scroll chrome ---------- */
+.lx-progress { position: fixed; z-index: 70; left: 0; right: 0; top: 0; height: 3px; pointer-events: none; background: rgb(246 220 154 / 0.18); }
+.lx-progress-fill { display: block; height: 100%; transform-origin: 0 50%; background: linear-gradient(90deg, var(--lx-gold), #fff2c2); box-shadow: 0 0 8px rgb(217 169 58 / 0.7); }
+/* equaliser bars on the music toggle while it plays */
+.lx-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.lx-eq i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: 50% 100%; animation: lx-eq 0.9s ease-in-out infinite; }
+.lx-eq i:nth-child(2) { animation-delay: -0.3s; animation-duration: 1.1s; }
+.lx-eq i:nth-child(3) { animation-delay: -0.6s; animation-duration: 0.8s; }
+@keyframes lx-eq { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .lx-eq i { animation: none; transform: scaleY(0.7); } }
+.lx-card-shell { position: relative; z-index: 1; will-change: transform, opacity; }
+
+/* ---------- Stage 2: the card ---------- */
+.lx-card {
+  position: relative; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 72px 30px 150px; /* room under the content for the scroll cue and music credit */
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, var(--lx-stage-a) 0%, var(--lx-stage-b) 75%);
+}
+.lx-card::before, .lx-card::after { content: ""; position: absolute; pointer-events: none; border-style: solid; border-color: var(--lx-gold); }
+.lx-card::before { inset: 14px; border-width: 2px; }
+.lx-card::after { inset: 26px; border-width: 1px; opacity: 0.85; } /* 2px outer, 10px gap, 1px inner */
+.lx-card-inner { position: relative; z-index: 1; max-width: 30rem; text-align: center; color: var(--lx-on-stage); }
+.lx-blessing { font-family: var(--lx-devanagari); font-size: 17px; color: var(--lx-gold-soft); }
+.lx-rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px auto; color: var(--lx-gold); }
+.lx-rule::before, .lx-rule::after { content: ""; width: 64px; height: 1px; background: currentColor; }
+.lx-title { font-family: var(--lx-display); font-size: clamp(26px, 7vw, 34px); letter-spacing: 0.02em; color: var(--lx-gold-soft); }
+.lx-title:lang(ne) { font-family: var(--lx-devanagari); }
+.lx-name { font-family: var(--lx-display); font-size: clamp(48px, 15vw, 76px); line-height: 1; color: #fff6dc; letter-spacing: -0.01em; }
+.lx-name:lang(ne) { font-family: var(--lx-devanagari); font-size: clamp(40px, 12vw, 64px); line-height: 1.25; }
+.lx-connector { font-family: var(--lx-display); font-style: italic; font-size: 22px; color: var(--lx-gold-soft); margin: 6px 0; }
+.lx-connector:lang(ne) { font-family: var(--lx-devanagari); font-style: normal; font-size: 20px; }
+.lx-date { margin-top: 22px; font-size: 17px; line-height: 1.5; }
+.lx-date b { display: block; font-family: var(--lx-devanagari); font-weight: 600; font-size: 22px; color: #fff6dc; }
+.lx-date b:lang(en) { font-family: var(--lx-display); font-weight: 400; font-size: 26px; }
+.lx-venue { margin-top: 10px; font-size: 16px; color: var(--lx-gold-soft); }
+.lx-credit { position: absolute; left: 0; right: 0; bottom: 36px; text-align: center; font-size: 12px; opacity: 0.75; padding: 0 40px; }
+
+.lx-cue {
+  position: absolute; left: 50%; bottom: 84px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lx-gold-soft);
+}
+.lx-cue svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; animation: lx-cue 1.8s ease-in-out infinite; }
+@keyframes lx-cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+
+/* ---------- Stage 3: scroll sections on cream paper ---------- */
+.lx-paper-wrap {
+  color: var(--lx-ink); background-color: var(--lx-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0 0.12 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.lx-section { max-width: 34rem; margin: 0 auto; padding: 64px 22px 8px; text-align: center; }
+.lx-section:last-child { padding-bottom: 72px; }
+.lx-h2 { font-family: var(--lx-display); font-weight: 400; font-size: clamp(30px, 8vw, 40px); line-height: 1.1; color: var(--lx-accent); }
+.lx-h2:lang(ne) { font-family: var(--lx-devanagari); line-height: 1.3; }
+.lx-h2-light { color: var(--lx-gold-soft); }
+.lx-rule-ink { color: var(--lx-gold); margin-bottom: 18px; }
+.lx-body { font-size: 17px; line-height: 1.7; margin-bottom: 1rem; }
+.lx-body:lang(ne), .lx-fam-block:lang(ne) { font-size: 18px; line-height: 1.8; }
+.lx-muted { opacity: 0.75; font-size: 15px; }
+.lx-ne { font-family: var(--lx-devanagari); }
+.lx-btn {
+  min-height: 48px; padding: 0 26px; border-radius: 999px; cursor: pointer; font: 600 16px/1 var(--lx-body);
+  background: var(--lx-accent); color: #fff6dc; border: 1px solid var(--lx-gold);
+  transition: transform 0.2s var(--lx-ease), filter 0.2s;
+}
+.lx-btn:hover { filter: brightness(1.1); }
+.lx-btn:active { transform: scale(0.97); }
+.lx-btn-quiet { background: transparent; color: var(--lx-accent); border-color: color-mix(in srgb, var(--lx-gold) 70%, transparent); }
+.lx-paper-wrap :focus-visible { outline: 2px solid var(--lx-accent); outline-offset: 3px; }
+
+.lx-letter { padding: 30px 22px 26px; border: 2px solid var(--lx-gold); outline: 1px solid var(--lx-gold); outline-offset: -9px; background: #fffaf0; }
+.lx-dialog { max-width: min(30rem, 92vw); max-height: 88dvh; padding: 0; border: 2px solid var(--lx-gold); background: #fffaf0; color: var(--lx-ink); margin: auto; overflow: auto; }
+.lx-dialog::backdrop { background: rgb(30 3 5 / 0.72); }
+.lx-dialog-body { padding: 28px 24px; text-align: center; }
+.lx-blessing-ink { font-family: var(--lx-devanagari); color: var(--lx-accent); margin-bottom: 1rem; }
+.lx-dialog-events { text-align: left; margin: 0 0 1.25rem; padding-left: 1.1rem; font-size: 16px; line-height: 1.6; }
+
+.lx-scratch { position: relative; width: min(100%, 22rem); aspect-ratio: 4 / 5; margin: 0 auto 18px; }
+.lx-photo { position: absolute; inset: 0; overflow: hidden; background: #5e0a0e; }
+.lx-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lx-corner { position: absolute; width: 64px; height: 64px; pointer-events: none; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35)); }
+.lx-corner-tl { left: 8px; top: 8px; }
+.lx-corner-tr { right: 8px; top: 8px; transform: scaleX(-1); }
+.lx-corner-bl { left: 8px; bottom: 8px; transform: scaleY(-1); }
+.lx-corner-br { right: 8px; bottom: 8px; transform: scale(-1, -1); }
+.lx-foil { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.lx-foil-static { display: grid; place-items: center; cursor: default; color: #fbe7b4; font-size: 22px; border: 2px solid rgb(246 220 154 / 0.8); background: linear-gradient(135deg, #8e1417, #c3262b 35%, #9c171c 60%, #7a0f14); }
+.lx-shimmer { position: absolute; inset: -20% -60%; pointer-events: none; background: linear-gradient(100deg, transparent 40%, rgb(255 244 200 / 0.55) 50%, transparent 60%); transform: translateX(-60%); animation: lx-shimmer 1.1s ease-out 0.35s forwards; }
+@keyframes lx-shimmer { to { transform: translateX(60%); } }
+.lx-date-under { margin-bottom: 14px; font-size: 17px; line-height: 1.5; }
+.lx-date-under b { display: block; font-family: var(--lx-devanagari); font-size: 24px; font-weight: 600; color: var(--lx-accent); }
+.lx-date-under b:lang(en) { font-family: var(--lx-display); font-weight: 400; font-size: 28px; }
+
+.lx-families { margin-top: 64px; padding: 56px 22px 64px; text-align: center; color: var(--lx-on-stage); background-color: var(--lx-stage-b); background-image: var(--lx-damask), radial-gradient(ellipse at 50% 30%, var(--lx-stage-a), var(--lx-stage-b) 75%); background-size: 80px 80px, auto; position: relative; }
+.lx-families::before { content: ""; position: absolute; inset: 0; background: rgb(60 6 9 / 0.6); }
+.lx-families > * { position: relative; }
+.lx-fam-grid { max-width: 28rem; margin: 24px auto 0; display: grid; gap: 18px; }
+.lx-fam-name { font-family: var(--lx-display); font-size: 34px; line-height: 1.1; color: #fff6dc; margin-bottom: 6px; }
+.lx-fam-name:lang(ne) { font-family: var(--lx-devanagari); line-height: 1.3; }
+.lx-fam-block { font-size: 17px; }
+.lx-medallion { width: 56px; height: 56px; margin: 0 auto; color: var(--lx-gold); }
+
+.lx-story { position: relative; padding-left: 34px; text-align: left; }
+.lx-rail { position: absolute; left: 10px; top: 4px; bottom: 4px; width: 2px; background: color-mix(in srgb, var(--lx-gold) 35%, transparent); }
+.lx-rail-fill { position: absolute; inset: 0; background: var(--lx-gold); transform-origin: 50% 0; }
+.lx-bead { position: absolute; left: 50%; top: -7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff2c2, var(--lx-gold)); box-shadow: 0 0 10px 2px rgb(217 169 58 / 0.55); will-change: transform; }
+.lx-story-card { position: relative; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; margin-bottom: 18px; padding: 14px; background: #fffaf0; border: 1px solid color-mix(in srgb, var(--lx-gold) 55%, transparent); }
+.lx-story-card img { width: 96px; height: 120px; object-fit: cover; }
+.lx-thread { position: absolute; left: -26px; top: 50%; width: 26px; height: 2px; background: var(--lx-accent); }
+.lx-year { font-family: var(--lx-display); font-size: 30px; color: var(--lx-accent); line-height: 1; margin-bottom: 4px; }
+
+.lx-event { margin: 0 0 14px; text-align: left; font-size: 16px; line-height: 1.5; }
+.lx-event-name { font-family: var(--lx-display); font-size: 30px; line-height: 1.1; font-weight: 400; }
+.lx-event-ne { font-family: var(--lx-devanagari); font-size: 22px; color: var(--lx-accent); }
+.lx-maplink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 600; color: var(--lx-accent); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .lx-shimmer { display: none; } }
+
+
+/* ---------- section motion details ---------- */
+.lx-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.lx-word-in { display: inline-block; will-change: transform; }
+/* the drawn ornament: two rules that grow from the middle, and the traced lotus */
+.lx-orn { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 14px auto 18px; color: var(--lx-gold); }
+.lx-orn-line { display: block; width: 64px; height: 1px; background: currentColor; }
+.lx-orn-l { transform-origin: 100% 50%; }
+.lx-orn-r { transform-origin: 0 50%; }
+
+/* countdown */
+.lx-countdown { padding-top: 56px; }
+.lx-cd-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 24rem; margin: 6px auto 0; }
+.lx-cd-unit { padding: 14px 4px 10px; background: #fffaf0; border: 1px solid color-mix(in srgb, var(--lx-gold) 55%, transparent); border-radius: 14px; }
+.lx-cd-num { display: inline-flex; font-family: var(--lx-display); font-size: 38px; line-height: 1; color: var(--lx-accent); font-variant-numeric: tabular-nums; }
+.lx-cd-num:lang(ne), .lx-cd-num { font-feature-settings: "tnum"; }
+.lx-digit { position: relative; display: inline-block; width: 0.62em; height: 1em; overflow: hidden; text-align: center; }
+.lx-digit > span { display: block; }
+.lx-cd-label { display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.04em; opacity: 0.75; }
+
+/* scratch: flecks of foil, a photo that settles as it is uncovered */
+.lx-flakes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lx-photo img { transform-origin: 50% 50%; }
+
+/* families: the damask is its own layer so it can drift */
+.lx-families { overflow: hidden; background-image: none; }
+.lx-fam-bg { position: absolute; inset: -12% 0; z-index: 0; background-image: var(--lx-damask); background-size: 80px 80px; opacity: 0.5; pointer-events: none; will-change: transform; }
+.lx-families::before { z-index: 1; } /* the dark wash sits over the damask, under the text */
+.lx-families > h2, .lx-fam-grid { position: relative; z-index: 2; }
+
+/* story photos drift inside their frame */
+.lx-story-photo { width: 96px; height: 120px; overflow: hidden; }
+.lx-story-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); will-change: transform; }
+.lx-thread { transform-origin: 0 50%; }
+
+/* ceremony cards: tilt with the pointer and catch the light; press to settle */
+.lx-event { padding: 0; background: transparent; border: 0; perspective: 900px; }
+.lx-event-tilt {
+  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%; position: relative; padding: 22px; border-radius: 18px; background: #fffaf0;
+  border: 1px solid color-mix(in srgb, var(--lx-gold) 55%, transparent); overflow: hidden;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s;
+  box-shadow: 0 10px 24px -18px rgb(80 10 14 / 0.5);
+}
+.lx-event-tilt::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(60% 70% at var(--mx) var(--my), rgb(255 240 190 / 0.55), transparent 70%); transition: opacity 0.4s; }
+.lx-event-tilt:hover { box-shadow: 0 24px 40px -22px rgb(80 10 14 / 0.55); }
+.lx-event-tilt:hover::after { opacity: 1; }
+.lx-event-tilt:active { transform: scale(0.99); }
+.lx-event-actions { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 6px; }
+.lx-event-actions .lx-maplink { margin-top: 0; }
+.lx-linkbtn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 600; }
+
+/* buttons: a soft light sweep on hover and focus */
+.lx-btn, .lx-cta { position: relative; overflow: hidden; }
+.lx-btn::after, .lx-cta::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.38) 50%, transparent 65%); transform: translateX(-120%); transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.lx-btn:hover::after, .lx-btn:focus-visible::after, .lx-cta:hover::after, .lx-cta:focus-visible::after { transform: translateX(120%); }
+
+
+/* ---------- the ending ---------- */
+.lx-footer { position: relative; overflow: hidden; margin-top: 64px; padding: 64px 22px calc(40px + env(safe-area-inset-bottom)); text-align: center; color: var(--lx-on-stage); background: radial-gradient(ellipse at 50% 20%, var(--lx-stage-a), var(--lx-stage-b) 78%); }
+.lx-footer::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(60 6 9 / 0.55); }
+.lx-footer .lx-fam-bg { opacity: 0.35; }
+.lx-footer-inner { position: relative; z-index: 2; max-width: 30rem; margin: 0 auto; }
+.lx-footer .lx-orn { color: var(--lx-gold); margin-top: 0; }
+.lx-signoff { font-family: var(--lx-display); font-style: italic; font-size: 22px; color: var(--lx-gold-soft); }
+.lx-signoff:lang(ne) { font-family: var(--lx-devanagari); font-style: normal; font-size: 20px; }
+.lx-footer-names { margin-top: 10px; font-family: var(--lx-display); font-size: clamp(40px, 12vw, 58px); line-height: 1.05; color: #fff6dc; }
+.lx-footer-names:lang(ne) { font-family: var(--lx-devanagari); line-height: 1.3; }
+.lx-footer-date { margin-top: 10px; font-size: 16px; color: var(--lx-gold-soft); }
+.lx-footer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.lx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.lx-btn .lx-ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lx-btn-light { background: linear-gradient(180deg, #fbe7b4, #e7c26a); color: #4a0b0e; border-color: var(--lx-gold); }
+.lx-btn-ghost-light { background: transparent; color: var(--lx-on-stage); border-color: rgb(246 220 154 / 0.55); }
+.lx-btn-ghost-light:hover { background: rgb(246 220 154 / 0.12); }
+.lx-footer :focus-visible { outline: 2px solid var(--lx-gold-soft); outline-offset: 3px; }
+.lx-footer-credit { margin: 30px auto 0; max-width: 24rem; font-size: 12.5px; line-height: 1.5; opacity: 0.8; }
+.lx-madewith { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; padding: 0 16px; border: 1px solid rgb(246 220 154 / 0.35); border-radius: 999px; font-size: 14px; color: var(--lx-on-stage); text-decoration: none; transition: border-color 0.25s, background-color 0.25s; }
+.lx-madewith:hover { border-color: var(--lx-gold); background: rgb(246 220 154 / 0.1); }
+.lx-madewith u { text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-event-tilt { transform: none !important; transition: none; }
+  .lx-btn::after, .lx-cta::after { display: none; }
+  .lx-story-photo img { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-sway, .lx-spark, .lx-cue svg, .lx-grain, .lx-stage-wrap, .lx-rays, .lx-bokeh-dot, .lx-gate--film .lx-stage { animation: none !important; }
+  .lx-par { transform: none !important; transition: none; }
+  .lx-sparkles { display: none; }
+}

@@ -1,0 +1,25 @@
+/* "My invitation": the design picker inside the dashboard. */
+.dt { display: grid; gap: 22px; }
+.dt-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.dt-search { width: min(100%, 280px); }
+.dt-now { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 18px; background: #4a0e1d; color: #fbeef0; }
+.dt-now-k { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(251 238 240 / 0.62); }
+.dt-now-v { margin: 4px 0 0; font-family: var(--font-display, "Instrument Serif", serif); font-size: 28px; line-height: 1.1; }
+.dt-now-s { margin: 4px 0 0; font-size: 14px; color: rgb(251 238 240 / 0.78); }
+.dt-now-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.dt-now .lg-btn--ghost { background: transparent; border-color: rgb(251 238 240 / 0.55); color: #fbeef0; }
+.dt-now .lg-btn--ghost:hover { background: rgb(251 238 240 / 0.12); }
+.dt-h3 { margin: 4px 0 -6px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6b5a5d; }
+.dt-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.dt-card { display: flex; flex-direction: column; height: 100%; border-radius: 20px; background: #fff; border: 1px solid rgb(60 20 30 / 0.12); overflow: hidden; transition: transform 0.2s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease; }
+.dt-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -20px rgb(40 8 20 / 0.45); }
+.dt-card[data-chosen] { border-color: #a8113a; box-shadow: 0 0 0 2px rgb(168 17 58 / 0.18); }
+.dt-stage { position: relative; display: block; overflow: hidden; }
+.dt-stage .st-card-stage { height: 250px; }
+.dt-flag { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: 999px; background: #a8113a; color: #fff; font-size: 12px; font-weight: 700; }
+.dt-body { display: flex; flex: 1; flex-direction: column; padding: 16px 18px 18px; }
+.dt-body h3 { margin: 0; font-size: 18px; font-weight: 700; color: #2a1015; }
+.dt-hi { margin: 2px 0 0; font-size: 13px; color: #6b5a5d; }
+.dt-tag { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4a2a30; }
+.dt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .dt-card { transition: none; } }

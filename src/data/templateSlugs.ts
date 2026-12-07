@@ -1,0 +1,2 @@
+/** The stationery templates' slugs, on their own so a page can count or check them without loading the whole registry. */
+export const TEMPLATE_SLUGS = ["love-letters", "private-invitation", "royal-typewriter", "heritage-scroll", "royal-parchment", "royal-mandala", "peacock-palace", "bansuri-raag", "royal-peacock-classic", "eternal-divine-love", "vrindavan-darshan", "melody-of-love", "sacred-manuscript", "seven-sacred-promises", "royal-parchment-scroll", "royal-narsingha", "royal-heritage-scroll", "royal-peacock-scroll"] as const;

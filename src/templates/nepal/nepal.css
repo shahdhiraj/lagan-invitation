@@ -1,0 +1,45 @@
+/* Shared parts of the Nepali templates. A template sets --np-ink (text), --np-soft (secondary text), --np-line (rules and underlines),
+   --np-gold (accent), --np-hot (hover) and --np-err on its root; nothing here has a colour of its own. */
+.np-cd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 2cqi, 14px); width: min(100%, 30rem); margin-inline: auto; }
+.np-cd-cell { display: grid; justify-items: center; gap: 2px; padding: 0.55em 0.2em 0.4em; border-top: 1px solid var(--np-line); border-bottom: 1px solid var(--np-line); }
+.np-cd-num { font: 400 clamp(1.5rem, 7cqi, 2.4rem) / 1.2 var(--np-deva, "Tiro Devanagari Hindi", serif); color: var(--np-gold); font-variant-numeric: tabular-nums; min-width: 2.1ch; text-align: center; }
+.np-cd-label { font: 500 clamp(0.72rem, 2.8cqi, 0.9rem) / 1.4 var(--np-deva, "Tiro Devanagari Hindi", serif); color: var(--np-soft); }
+.np-cd-done { text-align: center; font: 400 clamp(1.1rem, 4cqi, 1.5rem) / 1.7 var(--np-deva, "Tiro Devanagari Hindi", serif); color: var(--np-gold); }
+
+.np-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; }
+.np-btn { appearance: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.55em 1.3em; border: 1px solid var(--np-gold); background: transparent; color: var(--np-ink); border-radius: 2px; font: 500 clamp(0.95rem, 3.4cqi, 1.05rem) / 1.4 var(--np-deva, "Tiro Devanagari Hindi", serif); letter-spacing: 0.01em; transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+.np-btn:hover:not(:disabled), .np-btn:focus-visible { background: color-mix(in srgb, var(--np-gold) 18%, transparent); border-color: var(--np-hot, var(--np-gold)); }
+.np-btn:focus-visible { outline: 2px solid var(--np-hot, var(--np-gold)); outline-offset: 3px; }
+.np-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.np-note { flex-basis: 100%; min-height: 1.5em; text-align: center; font: 400 0.95rem / 1.5 var(--np-deva, serif); color: var(--np-soft); }
+
+.np-form { display: grid; gap: 1.1rem; width: min(100%, 32rem); margin-inline: auto; text-align: left; }
+.np-field { display: grid; gap: 4px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.np-field > span, .np-choices > legend { font: 500 clamp(0.9rem, 3.3cqi, 1rem) / 1.5 var(--np-deva, serif); color: var(--np-soft); padding: 0; }
+.np-field input[type="text"], .np-field input[type="tel"], .np-field input[type="number"], .np-field textarea { width: 100%; appearance: none; border: 0; border-bottom: 1px solid var(--np-line); background: transparent; color: var(--np-ink); font: 400 clamp(1rem, 3.8cqi, 1.15rem) / 1.7 var(--np-deva, serif); padding: 0.3em 0.1em; border-radius: 0; resize: vertical; }
+.np-field input:focus, .np-field textarea:focus { outline: none; border-bottom-color: var(--np-hot, var(--np-gold)); box-shadow: 0 1px 0 var(--np-hot, var(--np-gold)); }
+.np-field [aria-invalid="true"] { border-bottom-color: var(--np-err, #ff9c8a); }
+.np-choices { display: grid; gap: 6px; }
+.np-choice { display: flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; font: 400 clamp(1rem, 3.8cqi, 1.1rem) / 1.6 var(--np-deva, serif); color: var(--np-ink); }
+.np-choice input { accent-color: var(--np-gold); width: 18px; height: 18px; }
+.np-err { color: var(--np-err, #ff9c8a); font: 400 0.9rem / 1.4 var(--np-deva, serif); }
+.np-submit { justify-self: center; margin-top: 0.4rem; background: color-mix(in srgb, var(--np-gold) 14%, transparent); }
+.np-thanks { text-align: center; font: 400 clamp(1.2rem, 4.6cqi, 1.6rem) / 1.7 var(--np-deva, serif); color: var(--np-gold); margin: 1rem 0; }
+
+.np-wishes { width: min(100%, 34rem); margin: clamp(1.6rem, 6cqi, 2.6rem) auto 0; text-align: center; display: grid; gap: 0.8rem; }
+.np-wishes-title { font: 400 clamp(1.25rem, 4.8cqi, 1.7rem) / 1.5 var(--np-deva, serif); color: var(--np-gold); margin: 0; }
+.np-wishes-body, .np-wishes-empty { margin: 0; font: 400 clamp(0.98rem, 3.6cqi, 1.1rem) / 1.9 var(--np-deva, serif); color: var(--np-ink); }
+.np-wishes-empty { color: var(--np-soft); }
+.np-wishes-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.np-wishes-list q { display: block; font: 400 1.02rem / 1.8 var(--np-deva, serif); color: var(--np-ink); quotes: "“" "”"; }
+.np-wishes-list cite { display: block; font: 400 0.9rem / 1.6 var(--np-deva, serif); color: var(--np-soft); font-style: normal; }
+
+/* the floating control cluster */
+.np-ctl { appearance: none; cursor: pointer; min-width: 44px; min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--np-line); background: color-mix(in srgb, var(--np-panel, #210208) 78%, transparent); color: var(--np-ink); border-radius: 999px; font: 500 0.95rem / 1 var(--np-deva, serif); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: border-color 0.25s ease, background 0.25s ease; }
+.np-ctl:hover, .np-ctl:focus-visible { border-color: var(--np-gold); }
+.np-ctl:focus-visible { outline: 2px solid var(--np-gold); outline-offset: 2px; }
+.np-ctl[aria-pressed="true"] { border-color: var(--np-gold); }
+.np-vol { width: 84px; accent-color: var(--np-gold); }
+.np-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { .np-btn, .np-ctl { transition: none; } }

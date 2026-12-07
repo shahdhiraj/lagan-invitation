@@ -1,0 +1,203 @@
+/*
+ * The royal templates (06 Royal Mandala Durbar, 07 Peacock Palace, 08 Bansuri Raag) and the ornaments they share: the mandala,
+ * the peacock, the bansuri and the aged royal paper. Namespaces: `ro-` (templates and shared parts), `or-` (ornaments),
+ * `bs-` (the bansuri scene). Sizes inside the scenes use container units, so a gallery preview is the same drawing, smaller.
+ */
+
+/* ---------- ornaments ---------- */
+.or-mandala { display: block; width: 100%; height: auto; color: var(--c-gold, #c7a15a); }
+.ro-spin-cw { animation: ro-spin 240s linear infinite; }
+.ro-spin-ccw { animation: ro-spin 170s linear infinite reverse; }
+@keyframes ro-spin { to { rotate: 360deg; } }
+
+.or-pk { --fan: 0.05; display: block; overflow: visible; }
+.or-pk[data-open] { --fan: 1; }
+.or-pk.is-flipped { transform: scaleX(-1); }
+.or-pk-f { transform-origin: 150px 330px; transform: rotate(calc(var(--a) * 1deg * var(--fan))); transition: transform 2s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 70ms); }
+.or-pk[data-open] .or-pk-fan { transform-origin: 150px 330px; animation: or-sway 7s ease-in-out 2.4s infinite alternate; }
+@keyframes or-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.or-feather { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.5)); }
+
+/* ---------- royal old paper ---------- */
+/* the aged sheet is darker than plain paper, so the gold lettering takes the deeper pair to keep its contrast */
+.ro-paper { --st-accent: #7a1522; --g1: #3a2306; --g2: #7a4d10; --g3: #94651c; --g4: #432a07; }
+.ro-paper .st-paper-body { padding: clamp(40px, 8vw, 72px) clamp(26px, 7vw, 64px); }
+.ro-paper .st-paper-stain {
+  background:
+    radial-gradient(ellipse 62% 42% at 0 0, rgb(78 38 8 / 0.5), transparent 70%),
+    radial-gradient(ellipse 62% 42% at 100% 0, rgb(78 38 8 / 0.4), transparent 70%),
+    radial-gradient(ellipse 62% 42% at 0 100%, rgb(78 38 8 / 0.46), transparent 70%),
+    radial-gradient(ellipse 62% 42% at 100% 100%, rgb(78 38 8 / 0.56), transparent 70%),
+    radial-gradient(circle at 17% 26%, rgb(110 58 14 / 0.26) 0 2px, transparent 5px),
+    radial-gradient(circle at 76% 17%, rgb(110 58 14 / 0.22) 0 1.5px, transparent 4px),
+    radial-gradient(circle at 63% 71%, rgb(110 58 14 / 0.24) 0 2px, transparent 5px),
+    radial-gradient(circle at 28% 83%, rgb(110 58 14 / 0.2) 0 1.5px, transparent 4px),
+    radial-gradient(circle at 88% 52%, rgb(110 58 14 / 0.2) 0 2px, transparent 5px),
+    linear-gradient(90deg, transparent 49.6%, rgb(70 40 10 / 0.16) 50%, transparent 50.4%),
+    linear-gradient(180deg, transparent 33%, rgb(70 40 10 / 0.11) 33.3%, transparent 33.6%),
+    linear-gradient(180deg, transparent 66%, rgb(70 40 10 / 0.11) 66.3%, transparent 66.6%),
+    radial-gradient(ellipse at 50% 46%, rgb(255 238 196 / 0.16), transparent 65%);
+}
+.ro-paper-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ro-paper-content { position: relative; z-index: 1; display: grid; justify-items: center; gap: clamp(20px, 4vw, 30px); text-align: center; }
+.ro-wm { position: absolute; left: 50%; top: 50%; width: min(130%, 760px); translate: -50% -50%; color: #7a4d14; opacity: 0.1; }
+.ro-corner { position: absolute; width: min(58%, 320px); color: #7a4d14; opacity: 0.36; }
+.ro-c-tl { left: 0; top: 0; translate: -50% -50%; }
+.ro-c-tr { right: 0; top: 0; translate: 50% -50%; }
+.ro-c-bl { left: 0; bottom: 0; translate: -50% 50%; }
+.ro-c-br { right: 0; bottom: 0; translate: 50% 50%; }
+.ro-frame { position: absolute; inset: 12px; border: 1px solid rgb(122 77 20 / 0.7); outline: 1px solid rgb(122 77 20 / 0.34); outline-offset: 5px; }
+
+/* ---------- shared page parts ---------- */
+.ro { position: relative; }
+.ro-ground { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #1a0206; }
+.ro-ground-tex { position: absolute; inset: -6%; }
+.ro-ground-mandala { position: absolute; left: 50%; top: 50%; width: max(130vh, 100vw); aspect-ratio: 1; translate: -50% -50%; color: #d6a94a; opacity: 0.17; }
+.ro-ground-mandala .or-mandala { position: absolute; inset: 0; }
+.ro-ground-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 48% at 50% 40%, rgb(255 190 110 / 0.14), transparent 70%), radial-gradient(ellipse 100% 80% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55) 100%); }
+.st-surface[data-surface="teal"] { background: radial-gradient(ellipse 90% 70% at 50% 28%, #0f5a66 0%, #08353e 52%, #031a21 100%); }
+.ro-hint { display: grid; justify-items: center; gap: 2px; text-align: center; color: rgb(250 242 231 / 0.88); font-size: 1.05rem; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+.ro-hint[data-visible] { opacity: 1; animation: ro-fade 0.8s ease 1.8s backwards; }
+.ro-hint .st-latin { font-size: 1.15rem; color: var(--c-gold-hi); letter-spacing: 0.1em; }
+@keyframes ro-fade { from { opacity: 0; } to { opacity: 1; } }
+.ro-cue { margin-top: 18px; text-align: center; font-size: 1.1rem; letter-spacing: 0.2em; color: var(--c-gold-hi); opacity: 0.8; animation: ro-bob 2.4s ease-in-out infinite; }
+@keyframes ro-bob { 50% { translate: 0 6px; } }
+.ro-gold { background-image: linear-gradient(100deg, #b98a3a 0%, #fff0c2 24%, #e6c98d 42%, #a67a2e 58%, #ffe9ae 80%, #d8b46a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.4)); }
+
+.ro-panels { position: relative; z-index: 3; display: grid; justify-items: center; gap: clamp(40px, 9vh, 88px); padding: 4vh 3vw 6vh; }
+.ro-rise { width: 100%; display: flex; justify-content: center; opacity: 0; translate: 0 36px; transition: opacity 0.9s var(--ease), translate 0.9s var(--ease); }
+.ro-rise[data-in] { opacity: 1; translate: 0; }
+.ro-sheet .ro-paper { width: min(92vw, 660px); }
+.ro-stage { align-items: stretch; }
+.ro-end { position: relative; z-index: 3; height: 14vh; }
+
+/* ================= 06 · Royal Mandala Durbar ================= */
+.ro-hero { position: relative; z-index: 2; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 70px 0 5svh; }
+.ro-arch { --aw: 320px; position: relative; width: var(--aw); aspect-ratio: 3 / 4; container-type: inline-size; }
+.ro-hero .ro-arch { --aw: min(86vw, 460px, calc((100svh - 190px) * 0.74)); animation: ro-arch-in 1s var(--ease) 0.6s backwards; }
+@keyframes ro-arch-in { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: none; } }
+.ro-arch-frame { position: relative; width: 100%; height: 100%; border-radius: 50cqw 50cqw 3cqw 3cqw; overflow: hidden; box-shadow: 0 0 0 0.9cqw #b98a3a, 0 0 0 1.8cqw #2a0a10, 0 0 0 2.2cqw rgb(230 201 141 / 0.7), 0 5cqw 14cqw rgb(0 0 0 / 0.7); }
+.ro-arch-light { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 58%, #8c2230, #3a0814 70%, #1f040a); }
+.ro-arch-inner { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; }
+.ro-arch-mandala { position: absolute; left: -25%; top: 50%; width: 150%; translate: 0 -50%; color: #f0d58f; opacity: 0.26; }
+.ro-arch-copy { position: relative; display: grid; justify-items: center; gap: 0.6cqw; padding-top: 10cqw; text-align: center; opacity: 0; translate: 0 3cqw; transition: opacity 1.3s ease 0.9s, translate 1.3s ease 0.9s; }
+[data-open] > .ro-arch-frame .ro-arch-copy { opacity: 1; translate: 0; }
+.ro-arch-inv { font-size: 4.2cqw; color: var(--c-gold-hi); }
+.ro-arch-title { margin: 0; font-size: 17cqw; line-height: 1.3; background-image: linear-gradient(100deg, #b98a3a 0%, #fff0c2 24%, #e6c98d 42%, #a67a2e 58%, #ffe9ae 80%, #d8b46a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.ro-arch-name { font-size: 8.4cqw; line-height: 1.4; color: var(--c-ivory); }
+.ro-arch-conn { font-size: 4.4cqw; line-height: 1.2; color: var(--c-gold-hi); font-style: italic; }
+.ro-door { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; background: linear-gradient(90deg, #3d1608, #6b3a14 48%, #3d1608), #4a1f0c; transition: transform 2s cubic-bezier(0.6, 0, 0.2, 1); box-shadow: inset 0 0 6cqw rgb(0 0 0 / 0.55); }
+.ro-door-l { left: 0; transform-origin: 0 50%; border-radius: 50cqw 0 0 3cqw; border-right: 1px solid rgb(240 205 131 / 0.5); }
+.ro-door-r { right: 0; transform-origin: 100% 50%; border-radius: 0 50cqw 3cqw 0; border-left: 1px solid rgb(240 205 131 / 0.5); }
+.ro-door-mandala { position: absolute; top: 50%; width: 200%; translate: 0 -50%; color: #f0cd83; opacity: 0.8; }
+.ro-door-l .ro-door-mandala { left: 0; }
+.ro-door-r .ro-door-mandala { left: -100%; }
+.ro-door-studs { position: absolute; inset: 2.2cqw; border: 0.5cqw dotted rgb(240 205 131 / 0.5); border-radius: inherit; pointer-events: none; }
+[data-open] > .ro-arch-frame .ro-door-l { transform: perspective(1100px) rotateY(-114deg); }
+[data-open] > .ro-arch-frame .ro-door-r { transform: perspective(1100px) rotateY(114deg); }
+.ro-arch-hit { position: absolute; z-index: 5; inset: 0; border: 0; background: none; cursor: pointer; border-radius: inherit; }
+.ro-arch-hit:focus-visible { outline: 3px solid var(--c-gold-hi); outline-offset: 6px; }
+.ro-arch-hit:disabled { pointer-events: none; }
+
+/* ================= 07 · Peacock Palace ================= */
+.ro-pk-hero { position: relative; z-index: 2; min-height: 100svh; display: grid; place-content: center; justify-items: center; padding: 90px 0 8svh; }
+.ro-pk-card { position: relative; z-index: 2; width: min(88vw, 560px); }
+/* a laptop screen is short: the heading and both names are shown whole on the first screen */
+@media (min-width: 700px) and (max-height: 900px) { .ro-pk-hero { padding: 44px 0 3svh; } .ro-pk-card { zoom: 0.86; } }
+@media (min-width: 700px) and (max-height: 760px) { .ro-pk-card { zoom: 0.72; } }
+.ro-pk-card-body { display: grid; justify-items: center; gap: clamp(14px, 3vw, 22px); }
+.ro-pk-side { position: absolute; bottom: 0; z-index: 1; height: min(50svh, 420px); aspect-ratio: 400 / 560; pointer-events: none; }
+.ro-pk-side .or-pk { width: 100%; height: 100%; }
+.ro-pk-l { left: -16%; }
+.ro-pk-r { right: -16%; }
+@media (min-width: 700px) { .ro-pk-l { left: -4%; } .ro-pk-r { right: -4%; } }
+@media (min-width: 1100px) { .ro-pk-side { position: fixed; height: min(86svh, 660px); } .ro-pk-l { left: -2%; } .ro-pk-r { right: -2%; } }
+
+/* ================= 08 · Bansuri Raag ================= */
+.ro-bs .ro-ground { background: radial-gradient(ellipse 85% 62% at 50% 16%, #1d4170 0%, #0b2046 46%, #040a1c 100%); }
+.ro-ground-stars { position: absolute; inset: 0; opacity: 0.9; animation: ro-twinkle 5s ease-in-out infinite alternate;
+  background:
+    radial-gradient(1.6px 1.6px at 7% 12%, #fff, transparent 60%), radial-gradient(1px 1px at 14% 31%, #fff, transparent 60%), radial-gradient(1.6px 1.6px at 22% 8%, #cfe2ff, transparent 60%),
+    radial-gradient(1px 1px at 31% 22%, #fff, transparent 60%), radial-gradient(1.6px 1.6px at 41% 6%, #fff, transparent 60%), radial-gradient(1px 1px at 58% 14%, #cfe2ff, transparent 60%),
+    radial-gradient(1.6px 1.6px at 66% 28%, #fff, transparent 60%), radial-gradient(1px 1px at 77% 9%, #fff, transparent 60%), radial-gradient(1.6px 1.6px at 86% 24%, #cfe2ff, transparent 60%),
+    radial-gradient(1px 1px at 93% 13%, #fff, transparent 60%), radial-gradient(1px 1px at 11% 52%, #fff, transparent 60%), radial-gradient(1.2px 1.2px at 90% 55%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 4% 76%, #cfe2ff, transparent 60%), radial-gradient(1.2px 1.2px at 96% 82%, #fff, transparent 60%); }
+@keyframes ro-twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+.ro-bs-hero { position: relative; z-index: 2; min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 18px; padding: 76px 12px 5svh; overflow: clip; }
+.ro-bs-copy { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.ro-bs-inv { font-size: clamp(1.05rem, 3.6vw, 1.35rem); color: var(--c-gold-hi); }
+.ro-bs-title { margin: 0; font-size: clamp(3rem, min(12vw, 11svh), 5.6rem); line-height: 1.25; font-weight: 400; background-image: linear-gradient(100deg, #b98a3a 0%, #fff0c2 24%, #e6c98d 42%, #a67a2e 58%, #ffe9ae 80%, #d8b46a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.ro-bs-sub { font-size: clamp(1.2rem, 4.4vw, 1.7rem); color: var(--c-ivory); }
+.ro-bs-play { display: grid; justify-items: center; gap: 0; margin-top: 14px; min-height: 56px; padding: 8px 34px; border: 1px solid var(--c-gold); border-radius: 999px; background: rgb(255 224 138 / 0.1); color: var(--c-gold-hi); cursor: pointer; animation: ro-pulse 2.6s ease-in-out infinite; transition: background-color 0.22s ease; }
+.ro-bs-play:hover { background: rgb(255 224 138 / 0.22); }
+.ro-bs-play .st-deva-display { font-size: 1.3rem; line-height: 1.5; }
+.ro-bs-play .st-latin { font-size: 1rem; letter-spacing: 0.1em; }
+@keyframes ro-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 210 120 / 0.4); } 50% { box-shadow: 0 0 0 14px rgb(255 210 120 / 0); } }
+.ro-bs-credit { max-width: 34em; margin-top: 6px; font-size: 0.9rem; color: rgb(250 242 231 / 0.62); opacity: 0.4; transition: opacity 0.6s ease; }
+.ro-bs-credit[data-visible] { opacity: 1; }
+
+/* the flute scene gives up height on a short screen, so the title and the play button stay in view */
+.bs-scene { --bw: min(94vw, 720px, max(280px, calc((100svh - 380px) * 1.45))); position: relative; width: var(--bw); aspect-ratio: 16 / 11; margin-inline: auto; container-type: inline-size; }
+.bs-moon { position: absolute; left: 50%; top: 2cqw; width: 30cqw; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fffef2, #f4e9c4 50%, #d6c387 100%); box-shadow: 0 0 5cqw 1.5cqw rgb(255 240 190 / 0.35), 0 0 22cqw 8cqw rgb(120 170 255 / 0.2); }
+.bs-moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 40%, rgb(150 130 80 / 0.16) 0 2.6cqw, transparent 4.6cqw), radial-gradient(circle at 62% 62%, rgb(150 130 80 / 0.14) 0 3.4cqw, transparent 5.6cqw), radial-gradient(circle at 66% 26%, rgb(150 130 80 / 0.12) 0 1.6cqw, transparent 3.2cqw); }
+.bs-mandala { position: absolute; left: 50%; top: 17cqw; width: 78cqw; aspect-ratio: 1; translate: -50% -50%; color: #9fc3ee; opacity: 0.3; }
+.bs-mandala .or-mandala { position: absolute; inset: 0; }
+.bs-feather { position: absolute; top: -4cqw; width: 8cqw; transform-origin: 50% 0; animation: bs-swing 5.5s ease-in-out infinite alternate; }
+.bs-feather-l { left: 4cqw; }
+.bs-feather-r { right: 4cqw; animation-delay: -2.4s; }
+@keyframes bs-swing { from { rotate: -4deg; } to { rotate: 4deg; } }
+.bs-flute-wrap { position: absolute; left: 3cqw; right: 3cqw; top: 46cqw; rotate: -5deg; }
+.bs-flute { display: block; width: 100%; height: auto; overflow: visible; transition: filter 0.8s ease; }
+.bs-scene[data-playing] .bs-flute { filter: drop-shadow(0 0 2cqw rgb(255 200 110 / 0.45)); }
+.bs-hole { transition: fill 0.4s ease; }
+.bs-scene[data-playing] .bs-hole { animation: bs-hole 2.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.22s); }
+@keyframes bs-hole { 0%, 100% { fill: #2b1304; } 40% { fill: #ffd27a; } }
+.bs-music { position: absolute; inset: 0; pointer-events: none; }
+.bs-note { position: absolute; left: var(--x); top: 10%; width: calc(3.6cqw * var(--s, 1)); color: #ffe08a; opacity: 0; filter: drop-shadow(0 0 0.8cqw rgb(255 210 120 / 0.85)); }
+.bs-note svg { display: block; width: 100%; height: auto; }
+.bs-scene[data-playing] .bs-note { animation: bs-rise 6.5s ease-out var(--d, 0s) infinite; }
+@keyframes bs-rise {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-8deg) scale(0.6); }
+  12% { opacity: 1; }
+  50% { transform: translate(var(--sw, 20px), -22cqw) rotate(10deg) scale(1); }
+  100% { opacity: 0; transform: translate(calc(var(--sw, 20px) * -1), -44cqw) rotate(-10deg) scale(1.1); }
+}
+.bs-wave { position: absolute; left: 21.9%; top: 46%; width: 3cqw; aspect-ratio: 1; border: 1px solid rgb(255 224 138 / 0.75); border-radius: 50%; translate: -50% -50%; opacity: 0; }
+.bs-scene[data-playing] .bs-wave { animation: bs-wave 3.3s ease-out calc(var(--w, 0) * 1.1s) infinite; }
+@keyframes bs-wave { 0% { opacity: 0.9; scale: 1; } 100% { opacity: 0; scale: 9; } }
+
+/* ================= gallery and card previews ================= */
+.ro-pre { display: grid; place-items: center; }
+.ro-pre .ro-arch { --aw: min(62vw, 300px); }
+.ro-pre .ro-arch-hit { display: none; }
+/* a preview rests with its tails half open, so the birds read as peacocks before they are hovered */
+.ro-pre .or-pk { --fan: 0.32; }
+.ro-pre .or-pk[data-open] { --fan: 1; }
+.ro-pkp { position: relative; display: flex; align-items: flex-end; justify-content: center; width: 500px; height: 330px; }
+.ro-pkp-bird { flex: none; width: 210px; height: 294px; margin-inline: -38px; }
+.ro-pkp-card { position: relative; z-index: 2; flex: none; width: 190px; margin-bottom: 38px; padding: 22px 10px; text-align: center; color: var(--c-ink); background: url("/stationery/paper-parchment.webp") center / cover; box-shadow: 0 10px 24px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(122 77 20 / 0.6), inset 0 0 30px rgb(78 38 8 / 0.4); }
+.ro-pkp-inv { font-size: 0.78rem; color: #6b3a14; }
+.ro-pkp-title { font-size: 2rem; line-height: 1.3; color: var(--c-velvet); }
+.ro-pkp-names { font-size: 0.9rem; color: var(--c-ink); line-height: 1.5; }
+.bs-scene.bs-pre { --bw: 420px; }
+@media (min-width: 900px) { .st-gal-stage .ro-pkp { zoom: 1.4; } .st-gal-stage .ro-pre .ro-arch { --aw: 340px; } }
+@media (max-width: 520px) { .ro-pkp { zoom: 0.7; } }
+
+.st-root.st-card-stage[data-slug="royal-mandala"] { background: radial-gradient(ellipse 85% 70% at 50% 40%, #5a1020, #1f0409 85%); }
+.st-root.st-card-stage[data-slug="peacock-palace"] { background: radial-gradient(ellipse 85% 70% at 50% 40%, #0f5a66, #031a21 88%); }
+.st-root.st-card-stage[data-slug="bansuri-raag"] { background: radial-gradient(ellipse 85% 70% at 50% 20%, #1d4170, #040a1c 88%); }
+.st-card-stage .ro-pre .ro-arch { --aw: 186px; }
+.st-card-stage .ro-pkp { zoom: 0.6; }
+.st-card-stage .ro-pkp-bird { margin-inline: -62px; }
+.st-card-stage .bs-scene { --bw: 252px; }
+.st-gal-row[data-slug="royal-mandala"] .st-gal-stage { background: radial-gradient(ellipse 80% 70% at 50% 40%, #5a1020, #1f0409 80%); }
+.st-gal-row[data-slug="peacock-palace"] .st-gal-stage { background: radial-gradient(ellipse 80% 70% at 50% 40%, #0f5a66, #031a21 80%); }
+.st-gal-row[data-slug="bansuri-raag"] .st-gal-stage { background: radial-gradient(ellipse 80% 70% at 50% 20%, #1d4170, #040a1c 82%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ro-spin-cw, .ro-spin-ccw, .or-pk[data-open] .or-pk-fan, .bs-feather, .ro-ground-stars, .ro-bs-play, .ro-cue, .ro-hero .ro-arch, .ro-hint[data-visible] { animation: none; }
+  .or-pk-f, .ro-door, .ro-arch-copy, .ro-rise, .bs-flute { transition: none; }
+  .bs-scene[data-playing] .bs-note, .bs-scene[data-playing] .bs-wave, .bs-scene[data-playing] .bs-hole { animation: none; }
+  .bs-scene[data-playing] .bs-note { opacity: 0.85; }
+  .ro-rise { opacity: 1; translate: none; }
+}

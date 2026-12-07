@@ -1,0 +1,303 @@
+{
+  "slug": "mandir-sample",
+  "language_default": "en",
+  "theme": {
+    "motif": "lotus",
+    "palette": {
+      "stage": [
+        "#b3201f",
+        "#7a0f14"
+      ],
+      "gold": "#d9a93a",
+      "goldSoft": "#f6dc9a",
+      "onStage": "#fbe7b4",
+      "paper": "#fbf4e6",
+      "ink": "#2a120e",
+      "accent": "#a3161c"
+    },
+    "fonts": {
+      "display": "\"Instrument Serif\", Georgia, serif",
+      "devanagari": "\"Noto Serif Devanagari\", \"Tiro Devanagari Hindi\", serif",
+      "body": "\"Geist\", \"Mukta\", system-ui, sans-serif"
+    },
+    "layers": {
+      "damask": "/luxe/mandir/damask.svg",
+      "interior": "/luxe/mandir/lotus.webp",
+      "doorLeft": "/luxe/mandir/door.webp",
+      "frame": "/luxe/mandir/frame.webp",
+      "garlandTop": "/luxe/mandir/garland-top.webp",
+      "garlandSide": "/luxe/mandir/garland-side.webp",
+      "kalash": "/luxe/mandir/kalash.webp"
+    },
+    "doorway": {
+      "x": 82,
+      "y": 196,
+      "w": 196,
+      "h": 330
+    }
+  },
+  "couple": {
+    "partner1": {
+      "name": {
+        "en": "Aarati",
+        "ne": "आरती"
+      }
+    },
+    "partner2": {
+      "name": {
+        "en": "Sujan",
+        "ne": "सुजन"
+      }
+    },
+    "family": {
+      "side1": {
+        "en": "Daughter of Ram and Sita Sharma, Lalitpur",
+        "ne": "राम र सीता शर्माकी छोरी, ललितपुर"
+      },
+      "side2": {
+        "en": "Son of Hari and Gita Adhikari, Pokhara",
+        "ne": "हरि र गीता अधिकारीका छोरा, पोखरा"
+      }
+    },
+    "photo": "/luxe/mandir/photo-placeholder.svg"
+  },
+  "copy": {
+    "invitationLine": {
+      "en": "With joy, you are invited",
+      "ne": "हर्षका साथ तपाईंलाई निमन्त्रणा छ"
+    },
+    "openCta": {
+      "en": "Open the doors",
+      "ne": "ढोका खोल्नुहोस्"
+    },
+    "withoutMusic": {
+      "en": "Open without music",
+      "ne": "संगीतबिना खोल्नुहोस्"
+    },
+    "skip": {
+      "en": "Skip",
+      "ne": "छाड्नुहोस्"
+    },
+    "title": {
+      "en": "Shubh Vivah",
+      "ne": "शुभ विवाह"
+    },
+    "connector": {
+      "en": "weds",
+      "ne": "र"
+    },
+    "scrollCue": {
+      "en": "Scroll down",
+      "ne": "तल सार्नुहोस्"
+    },
+    "close": {
+      "en": "Close",
+      "ne": "बन्द गर्नुहोस्"
+    },
+    "musicOn": {
+      "en": "Pause music",
+      "ne": "संगीत रोक्नुहोस्"
+    },
+    "musicOff": {
+      "en": "Play music",
+      "ne": "संगीत बजाउनुहोस्"
+    },
+    "languageToggle": {
+      "en": "नेपाली",
+      "ne": "English"
+    },
+    "sections": {
+      "letterTitle": {
+        "en": "The invitation",
+        "ne": "निमन्त्रणा"
+      },
+      "readFull": {
+        "en": "Read the full invitation",
+        "ne": "पूरा निमन्त्रणा पढ्नुहोस्"
+      },
+      "closeModal": {
+        "en": "Close",
+        "ne": "बन्द गर्नुहोस्"
+      },
+      "scratchTitle": {
+        "en": "Save the date",
+        "ne": "मिति सुरक्षित गर्नुहोस्"
+      },
+      "scratchHint": {
+        "en": "Scratch to reveal",
+        "ne": "खुर्कर हेर्नुहोस्"
+      },
+      "revealBtn": {
+        "en": "Tap to reveal",
+        "ne": "छोएर देखाउनुहोस्"
+      },
+      "familiesTitle": {
+        "en": "Our families",
+        "ne": "हाम्रा परिवार"
+      },
+      "storyTitle": {
+        "en": "Our story",
+        "ne": "हाम्रो कथा"
+      },
+      "eventsTitle": {
+        "en": "Ceremonies",
+        "ne": "कार्यक्रमहरू"
+      },
+      "viewOnMap": {
+        "en": "View on map",
+        "ne": "नक्सामा हेर्नुहोस्"
+      },
+      "dressCode": {
+        "en": "Dress",
+        "ne": "पहिरन"
+      },
+      "reelCaption": {
+        "en": "Scroll to open the doors",
+        "ne": "ढोका खोल्न तल सार्नुहोस्"
+      },
+      "countdownTitle": {
+        "en": "Until the wedding",
+        "ne": "विवाहसम्म"
+      },
+      "days": {
+        "en": "Days",
+        "ne": "दिन"
+      },
+      "hours": {
+        "en": "Hours",
+        "ne": "घण्टा"
+      },
+      "minutes": {
+        "en": "Minutes",
+        "ne": "मिनेट"
+      },
+      "seconds": {
+        "en": "Seconds",
+        "ne": "सेकेन्ड"
+      },
+      "countdownDone": {
+        "en": "Today is the day",
+        "ne": "आज शुभ दिन हो"
+      },
+      "addToCalendar": {
+        "en": "Add to calendar",
+        "ne": "पात्रोमा थप्नुहोस्"
+      },
+      "scrollProgress": {
+        "en": "Reading progress",
+        "ne": "पढाइको प्रगति"
+      },
+      "signOff": {
+        "en": "With love and gratitude",
+        "ne": "प्रेम र कृतज्ञतासहित"
+      },
+      "shareLabel": {
+        "en": "Share this invitation",
+        "ne": "यो निमन्त्रणा बाँड्नुहोस्"
+      },
+      "copied": {
+        "en": "Link copied",
+        "ne": "लिंक कपी भयो"
+      },
+      "backToTop": {
+        "en": "Back to top",
+        "ne": "माथि जानुहोस्"
+      },
+      "madeWith": {
+        "en": "Made with Lagan",
+        "ne": "लगनबाट बनेको"
+      },
+      "makeYours": {
+        "en": "Make your own card",
+        "ne": "आफ्नै निम्तो बनाउनुहोस्"
+      }
+    }
+  },
+  "blessing_line": {
+    "en": "॥ Shri Ganeshaya Namah ॥",
+    "ne": "॥ श्री गणेशाय नमः ॥"
+  },
+  "letter_body": {
+    "en": "With the blessings of our elders, the Sharma and Adhikari families request the pleasure of your company at the wedding of their children.",
+    "ne": "गुरुजनको आशीर्वादसहित शर्मा र अधिकारी परिवार आफ्ना सन्तानको शुभविवाहमा तपाईंको उपस्थितिको हार्दिक अनुरोध गर्दछन्।"
+  },
+  "main": {
+    "date_ad": "2027-02-12",
+    "date_bs": {
+      "en": "Magh 29, 2083 BS",
+      "ne": "माघ २९, २०८३"
+    },
+    "date_ad_label": {
+      "en": "Friday, 12 February 2027",
+      "ne": "शुक्रबार, १२ फेब्रुअरी २०२७"
+    },
+    "venue": {
+      "en": "Shanti Banquet, Jawalakhel, Lalitpur",
+      "ne": "शान्ति ब्याङ्क्वेट, जावलाखेल, ललितपुर"
+    }
+  },
+  "events": [
+    {
+      "name_en": "Mehendi",
+      "name_ne": "मेहेन्दी",
+      "date_ad": "2027-02-10",
+      "date_bs": "२०८३ माघ २७",
+      "start": "15:00",
+      "end": "19:00",
+      "venue": {
+        "en": "Sharma residence, Lalitpur",
+        "ne": "शर्मा निवास, ललितपुर"
+      },
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Lalitpur",
+      "dress_hint": {
+        "en": "Greens and yellows",
+        "ne": "हरियो र पहेँलो"
+      }
+    },
+    {
+      "name_en": "Wedding",
+      "name_ne": "विवाह",
+      "date_ad": "2027-02-12",
+      "date_bs": "२०८३ माघ २९",
+      "start": "10:30",
+      "end": "16:00",
+      "venue": {
+        "en": "Shanti Banquet, Jawalakhel",
+        "ne": "शान्ति ब्याङ्क्वेट, जावलाखेल"
+      },
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Jawalakhel",
+      "dress_hint": {
+        "en": "Traditional reds and golds",
+        "ne": "परम्परागत रातो र सुनौलो"
+      }
+    }
+  ],
+  "story": [
+    {
+      "year": "2019",
+      "text": {
+        "en": "We met at a friend's Tihar party in Patan.",
+        "ne": "पाटनमा साथीको तिहार भेटघाटमा हामी भेटियौँ।"
+      },
+      "photo": "/luxe/mandir/photo-placeholder.svg"
+    },
+    {
+      "year": "2024",
+      "text": {
+        "en": "A trek to Poon Hill, and a question at sunrise.",
+        "ne": "पुनहिलको पदयात्रा, र सूर्योदयमा एउटा प्रश्न।"
+      },
+      "photo": "/luxe/mandir/photo-placeholder.svg"
+    }
+  ],
+  "music": {
+    "src": [
+      "/audio/bansuri.ogg",
+      "/audio/bansuri.mp3"
+    ],
+    "credit": {
+      "en": "Music: Indian Folk Classical Flute Music by MayankSingh33, CC BY-SA 4.0",
+      "ne": "संगीत: Indian Folk Classical Flute Music, MayankSingh33, CC BY-SA 4.0"
+    }
+  }
+}

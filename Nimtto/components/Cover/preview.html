@@ -1,0 +1,58 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nimtto</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--white); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; overflow:hidden; }
+  .brand { fill:var(--accent); }
+  .deep { fill:var(--night); }
+  .tint { fill:var(--blush-100); }
+  .seal { fill:var(--rose-300); r:var(--r-xl); }
+  .arch { fill:var(--accent); }
+  .blk { rx:var(--r-xl); }
+  .words { position:absolute; left:40px; bottom:40px; max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-weight:400; font-size:120px; line-height:.9; letter-spacing:-.028em; color:var(--ink); }
+  .tag { margin:12px 0 0 4px; font-size:14px; line-height:20px; color:var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      accent 160×280 bled off the top (the brand, largest) · blush-100 176×224 bleeding off the right (the paper tint) · night 112×152 (the premium plan register) · one rose-300 seal disc on the accent slab — ≈36% of 960×288
+  arrangement one tall accent slab with two satellites, bottoms on one line 40px above the edge, 16px (space-5) gutters
+  pattern     arched doorways from "Doors open, a seal breaks, flowers part": twelve accent arches (24 wide, round tops = r-pill) at a 40px pitch on the blush block, plus the wax-seal disc
+  scales      gutters space-5 (16); pitch space-8 (40); block corners r-xl (32); seal radius r-xl; arch tops r-pill
+-->
+<rect class="brand blk" x="24" y="-32" width="160" height="280" rx="32"/>
+<circle class="seal" cx="104" cy="176" r="32"/>
+<rect class="deep blk" x="200" y="96" width="112" height="152" rx="32"/>
+<rect class="tint blk" x="328" y="24" width="176" height="224" rx="32"/>
+<path class="arch" d="M352 96V68a12 12 0 0 1 24 0V96Z"/>
+<path class="arch" d="M392 96V68a12 12 0 0 1 24 0V96Z"/>
+<path class="arch" d="M432 96V68a12 12 0 0 1 24 0V96Z"/>
+<path class="arch" d="M472 96V68a12 12 0 0 1 24 0V96Z"/>
+<path class="arch" d="M352 152V124a12 12 0 0 1 24 0V152Z"/>
+<path class="arch" d="M392 152V124a12 12 0 0 1 24 0V152Z"/>
+<path class="arch" d="M432 152V124a12 12 0 0 1 24 0V152Z"/>
+<path class="arch" d="M472 152V124a12 12 0 0 1 24 0V152Z"/>
+<path class="arch" d="M352 208V180a12 12 0 0 1 24 0V208Z"/>
+<path class="arch" d="M392 208V180a12 12 0 0 1 24 0V208Z"/>
+<path class="arch" d="M432 208V180a12 12 0 0 1 24 0V208Z"/>
+<path class="arch" d="M472 208V180a12 12 0 0 1 24 0V208Z"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Nimtto</h1>
+<p class="tag">Online wedding cards, made to be opened.</p>
+</div>
+</div>
+</body>
+</html>

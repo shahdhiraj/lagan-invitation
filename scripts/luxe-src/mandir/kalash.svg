@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <!-- A brass kalash with mango leaves and a coconut, bottom-left corner. Placeholder art: replace with a cut-out photo. -->
+  <defs>
+    
+    <radialGradient id="mgO" cx="0.4" cy="0.35" r="0.65"><stop offset="0" stop-color="#ffcf5a"/><stop offset="0.55" stop-color="#f28a12"/><stop offset="1" stop-color="#b9500a"/></radialGradient>
+    <radialGradient id="mgY" cx="0.4" cy="0.35" r="0.65"><stop offset="0" stop-color="#fff0a0"/><stop offset="0.55" stop-color="#f6b81e"/><stop offset="1" stop-color="#c27c0c"/></radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f8f2e"/><stop offset="1" stop-color="#2f5a1c"/></linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#2a0603" flood-opacity="0.55"/></filter>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e4a0e"/><stop offset="0.35" stop-color="#f6d77a"/><stop offset="0.55" stop-color="#d4a23a"/><stop offset="1" stop-color="#5e3e0c"/></linearGradient>
+    <radialGradient id="coco" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#a77a48"/><stop offset="1" stop-color="#5a3a1c"/></radialGradient>
+  </defs>
+  <g filter="url(#soft)" transform="translate(54 0)">
+    <ellipse cx="0" cy="612" rx="34" ry="5" fill="#1a0503" opacity="0.5"/>
+    <path d="M-22 610 L22 610 L18 598 L-18 598 Z" fill="url(#brass)"/>
+    <path d="M-20 598 C-38 574 -34 540 -14 530 L14 530 C34 540 38 574 20 598 Z" fill="url(#brass)"/>
+    <path d="M-31 560 C-10 566 10 566 31 560" stroke="#b3201f" stroke-width="4" fill="none"/>
+    <path d="M-30 566 C-10 572 10 572 30 566" stroke="#f2b632" stroke-width="1.6" fill="none"/>
+    <rect x="-12" y="520" width="24" height="11" rx="3" fill="url(#brass)"/>
+    <ellipse cx="0" cy="520" rx="15" ry="4" fill="#f6d77a"/>
+    <g transform="translate(0 518)"><path d="M0 0 C-7 -10 -8 -30 0 -48 C8 -30 7 -10 0 0Z" transform="rotate(-62)" fill="url(#leaf)" stroke="#264a16" stroke-width="0.6"/><path d="M0 0 C-7 -10 -8 -30 0 -48 C8 -30 7 -10 0 0Z" transform="rotate(-38)" fill="url(#leaf)" stroke="#264a16" stroke-width="0.6"/><path d="M0 0 C-7 -10 -8 -30 0 -48 C8 -30 7 -10 0 0Z" transform="rotate(-14)" fill="url(#leaf)" stroke="#264a16" stroke-width="0.6"/><path d="M0 0 C-7 -10 -8 -30 0 -48 C8 -30 7 -10 0 0Z" transform="rotate(10)" fill="url(#leaf)" stroke="#264a16" stroke-width="0.6"/><path d="M0 0 C-7 -10 -8 -30 0 -48 C8 -30 7 -10 0 0Z" transform="rotate(34)" fill="url(#leaf)" stroke="#264a16" stroke-width="0.6"/><path d="M0 0 C-7 -10 -8 -30 0 -48 C8 -30 7 -10 0 0Z" transform="rotate(58)" fill="url(#leaf)" stroke="#264a16" stroke-width="0.6"/></g>
+    <circle cx="0" cy="504" r="13" fill="url(#coco)"/>
+    <path d="M0 491 v-8 M-3 492 l-4 -7 M3 492 l4 -7" stroke="#6a4420" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="-26" cy="548" r="5" fill="url(#mgY)"/><circle cx="-22.9" cy="548.3" r="1.7" fill="url(#mgY)" opacity="0.9"/><circle cx="-24.3" cy="550.6" r="1.7" fill="url(#mgY)" opacity="0.9"/><circle cx="-27" cy="550.9" r="1.7" fill="url(#mgY)" opacity="0.9"/><circle cx="-28.9" cy="549" r="1.7" fill="url(#mgY)" opacity="0.9"/><circle cx="-28.6" cy="546.4" r="1.7" fill="url(#mgY)" opacity="0.9"/><circle cx="-26.4" cy="544.9" r="1.7" fill="url(#mgY)" opacity="0.9"/><circle cx="-23.8" cy="545.8" r="1.7" fill="url(#mgY)" opacity="0.9"/><circle cx="-27.2" cy="546.5" r="1.1" fill="#fff6c8" opacity="0.35"/><circle cx="26" cy="548" r="5" fill="url(#mgO)"/><circle cx="28.2" cy="550.2" r="1.7" fill="url(#mgO)" opacity="0.9"/><circle cx="25.6" cy="551.1" r="1.7" fill="url(#mgO)" opacity="0.9"/><circle cx="23.4" cy="549.6" r="1.7" fill="url(#mgO)" opacity="0.9"/><circle cx="23.1" cy="546.9" r="1.7" fill="url(#mgO)" opacity="0.9"/><circle cx="25" cy="545.1" r="1.7" fill="url(#mgO)" opacity="0.9"/><circle cx="27.7" cy="545.4" r="1.7" fill="url(#mgO)" opacity="0.9"/><circle cx="29.1" cy="547.7" r="1.7" fill="url(#mgO)" opacity="0.9"/><circle cx="24.8" cy="546.5" r="1.1" fill="#fff6c8" opacity="0.35"/>
+  </g>
+</svg>

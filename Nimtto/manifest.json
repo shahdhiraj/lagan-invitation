@@ -1,0 +1,115 @@
+{
+  "manifestVersion": 3,
+  "name": "Nimtto",
+  "namespace": "Nimtto",
+  "files": [
+    "assets/Logos/README.md",
+    "components/Button/README.md",
+    "components/Chip/README.md",
+    "components/DesignCard/README.md",
+    "components/FaqItem/README.md",
+    "components/FeatureTile/README.md",
+    "components/Field/README.md",
+    "components/OccasionCard/README.md",
+    "components/OfferBar/README.md",
+    "components/PlanCard/README.md",
+    "components/StepCard/README.md",
+    "components/TierBadge/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Pill-shaped action in three looks: accent for the one thing the view is for, ghost for the alternative beside it, white for actions on an accent or night groun…"
+    },
+    {
+      "name": "Chip",
+      "group": "Labels",
+      "summary": "Outlined pill that lists ceremonies inside the lead occasion card, English first and the Nepali word after it."
+    },
+    {
+      "name": "DesignCard",
+      "group": "Cards",
+      "summary": "One invitation design in the scrolling rail: a tinted rounded frame holding a phone screenshot, the design's name in English and Nepali, and its starting price."
+    },
+    {
+      "name": "FaqItem",
+      "group": "Content",
+      "summary": "A question and answer on a native : serif question, blush plus disc that turns into a minus, answer in ink-2."
+    },
+    {
+      "name": "FeatureTile",
+      "group": "Cards",
+      "summary": "A feature explained by showing it: a centred stage with real-looking product detail (a reply count, a BS date, a song timer), then a serif title and one senten…"
+    },
+    {
+      "name": "Field",
+      "group": "Forms",
+      "summary": "A labelled input: 14px medium label, 50px-tall field with a field border and r-md corners, optional hint or error beneath."
+    },
+    {
+      "name": "OccasionCard",
+      "group": "Cards",
+      "summary": "The bilingual card used for every family occasion: Nepali name in accent, English title in the display serif, one line, a kind label and an arrow link."
+    },
+    {
+      "name": "OfferBar",
+      "group": "Navigation",
+      "summary": "Full-width accent strip, 42px tall (offer-h), sticky above the nav, with one short sentence and a white pill link."
+    },
+    {
+      "name": "PlanCard",
+      "summary": "A pricing plan: serif name with its Nepali word, price in NPR with the USD price beneath, a one-line pitch, a full-width button and a checked feature list."
+    },
+    {
+      "name": "StepCard",
+      "group": "Cards",
+      "summary": "A numbered step in a real sequence: a thin oversized numeral, a serif title pinned to the bottom, and one or two sentences."
+    },
+    {
+      "name": "TierBadge",
+      "group": "Labels",
+      "summary": "Small pill that names a design's plan tier on its thumbnail, plus the uppercase flag that marks the most chosen plan."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "nimtto-logo.svg",
+        "nimtto-mark.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/nimtto-logo.svg",
+          "id": "0f9965d9a09af29a42e0211798b801ac"
+        },
+        {
+          "path": "assets/Logos/nimtto-mark.svg",
+          "id": "c69bce746b824a3992d8291b6c70d142"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Logos/nimtto-logo.svg": {
+        "store": "blob",
+        "id": "0f9965d9a09af29a42e0211798b801ac",
+        "bytes": 7975,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/nimtto-mark.svg": {
+        "store": "blob",
+        "id": "c69bce746b824a3992d8291b6c70d142",
+        "bytes": 3427,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 11402
+  }
+}

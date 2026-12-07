@@ -1,0 +1,207 @@
+/* Nimtto — generated from tokens.json */
+:root, [data-theme="light"] {
+  --accent: #a8123a; /* Sindoor red. Primary buttons, the offer bar, eyebrows, italic emphasis in headlines, Nepali script lines, links and CTAs. As text: 7.47:1 on white, 7.03:1 on blush-50, 6.59:1 on blush-100. */
+  --accent-h: #8e0f31; /* Hover state of accent fills (btn--accent:hover). */
+  --accent-p: #760c29; /* Pressed state of accent fills (btn--accent:active). */
+  --accent-wash: #a8123a12; /* 7% accent veil. Ghost-button hover fill, the 4px focus halo around inputs, highlighted menu options. */
+  --blush-50: #fff6f7; /* Alternate section ground (sec--blush) and the footer. Cards placed on a white section switch to this ground. */
+  --blush-100: #fdedf0; /* Default design-thumbnail ground, the FAQ plus disc, the plan check disc, the Standard (saral) tier badge. */
+  --blush-200: #f9dde3; /* Deeper blush for empty phone screens in the hero fan and pressed blush surfaces. */
+  --rose-300: #f2b8c6; /* Oversized step numerals (01–04). Decorative only: 1.69:1 on white, never use for words. */
+  --rose-500: #d9567a; /* Mid rose for illustration and progress fills. 3.78:1 on white: large text or marks only. */
+  --ink: #22141a; /* Headlines and body text. 17.75:1 on white, 16.72:1 on blush-50. */
+  --ink-2: #574550; /* Ledes, card descriptions, FAQ answers, footer text. 8.85:1 on white, 8.34:1 on blush-50. */
+  --ink-3: #76646c; /* Meta lines, prices under design names, uppercase kind labels, field hints. 5.51:1 on white, 5.19:1 on blush-50, 4.87:1 on blush-100. */
+  --field: #a08a91; /* Input, select and textarea borders at rest. 3.21:1 on white. */
+  --line: #f1e3e7; /* Faint dividers on white, the nav border once scrolled. */
+  --line-2: #e6d1d8; /* Ghost-button border, FAQ row rules, plan feature-list rule, dropdown borders. 1.45:1 on white: the source relies on the label, not the border, to mark the control. */
+  --night: #2a0c16; /* Wine-black ground for the highlighted plan (plan--hi) and the Pro Max (shahi) tier badge. White text on it is 18.06:1. */
+  --gold: #f6d9a8; /* Text on night in the Pro Max (shahi) tier badge. 13.25:1 on night. */
+  --white: #ffffff; /* Page ground, card ground on blush sections, text on accent (7.47:1) and on night. */
+  --ok: #25693a; /* Success and 'coming' replies. 5.84:1 on ok-wash. */
+  --ok-wash: #e8f3eb; /* Ground behind ok text (guest reply rows). */
+  --err: #b42318; /* Field errors, aria-invalid borders. 6.57:1 on white, 5.76:1 on err-wash. */
+  --err-wash: #fdecec; /* Ground of the form status message when a submit fails. */
+  --tint-rose: #f6e9e7; /* Per-design thumbnail ground (--tint) for rose-toned designs such as Hariyo and Swayambar. */
+  --tint-sand: #efe3da; /* Per-design thumbnail ground (--tint) for warm designs such as Mahal, Rajdwar and Pardaa. */
+  --tint-blush: #f3e2e2; /* Per-design thumbnail ground (--tint) for blush designs such as Shree, Sindoor and Mehendi. */
+  --logo-red: #9a1829; /* Ink of the envelope mark inside the logo file only. Do not use in UI; UI red is accent. */
+  --logo-ink: #2a1a1d; /* Ink of the wordmark inside the logo file only. Do not use in UI; UI text is ink. */
+  --shadow: 0 1px 2px #22141a0a, 0 18px 40px -18px #78123438; /* The only elevation: hover lift on occasion cards (with translateY(-3px)), open menus, the language pill. */
+  --shadow-tier: 0 1px 2px #1e14191f; /* Tier badges sitting on design thumbnails. */
+}
+:root {
+  --space-1: 6px; /* Label to input inside a field. */
+  --space-2: 8px; /* Icon to label in buttons and CTAs; gap between chips and occasion card rows. */
+  --space-3: 10px; /* Gap between plan card rows and feature-list items. */
+  --space-4: 12px; /* Gap between step cards and inside them. */
+  --space-5: 16px; /* Input side padding; top padding above a card's kind label. */
+  --space-6: 20px; /* Default button side padding; plan feature-list top padding. */
+  --space-7: 24px; /* FAQ row padding; minimum card padding. */
+  --space-8: 40px; /* Maximum card padding on wide screens; footer column gap. */
+  --gut: 32px; /* Page side gutter. Fluid: clamp(14px, 2vw, 32px). */
+  --head-gap: 48px; /* Space between a section header and its content. Fluid: clamp(28px, 3vw, 48px). */
+  --sec: 120px; /* Vertical padding of a section. Fluid: clamp(64px, 7vw, 120px). */
+  --nav-h: 64px; /* Sticky nav height. */
+  --offer-h: 42px; /* Offer bar height above the nav. */
+  --max: 1680px; /* Maximum content width. */
+  --r-md: 14px; /* Inputs, selects, the form status box, dropdown triggers on mobile. */
+  --r-lg: 22px; /* Floating panels and orbit tiles. */
+  --r-xl: 32px; /* Every content card: occasions, steps, plans, design thumbnails, feature tiles. Fluid: clamp(22px, 2.2vw, 32px). */
+  --r-pill: 999px; /* Buttons, chips, tier badges, flags, the offer bar link, language toggles. */
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Geist", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --font-ne: "Nimtto Digits", "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  --text-display: 400 96px/0.95 var(--font-display); /* Hero headline only. Fluid: clamp(40px, 6vw, 96px). Italicise one word in accent. */
+  --text-h2: 400 68px/1 var(--font-display); /* Section headlines. Fluid: clamp(34px, 4.4vw, 68px). text-wrap: balance. */
+  --text-h3: 400 30px/1.1 var(--font-display); /* Card titles: steps, features. Fluid: clamp(22px, 2vw, 30px). */
+  --text-plan-name: 400 36px/1 var(--font-display); /* Plan names in pricing cards, paired with a Nepali word in accent at 20px. */
+  --text-faq-q: 400 28px/1.25 var(--font-display); /* FAQ questions. Fluid: clamp(22px, 2vw, 28px). */
+  --text-card-title: 400 24px/1.2 var(--font-display); /* Design names under thumbnails; occasion titles run clamp(22px, 1.8vw, 28px)/1.1. */
+  --text-lede: 400 19px/1.55 var(--font-sans); /* Intro paragraph under a headline, in ink-2, max 46ch. Fluid: clamp(16px, 1.2vw, 19px). */
+  --text-body: 400 16px/1.6 var(--font-sans); /* Default running text and card descriptions. */
+  --text-button: 500 15px/1 var(--font-sans); /* Button labels; 14px on small buttons. */
+  --text-meta: 400 14px/1.4 var(--font-sans); /* Prices, chips, field labels (500), offer bar text. */
+  --text-eyebrow: 500 13px/1.4 var(--font-sans); /* Uppercase section kicker in accent, above every h2. */
+  --text-kind: 400 13px/1.4 var(--font-sans); /* Uppercase card footer label in ink-3. */
+  --text-flag: 600 12px/1.3 var(--font-sans); /* Uppercase pill flags and tier badges. */
+  --text-step-num: 300 56px/1 var(--font-sans); /* Step numbers in rose-300; on the accent step, white at 45%. */
+  --text-stat-num: 600 48px/1 var(--font-sans); /* Headline figures in feature tiles, in accent. */
+  --text-price: 600 30px/1 var(--font-sans); /* Plan prices. */
+  --text-ne-big: 400 54px/1.35 var(--font-ne); /* Large Devanagari lines, in accent. Fluid: clamp(30px, 3.6vw, 54px). */
+  --text-ne-title: 400 36px/1.35 var(--font-ne); /* Occasion name in Nepali above its English title, in accent. Fluid: clamp(26px, 2.4vw, 36px). Secondary words at 0.6em in ink-3. */
+  --text-ne-date: 400 46px/1.3 var(--font-ne); /* Bikram Sambat dates, with the AD date beneath in body ink-2. Fluid: clamp(32px, 3.2vw, 46px). */
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: -0.028em;
+}
+.h2 {
+  font-family: var(--font-display);
+  font-size: 68px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.024em;
+}
+.h3 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+.plan-name {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.faq-q {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.card-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lede {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.button {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+.meta {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.kind {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.flag {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.step-num {
+  font-family: var(--font-sans);
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.stat-num {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.price {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.ne-big {
+  font-family: var(--font-ne);
+  font-size: 54px;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ne-title {
+  font-family: var(--font-ne);
+  font-size: 36px;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ne-date {
+  font-family: var(--font-ne);
+  font-size: 46px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}

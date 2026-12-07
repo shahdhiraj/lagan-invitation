@@ -1,0 +1,23 @@
+<!-- @dsCard group="Forms" height=360 subtitle="label, input, hint, focus and error" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Field — preview</title></head>
+<body>
+<form class="nm-stage nm-stage--col" style="max-width:420px" onsubmit="event.preventDefault()">
+  <div class="nm-field">
+    <label for="f-names">Your names <span class="nm-req">*</span></label>
+    <input class="nm-input" id="f-names" value="Binisha &amp; Ujjwal">
+    <p class="nm-field__hint">As they should appear on the card.</p>
+  </div>
+  <div class="nm-field">
+    <label for="f-wa">WhatsApp number <span class="nm-req">*</span></label>
+    <input class="nm-input" id="f-wa" aria-invalid="true" value="98">
+    <p class="nm-field__err">Enter a full number with country code, like +977 98XXXXXXXX.</p>
+  </div>
+  <div class="nm-field">
+    <label for="f-note">Anything else <span class="nm-opt">(optional)</span></label>
+    <textarea class="nm-input" id="f-note">Our song is ready to send.</textarea>
+  </div>
+</form>
+</body>
+</html>
